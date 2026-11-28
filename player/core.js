@@ -3393,6 +3393,7 @@ function halfB(b, st) {
 }
 function reharm(chs, form, tonic, opt, rng, beats) {
   var p = opt.reharm; // 0..1
+  if (form && form.reharmMax != null) p = Math.min(p, form.reharmMax);      /* 曲の進行の骨組みを残す型（2026-11-28 midi3：ユーザー「コード進行はギリギリまで反映」） */
   var out = [], i, c, next;
   /* まず、2小節の ii-V-I をコルトレーン置換に割る（強めのリハモのときだけ） */
   if (p >= 0.5 && beats === 4) {
@@ -27965,6 +27966,68 @@ function generateBBJH(opt, A0, tonic, tempo, R, gform) {
   song.form = { label: gform.label, ts: [4, 4], bars: CH, minor: true };
   return song;
 }
+/* ===== midi3（2026-11-28 ユーザー提供の参考 MIDI 49 曲・分析専用・公開しない）から：曲の型（進行）と語法（奏者）を追加 =====
+   ユーザー「旋律とコード進行はギリギリの所まで反映」：進行は曲の和声の骨組みをそのまま型にした（進行は著作物になりにくい）。旋律は写さず、
+   tools/analyze_midi3.py の統計（1 拍の音数・休み・音程の割合・裏拍・句の長さ・和音の音の割合・16 分の格子のリズムの型）を語法の数値に反映。
+   分析：ref_midi3/_analysis.json */
+/* ---- 曲の型 ---- */
+FORMS.sowhat32 = { tempo: 136, label: "モーダル AABA 32小節（マイルス型：ドリアン16→半音上8→戻る8・4度積みの和音の受け答え）", bars: 32, minor: true, ts: [4, 4], sec: "AABA",
+  ch: (function () { var A = [], B = []; for (var i = 0; i < 8; i++) { A.push(T(0, i % 4 === 3 ? "m9add11" : "m11")); B.push(T(1, i % 4 === 3 ? "m9add11" : "m11")); } return A.concat(A, B, A); })() };
+FORMS.modalab40 = { tempo: 230, label: "モーダル 40小節（マイルス型の速いモード：A16＝短調ドリアン→B16＝全音上のエオリアン→A8）", bars: 40, minor: true, ts: [4, 4], sec: "ABA",
+  ch: (function () { var A = [], B = [], A2 = []; for (var i = 0; i < 16; i++) { A.push(T(0, i % 8 === 7 ? "sus7" : "m11")); B.push(T(2, i % 8 === 7 ? "sus7" : "m9")); } for (var j = 0; j < 8; j++) A2.push(T(0, "m11")); return A.concat(B, A2); })() };
+FORMS.allblues12 = { tempo: 150, label: "モーダル・ブルース 12小節（3拍子：ミクソリディアンの I7 → iv7 → I7 → V7♯9・♭VI7♯9 → I7）", bars: 12, minor: false, ts: [3, 4], sec: "A",
+  ch: [T(0, "dom9", 3), T(0, "dom9", 3), T(0, "dom9", 3), T(0, "dom9", 3), T(5, "m9", 3), T(5, "m9", 3), T(0, "dom9", 3), T(0, "dom9", 3), T(7, "dom7alt", 3), T(8, "dom7s11", 3), T(7, "dom7alt", 3), T(0, "dom9", 3)] };
+FORMS.nardis16 = { tempo: 160, label: "フリジアン風 16小節（ナーディス型：i → ♭II maj7 → V7♭9 → ♭VI maj7 の短調・エヴァンスの和音）", bars: 16, minor: true, ts: [4, 4], sec: "AB",
+  ch: [T(0, "m9"), T(1, "maj7s11"), T(7, "dom7b9"), T(8, "maj7"), T(5, "m9"), T(1, "maj7s11"), T(7, "dom7b9"), T(0, "m9"),
+       T(5, "m9"), T(1, "maj7s11"), T(0, "m9"), T(1, "maj7s11"), T(5, "m9"), T(1, "maj7s11"), T(7, "dom7b9"), T(0, "m9")] };
+FORMS.maiden32 = { tempo: 112, label: "sus和音の AABA 32小節（ハンコック型：I7sus → ♭III7sus の 4 小節ずつ、サビは ♭II7sus → VII m11）", bars: 32, minor: false, ts: [4, 4], sec: "AABA",
+  ch: (function () { var A = [T(0, "sus7"), T(0, "sus7"), T(0, "sus7"), T(0, "sus7"), T(3, "sus7"), T(3, "sus7"), T(3, "sus7"), T(3, "sus7")];
+    var B = [T(1, "sus7"), T(1, "sus7"), T(1, "sus7"), T(1, "sus7"), T(11, "m11"), T(11, "m11"), T(11, "m11"), T(11, "m11")]; return A.concat(A, B, A); })() };
+FORMS.cantaloupe16 = { tempo: 112, label: "ジャズ・ファンク 16小節（ハンコック型：im7 4小節 → ♭VI7 4小節 → vi m7 4小節 → im7 4小節）", bars: 16, minor: true, ts: [4, 4], sec: "A",
+  ch: [T(0, "m9"), T(0, "m9"), T(0, "m9"), T(0, "m9"), T(8, "dom9"), T(8, "dom9"), T(8, "dom9"), T(8, "dom9"), T(9, "m7"), T(9, "m7"), T(9, "m7"), T(9, "m7"), T(0, "m9"), T(0, "m9"), T(0, "m9"), T(0, "m9")] };
+FORMS.watermelon16 = { tempo: 120, label: "ファンク・ブルース 16小節（ハンコック型：I7 → IV7 → I7 → V7・IV7 の繰り返し → I7）", bars: 16, minor: false, ts: [4, 4], sec: "A",
+  ch: [T(0, "dom9"), T(0, "dom9"), T(0, "dom9"), T(0, "dom9"), T(5, "dom9"), T(5, "dom9"), T(0, "dom9"), T(0, "dom9"), T(7, "dom9"), T(5, "dom9"), T(7, "dom9"), T(5, "dom9"), T(7, "dom9"), T(5, "dom9"), T(0, "dom9"), T(0, "dom9")] };
+FORMS.chame16 = { tempo: 96, label: "ヘッドハンターズ型 16小節（im7 ⇄ IV7 の 2 コードのファンク・ヴァンプ、サビは ♭VII maj7 → ♭VI maj7 → V7♯9）", bars: 16, minor: true, ts: [4, 4], sec: "AB",
+  ch: [T(0, "m7"), T(5, "dom9"), T(0, "m7"), T(5, "dom9"), T(0, "m7"), T(5, "dom9"), T(0, "m7"), T(5, "dom9"),
+       T(10, "maj7"), T(10, "maj7"), T(8, "maj7"), T(8, "maj7"), T(10, "maj7"), T(8, "maj7"), T(7, "dom7alt"), T(7, "dom7alt")] };
+FORMS.mjvamp16 = { tempo: 116, label: "ポップ・ファンク 16小節（短調のペダルのヴァンプ i → ii/i → ♭III/i → ii/i、サビは ♭VI → ♭VII → i）", bars: 16, minor: true, ts: [4, 4], sec: "AB",
+  ch: [T(0, "m7"), T(2, "m7"), T(3, "maj7"), T(2, "m7"), T(0, "m7"), T(2, "m7"), T(3, "maj7"), T(2, "m7"),
+       T(8, "maj7"), T(10, "dom9"), T(0, "m9"), T(0, "m9"), T(8, "maj7"), T(10, "dom9"), T(0, "m9"), T(7, "sus7")] };
+FORMS.rk_hard_c = { tempo: 146, label: "ハード・ロック(長調)：I → ♭VII → IV → I のリフ、サビは IV → V → vi（ヴァン・ヘイレン型）16小節", bars: 16, minor: false, ts: [4, 4], sec: "AB",
+  ch: [T(0, "maj"), T(0, "maj"), T(10, "maj"), T(5, "maj"), T(0, "maj"), T(0, "maj"), T(10, "maj"), T(5, "maj"),
+       T(5, "maj"), T(7, "maj"), T(9, "min"), T(9, "min"), T(5, "maj"), T(7, "maj"), T(0, "sus2"), T(7, "maj")] };
+FORMS.rk_hard_d = { tempo: 136, label: "ハード・ロック(短調)：i → ♭VII のリフ、サビは ♭VI → ♭VII → i（80年代の短調のロック型）16小節", bars: 16, minor: true, ts: [4, 4], sec: "AB",
+  ch: [T(0, "min"), T(10, "maj"), T(0, "min"), T(10, "maj"), T(0, "min"), T(10, "maj"), T(0, "min"), T(10, "maj"),
+       T(8, "maj"), T(10, "maj"), T(0, "min"), T(0, "min"), T(8, "maj"), T(10, "maj"), T(0, "min"), T(7, "maj")] };
+FORMS.arena_jump = { tempo: 130, label: "産業ロック(長調)：シンセのリフ I → I sus4 → I → V sus4、サビは IV → I → V（ジャンプ型）16小節", bars: 16, minor: false, ts: [4, 4], sec: "AB",
+  ch: [T(0, "maj"), T(0, "sus2"), T(0, "maj6"), T(7, "sus7"), T(0, "maj"), T(0, "sus2"), T(0, "maj6"), T(7, "sus7"),
+       T(5, "maj"), T(0, "maj"), T(7, "maj"), T(7, "maj"), T(5, "maj"), T(0, "maj"), T(7, "sus7"), T(7, "maj")] };
+["sowhat32", "modalab40", "allblues12", "nardis16", "maiden32", "cantaloupe16", "watermelon16", "chame16", "mjvamp16", "rk_hard_c", "rk_hard_d", "arena_jump"].forEach(function (k) { FORMS[k].reharmMax = 0.12; });      /* 進行の骨組みを残す（和音の色づけ程度まで） */
+(function () {
+  function add(st, arr) { if (STYLES[st] && STYLES[st].forms) arr.forEach(function (f) { if (STYLES[st].forms.indexOf(f) < 0) STYLES[st].forms.push(f); }); }
+  add("modern", ["sowhat32", "modalab40", "nardis16", "maiden32"]); add("fu_metheny", ["maiden32"]); add("waltz", ["allblues12"]);
+  add("fu_funk", ["cantaloupe16", "watermelon16", "chame16", "mjvamp16"]); add("soul", ["cantaloupe16", "watermelon16"]); add("fu_corea", ["nardis16"]);
+  add("rk_hard", ["rk_hard_c", "rk_hard_d"]); add("arena", ["arena_jump", "rk_hard_d"]); add("bebop", ["modalab40"]);
+})();
+/* ---- 語法（奏者） ---- 数値の根拠：ref_midi3 の各曲の旋律（1 拍の音数・休み%・音程・裏拍%・句の長さ・16 分の格子） */
+VOICES.parker = { label: "チャーリー・パーカー風（ビバップ：8分の敷き詰め、裏拍からの入り、半音の囲み、3度の分散和音、速い走句）", nps: 14 };
+VOICES.hancock = { label: "ハービー・ハンコック風（モード／ジャズ・ファンク：sus と 4 度の響き、短い動機の繰り返し、16分の切れ、大きな間）", nps: 9 };
+VOICES.evh = { label: "エディ・ヴァン・ヘイレン風（ハード・ロック：ペンタとブルースの速い反復、タッピング風の分散和音、大きなベンドとビブラート）", nps: 12 };
+VOICES.mj = { label: "マイケル・ジャクソン風（ポップ／ファンク：16分の歯切れ、短いフックの繰り返し、短調のドリア、しゃくり）", nps: 9 };
+/* parker：裏拍 73%・半音 27%・全音 30%・3 度 29%・同音 2%（テーマの旋律）。ソロは WJD のビバップの数値に寄せて密に */
+VOICE_PROFILE.parker = { reg: 2, span: 1.25, dens: 1.45, leg: 0.78, stac: 0.60, ahead: -0.010, rest: 0.4, phr: [6, 8, 8], slide: 0.06, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.03, bend: 0.3, nps: 14 };
+/* hancock：休み 67%・1 拍 0.8 音・和音の音 67%・16 分の格子 1111 が 14%・1010 が 23%（短い動機を 16 分で刻む） */
+VOICE_PROFILE.hancock = { reg: 1, span: 1.15, dens: 0.85, leg: 0.66, stac: 0.60, ahead: 0.000, rest: 1.6, phr: [2, 3, 4], slide: 0.04, vib: 0.2, land: "nine", sc: "modal", start: [0, 0.5, 0.75], rep: 0.22, bend: 0, nps: 9 };
+/* evh：和音の音 69%・3 度 21%・4〜5 度 14%・句 36 音（リフの反復）・平均の高さ 76 */
+VOICE_PROFILE.evh = { reg: 3, span: 1.30, dens: 1.20, leg: 0.70, stac: 0.60, ahead: -0.006, rest: 0.8, phr: [4, 6, 8], slide: 0.25, vib: 1.4, land: "root", sc: "blues", start: [0, 0.5], rep: 0.14, bend: 1.6, nps: 12 };
+/* mj：16 分の格子 1111 が 35%・1011 が 14%・同音 18%・和音の音 62%（短いフックを 16 分で繰り返す） */
+VOICE_PROFILE.mj = { reg: 1, span: 1.00, dens: 1.15, leg: 0.45, stac: 0.80, ahead: 0.000, rest: 1.0, phr: [2, 2, 4], slide: 0.12, vib: 0.6, land: "root", sc: "blues", start: [0.25, 0.5, 0], rep: 0.32, bend: 0.4, nps: 9 };
+(function () {
+  function pool(st, arr) { VOICE_POOL[st] = (VOICE_POOL[st] || []).concat(arr); }
+  pool("bebop", ["parker", "parker"]); pool("modern", ["hancock"]); pool("fu_funk", ["hancock", "hancock", "mj", "jbrown", "wonder"]);
+  pool("arena", ["evh"]); pool("rk_hard", ["evh", "evh", "page", "zakk"]);
+  if (typeof VOICE_GRP !== "undefined") { VOICE_GRP.parker = "jazz"; VOICE_GRP.hancock = "fus"; VOICE_GRP.evh = "rock"; VOICE_GRP.mj = "rock"; }
+})();
 
 function generateMain(opt) {
   if (FORMS[opt.form] && FORMS[opt.form].gen === "yamtrem") return generateYamTrem(opt);
@@ -30722,7 +30785,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 692;
+var BUILD_NO = 693;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
@@ -31890,6 +31953,12 @@ function melodyMetrics(ns) {
 }
 /*SIG-BEGIN*/
 var VOICE_SIG = {"keys":["n/拍","休み%","音価中央","同音%","半音%","全音%","3度%","4-5度%","跳躍8+%","句長","裏%","反転%"],"sd":[0.963,5.867,0.146,29.965,10.681,11.401,7.265,4.684,4.486,175.608,23.999,7.944],"sty":{"django":"gypsy","christian":"swing","wes":"soul","lowe":"fu_smooth","pass":"swing","metheny":"modern","holdsworth":"fu_prog","mclaughlin":"odd","paco":"flamenco","larryy":"organjazz","joeyd":"organjazz","schon":"arena","dimeola":"swing","tomatito":"flamenco","tradicional":"flamenco","yngwie":"neo","bireli":"gypsy","rosenberg":"gypsy","burrell":"swing","kessel":"swing","martino":"swing","mancuso":"swing","vai":"arena","zakk":"arena","page":"arena","becker":"neo","takasaki":"neo","villalobos":"classical","dyens":"classical","scarlatti":"baroque","barrios":"classical","nino":"flamenco","amigo":"flamenco","nunez":"flamenco","mclmahav":"mcl_mahav","mclfusion":"mcl_fusion","mclblues":"mcl_organ","mclacoustic":"swing","gamelan":"gamelan","andean":"andean","arabic":"arabic","hawaiian":"hawaiian","balkan":"balkan","country":"country","afrobeat":"afrobeat","reggae":"reggae","celtic":"celtic","piazzolla":"tango","chicuelo":"flamenco","bach":"baroque","jsmith":"organjazz","yamashita":"classical","corea":"fu_corea","miles":"swing","trane":"swing","mclecm":"mcl_acoustic","stdswing":"swing"},"v":{"django":[1.517,29.661,0.379,1.605,31.5,30.055,22.013,6.882,7.946,11.179,56.678,43.405],"christian":[1.255,19.606,0.604,20.303,29.073,24.029,15.036,7.154,4.405,9.805,52.047,39.978],"wes":[1.264,19.542,0.575,2.096,34.531,34.635,16.649,6.585,5.504,8.877,58.254,41.289],"lowe":[0.961,27.418,0.538,4.435,24.938,29.983,23.717,8.73,8.197,7.885,18.495,43.275],"pass":[1.395,16.499,0.596,1.498,33.925,34.09,18.619,4.923,6.946,13.524,54.141,39.562],"metheny":[1.697,18.624,0.479,0.781,26.552,40.917,16.289,8.725,6.735,20.621,23.362,41.126],"holdsworth":[1.464,15.167,0.523,3.392,24.495,34.519,18.16,11.145,8.289,15.575,27.101,49.051],"mclaughlin":[1.5,34.952,0.34,2.341,17.58,40.839,22.342,10.646,6.252,8.62,32.242,46.386],"paco":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"larryy":[1.186,29.139,0.434,20.069,28.281,19.691,18.031,7.539,6.39,7.676,54.83,38.054],"joeyd":[1.33,27.374,0.433,2.889,37.224,31.363,16.57,6.195,5.758,10.467,53.375,40.016],"schon":[1.127,18.339,0.535,2.039,30.474,32.556,18.855,8.78,7.296,8.974,13.272,45.279],"dimeola":[1.823,14.286,0.38,0.663,27.808,32.266,25.843,8.262,5.158,19.676,63.943,46.053],"tomatito":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"tradicional":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"yngwie":[1.851,29.44,0.345,3.996,10.571,11.74,41.322,18.288,14.084,13.879,48.78,41.768],"bireli":[1.564,28.811,0.384,1.259,32.984,31.852,20.861,7.256,5.788,14.698,56.582,38.005],"rosenberg":[1.456,27.466,0.384,1.137,32.854,31.003,21.093,7.052,6.862,12.974,57.17,38.42],"burrell":[1.078,25.254,0.63,22.779,26.114,23,16.966,6.584,4.557,8.213,62.249,42.273],"kessel":[1.221,18.74,0.591,2.156,30.892,33.866,18.113,8.916,6.057,10.105,57.107,51.167],"martino":[1.822,12.161,0.434,0.729,29.423,32.556,22.623,8.405,6.263,29.633,60.97,41.572],"mancuso":[2.024,12.909,0.407,0.646,24.124,31.342,24.601,13.511,5.776,36.954,64.844,47.954],"vai":[1.549,17.245,0.424,2.012,21.216,30.367,22.422,15.365,8.618,15.257,31.765,45.468],"zakk":[1.348,21.943,0.498,3.128,25.696,35.35,20.238,10.51,5.079,12.259,17.423,52.625],"page":[1.226,22.945,0.53,16.757,19.361,30.082,15.41,10.551,7.839,9.757,12.686,46.153],"becker":[1.949,22.486,0.354,0.732,20.632,19.699,33.867,13.071,12,19.356,47.671,46.131],"takasaki":[1.719,24.942,0.361,0.561,19.861,29.412,25.534,11.783,12.848,16.863,35.897,52.645],"villalobos":[2.949,28.881,0.238,76.343,3.666,7.801,7.63,3.453,1.108,196,75.213,30.786],"dyens":[2.949,28.881,0.238,76.343,3.666,7.801,7.63,3.453,1.108,196,75.213,30.786],"scarlatti":[0.911,20.046,0.583,13.959,13.689,18.16,20.301,10.888,23.003,10.62,17.055,63.757],"barrios":[2.949,28.881,0.238,76.343,3.666,7.801,7.63,3.453,1.108,196,75.213,30.786],"nino":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"amigo":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"nunez":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"mclmahav":[1.511,9.231,0.479,4.878,8.998,25.835,17.173,12.679,14.699,58.5,26.535,54.625],"mclfusion":[1.665,24.305,0.416,2.366,21.796,36.256,22.567,8.749,8.265,14.217,25.558,43.969],"mclblues":[1.401,25.899,0.454,12.111,25.921,27.384,17.727,7.704,9.153,10.994,32.71,41.305],"mclacoustic":[1.594,23.785,0.388,11.685,6.877,17.663,15.186,20.924,10.417,7.4,45.479,64.706],"gamelan":[1.777,22.054,0.419,15.227,4.156,34.128,16.819,26.587,3.084,25.941,20.449,68.08],"andean":[1.718,11.973,0.512,21.939,10.585,29.484,17.787,15.682,4.524,20.832,21.822,56.928],"arabic":[1.296,18.249,0.533,15.44,31.874,30.869,14.669,3.262,3.885,14.125,11.82,40.108],"hawaiian":[1.192,22.031,0.536,18.616,16.492,28.271,25.021,6.659,4.941,11.233,6.8,44.113],"balkan":[0.887,22.437,0.896,2.139,31.391,33.301,20.221,5.917,7.031,11.279,7.544,43.519],"country":[1.579,19.639,0.495,13.869,9.875,34.275,28.347,7.516,6.118,22.821,5.215,34.709],"afrobeat":[1.232,16.541,0.538,21.631,12.75,22.939,20.474,17.583,4.624,11.67,26.395,53.533],"reggae":[0.917,32.903,0.492,22.338,22.64,29.805,15.326,4.521,5.371,5.697,55.245,46.396],"celtic":[1.673,10.904,0.531,16.561,18.129,35.752,21.135,3.101,5.323,25.547,4.594,49.389],"piazzolla":[1.355,27.232,0.527,1.475,26.891,37.401,22.986,7.153,4.094,8.578,13.045,49.954],"chicuelo":[4.061,22.807,0.19,82.944,3.573,4.222,6.062,2.267,0.931,537.333,76.086,35.827],"bach":[0.922,17.721,0.612,13.232,13.865,18.245,20.184,10.867,23.607,10.812,17.1,63.867],"jsmith":[1.322,26.905,0.392,15.221,29.556,23.744,16.012,8.504,6.962,10.183,57.324,40.32],"yamashita":[2.949,28.881,0.238,76.343,3.666,7.801,7.63,3.453,1.108,196,75.213,30.786],"corea":[1.5,25.886,0.495,0.462,26.852,37.197,15.563,13.276,6.651,13.518,11.326,47.573],"miles":[0.871,35.618,0.63,3.422,34.236,31.889,15.437,8.486,6.531,5.018,63.407,48.231],"trane":[1.858,10.89,0.419,0.624,26.125,33.704,22.885,8.2,8.462,34.194,58.914,45.527],"mclecm":[0.986,39.693,0.412,11.159,24.199,37.471,14.754,8.232,3.333,5.93,35.211,49.763],"stdswing":[1.401,44.836,0.342,5.128,22.517,29.57,26.786,9.649,3.096,10.364,67.925,46.759]}};
+
+/* midi3（2026-11-28・分析専用）から：似ている奏者の判定に 4 人を追加（tools/analyze_midi3.py の旋律の統計の平均） */
+VOICE_SIG.v.parker = [1.04, 43.922, 0.514, 2.191, 26.995, 29.559, 28.856, 8.72, 3.473, 13.739, 73.266, 41.587]; VOICE_SIG.sty.parker = "bebop";
+VOICE_SIG.v.hancock = [0.801, 67.197, 0.305, 18.774, 16.635, 26.018, 17.036, 11.82, 9.292, 9.671, 68.801, 38.73]; VOICE_SIG.sty.hancock = "fu_funk";
+VOICE_SIG.v.evh = [0.794, 47.854, 0.481, 24.4, 12.008, 25.781, 20.0, 13.139, 4.117, 27.766, 55.781, 34.097]; VOICE_SIG.sty.evh = "rk_hard";
+VOICE_SIG.v.mj = [2.378, 50.187, 0.253, 17.689, 6.07, 23.029, 15.385, 11.64, 23.353, 326.484, 69.024, 47.89]; VOICE_SIG.sty.mj = "fu_funk";
 /*SIG-END*/
 function matchVoices(notes) {
   var m = melodyMetrics(notes);

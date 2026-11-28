@@ -1,0 +1,94 @@
+{
+  "id": "2026-11-29_bebop_cleo32",
+  "date": "2026-11-29",
+  "style": "bebop",
+  "styleShort": "ビバップ",
+  "styleLabel": "ビバップ（速め・8分主体）",
+  "form": "cleo32",
+  "formLabel": "クレオパトラの夢風 32小節（短調のAABA・iiø-V7alt で主和音へ・サビは下属調から）",
+  "title": "Manouche des Lilas (G#m)",
+  "key": "G#m",
+  "tempo": 240,
+  "tempoGenerated": 240,
+  "bars": 276,
+  "seed": 20261290,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 0
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 0
+    },
+    {
+      "id": "comp",
+      "name": "Piano",
+      "prog": 0
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 32
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "G#m6/9",
+    "G#m6/9",
+    "A#m7b5",
+    "D#7alt",
+    "G#m6/9",
+    "C#m9",
+    "F#7b9",
+    "A#m7b5",
+    "D#7alt",
+    "G#m6/9",
+    "D#7alt",
+    "G#m6/9",
+    "G#m6/9",
+    "A#m7b5",
+    "D#7",
+    "G#m6/9",
+    "C#m7",
+    "F#7b9",
+    "A#m7b5",
+    "D#7alt",
+    "G#mMaj7",
+    "C#m9",
+    "C9",
+    "Bmaj7",
+    "B7b9",
+    "Emaj7",
+    "A#m7b5",
+    "A7",
+    "G#m6/9",
+    "A#m7b5",
+    "D#7alt",
+    "G#m6/9",
+    "G#m6/9",
+    "A#m7b5",
+    "A7",
+    "G#m6/9",
+    "C#m9",
+    "F#9",
+    "A#m7b5",
+    "D#7alt",
+    "G#m6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-11-29_bebop_cleo32/2026-11-29_bebop_cleo32_midi-set.zip",
+    "midi": "demos/2026-11-29_bebop_cleo32/2026-11-29_bebop_cleo32_all.mid",
+    "info": "demos/2026-11-29_bebop_cleo32/info.md"
+  },
+  "audio": "demos/2026-11-29_bebop_cleo32/2026-11-29_bebop_cleo32.mp3"
+}
