@@ -1,0 +1,111 @@
+{
+  "id": "2026-12-01_hiphop_hh_loop4",
+  "date": "2026-12-01",
+  "style": "hiphop",
+  "styleShort": "ヒップホップ",
+  "styleLabel": "ヒップホップ（ブーム・バップ：短調の短いループ・間のあるベースとファンクのドラム／近似）",
+  "form": "hh_loop4",
+  "formLabel": "ヒップホップ：i → ♭VI → ♭III → ♭VII の4コード・ループ(ゆったり) 16小節",
+  "title": "Manouche Bleue (Em)",
+  "key": "Em",
+  "tempo": 71,
+  "tempoGenerated": 71,
+  "bars": 77,
+  "seed": 20261201,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 4
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 4
+    },
+    {
+      "id": "comp",
+      "name": "Chord Gtr",
+      "prog": 4
+    },
+    {
+      "id": "gtr2",
+      "name": "Guitar 2 (rhythm riff)",
+      "prog": 30
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    },
+    {
+      "id": "gtr3",
+      "name": "Guitar 3 (harmony)",
+      "prog": 30
+    },
+    {
+      "id": "gtr4",
+      "name": "Guitar 4 (riff double / harmony)",
+      "prog": 30
+    }
+  ],
+  "chordsOneChorus": [
+    "Em9",
+    "Em9",
+    "C6/9",
+    "Cmaj7",
+    "D9",
+    "Gmaj7",
+    "D9",
+    "G6/9",
+    "D",
+    "D",
+    "Em7",
+    "Em7",
+    "C6/9",
+    "C6/9",
+    "D7b9",
+    "Gmaj7",
+    "D7b9",
+    "Gmaj7",
+    "D",
+    "D"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-01_hiphop_hh_loop4/2026-12-01_hiphop_hh_loop4_midi-set.zip",
+    "midi": "demos/2026-12-01_hiphop_hh_loop4/2026-12-01_hiphop_hh_loop4_all.mid",
+    "info": "demos/2026-12-01_hiphop_hh_loop4/info.md"
+  },
+  "playable": {
+    "Guitar 4 (riff double / harmony)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 3 (harmony)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 2 (rhythm riff)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-01_hiphop_hh_loop4/2026-12-01_hiphop_hh_loop4.mp3"
+}
