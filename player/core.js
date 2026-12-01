@@ -24744,6 +24744,8 @@ function varietyApply0(song, opt) {
   if (opt.gameVary !== false) { try { varGame(song, R, beats, lines, info, opt); } catch (eG) { if (typeof process !== "undefined" && process.env && process.env.HCG_DEBUG) console.warn("game:", eG && eG.stack); } }
   /* ④'''' マクラフリンの語法（opt.mclVary === false で切れる） */
   if (opt.mclVary !== false) { try { varMcl(song, R, beats, lines, info, opt); } catch (eMc) { if (typeof process !== "undefined" && process.env && process.env.HCG_DEBUG) console.warn("mcl:", eMc && eMc.stack); } }
+  /* ④（語法） 語法の手：ジョンスコ・ハンコック・マッコイ（採譜の分析から。opt.lexVary === false で切れる） */
+  if (opt.lexVary !== false) { try { lexApply(song, R, beats, lines, info, opt); } catch (eLx) { if (typeof process !== "undefined" && process.env && process.env.HCG_DEBUG) console.warn("lex:", eLx && eLx.stack); } }
   /* ④''' 速いパッセージの形（ネオクラシカル・マクラフリン系・フラメンコ・クラシックギター。opt.shapeVary === false で切れる） */
   if (opt.shapeVary !== false) { try { varShapes(song, R, beats, lines, info, opt); } catch (eSh) { if (typeof process !== "undefined" && process.env && process.env.HCG_DEBUG) console.warn("shapes:", eSh && eSh.stack); } }
   /* ④'' テーマの音選びの変化（opt.melVary === false で切れる） */
@@ -28028,6 +28030,130 @@ VOICE_PROFILE.mj = { reg: 1, span: 1.00, dens: 1.15, leg: 0.45, stac: 0.80, ahea
   pool("arena", ["evh"]); pool("rk_hard", ["evh", "evh", "page", "zakk"]);
   if (typeof VOICE_GRP !== "undefined") { VOICE_GRP.parker = "jazz"; VOICE_GRP.hancock = "fus"; VOICE_GRP.evh = "rock"; VOICE_GRP.mj = "rock"; }
 })();
+/* ==== 語法の手（2026-12-01）：ジョン・スコフィールド／ハービー・ハンコック／マッコイ・タイナーの採譜の分析（拍ごとの音階・手の名前）を、アドリブの規則にした ====
+   資料：Desktop\サウンドクリニック の 6 本（The Nag・Techno／One Finger Snap・Autumn Leaves・New York Minute／Hymn Song・The Greeting）。採譜の音そのものは写さず、「どの和音の上で、どの音階・どの形を、何拍使うか」だけを規則にする。
+   ・ジョンスコ：1 つの和音（ヴァンプ）を「トーナル・センター」と読み、拍ごとに音階を替える（ミクソ＋♭3＝ブルース、コンデミ＝ドミナント・ディミニッシュ、トニック・ディミニッシュ、リディアン7th、フリジアン、アルタード、スパニッシュ）。
+     半音ずらし（D フリジアン over D♭）、短3度ずらし（E スパニッシュ over D♭7）、sus4 付き短三和音の分散（Bm(4)・B♭m(4) over D♭）、ディレイド・リゾルブ（目標の上下 2 音→目標）、マイナーの上で 2 度上のマイナー・ペンタ（C マイナー・ペンタ over B♭m7）。
+   ・ハンコック：m7♭5 と属七をまとめて「属七一発」と読みコンデミ／アルタード、句の頭に三和音・七の和音（E♭7 の分散 over Gm7♭5、D 三和音 over D7）、6 度ずらし（G アルタード over B♭7）、
+     長3度上のメジャー7th（EM7 over C7）、mM7 の分散（A♭mM7 over G7＝アルタード）、ターゲッティング（囲い込みで強拍の目標へ）、動機を半音ずつ平行移動。
+   ・マッコイ：モードから生まれるペンタトニックの組み合わせ（2 拍ごとに替える。G7(2)・A6(2)・F6(2)・D6(2) over G 等）、スタッカート気味の 16 分を前ノリで、
+     全音上（E7(2) over D）・半音下（Fm7(4) over B）のずらしを少しだけ。
+   ほかのジャズ〜フュージョンの曲種にも、少なめの割合で同じ手を混ぜる（スウィング系は「内側」の手だけ）。opt.lexVary === false で切れる。 */
+VOICES.jsco = { label: "ジョン・スコフィールド風（ブルースのトーナル・センター：拍ごとに音階を替える・コンデミ／アルタード／スパニッシュ・半音と短3度のずらし・sus4 の分散）", nps: 13 };
+VOICES.mccoy = { label: "マッコイ・タイナー風（モード：ペンタトニックの組み合わせ・4 度の浮遊感・スタッカートの 16 分を前ノリで・全音／半音のずらし）", nps: 14 };
+/* jsco：採譜は 16 分の連なり＋8va の高い走句、休みは短め、ブルースのしゃくり。音階はミクソ＋♭3（＝blues）を土台に、変化は lexApply で */
+VOICE_PROFILE.jsco = { reg: 2, span: 1.30, dens: 1.30, leg: 0.62, stac: 0.55, ahead: -0.004, rest: 0.8, phr: [4, 6, 8], slide: 0.15, vib: 0.8, land: "root", sc: "blues", start: [0.25, 0, 0.5], rep: 0.06, bend: 0.9, nps: 13 };
+/* mccoy：ほぼ 16 分の速弾き、スタッカート気味・前ノリ（採譜の解説）、パッシング・半音階ほぼ無し（90% がペンタ） */
+VOICE_PROFILE.mccoy = { reg: 2, span: 1.20, dens: 1.50, leg: 0.50, stac: 0.85, ahead: -0.015, rest: 0.6, phr: [6, 8, 8], slide: 0.0, vib: 0.1, land: "nine", sc: "lydpenta", start: [0.25, 0, 0.5], rep: 0.04, bend: 0, nps: 14 };
+(function () {
+  function pool(st, arr) { if (VOICE_POOL[st]) VOICE_POOL[st] = VOICE_POOL[st].concat(arr); }      /* 既に候補がある曲種だけに足す（無い曲種に足すと、その人だけになる） */
+  pool("modern", ["mccoy", "jsco"]); pool("fusion", ["jsco"]); pool("fu_funk", ["jsco"]); pool("soul", ["jsco"]);
+  if (typeof VOICE_GRP !== "undefined") { VOICE_GRP.jsco = "fus"; VOICE_GRP.mccoy = "jazz"; }
+})();
+var LEX_SC = { mixob3: [0, 2, 3, 4, 5, 7, 9, 10], condemi: [0, 1, 3, 4, 6, 7, 9, 10], tdim: [0, 2, 3, 5, 6, 8, 9, 11], lyd7: [0, 2, 4, 6, 7, 9, 10], phryg: [0, 1, 3, 5, 7, 8, 10], alt: [0, 1, 3, 4, 6, 8, 10],
+  spanish: [0, 1, 4, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10], mixo: [0, 2, 4, 5, 7, 9, 10], aeol: [0, 2, 3, 5, 7, 8, 10], hmin: [0, 2, 3, 5, 7, 8, 11], ion: [0, 2, 4, 5, 7, 9, 11], lyd: [0, 2, 4, 6, 7, 9, 11],
+  locr: [0, 1, 3, 5, 6, 8, 10], pmaj: [0, 2, 4, 7, 9], pdom: [0, 2, 4, 7, 10], pmin: [0, 3, 5, 7, 10] };
+var LEX_JP = { scale: "拍ごとに音階を替える", side: "半音ずらし", dimshift: "短3度ずらし", sus4: "sus4 付き短三和音の分散", delay: "ディレイド・リゾルブ", encl: "囲い込みのターゲッティング", head: "句の頭に三和音・七の和音",
+  maj3: "長3度上のメジャー7th", mmaj7: "mM7 の分散", sixth: "6度ずらし", motif: "動機の半音平行移動", penta: "ペンタトニックの組み合わせ", pout: "ペンタの全音・半音ずらし" };
+var LEX_IN_STYLES = { swing: 1, bebop: 1, ballad: 1, bossa: 1, soul: 1, latin: 1, organjazz: 1, waltz: 1, blues: 1 };
+var LEX_MOD_STYLES = { modern: 1, odd: 1, fusion: 1, fu_corea: 1, fu_weather: 1, fu_metheny: 1, fu_funk: 1, fu_smooth: 1, fu_latin: 1, fu_prog: 1, mcl_fusion: 1, mcl_organ: 1, mcl_organtrio: 1, mcl_mahav: 1, mcl_acoustic: 1, guitartrio: 1 };
+function lexApply(song, R, beats, lines, info, opt) {
+  R = RNG((((((song.opt && song.opt.seed) || opt.seed || 1) * 7919) + 101) % 2147483647));      /* 自分の乱数（ほかの変化の結果を変えない） */
+  if (beats !== 4 && beats !== 3) return;
+  var so = song.opt || {}, style = so.style || opt.style, voice = so.voice || opt.voice || "";
+  if ((!voice || voice === "auto") && typeof voiceOf === "function" && typeof STYLES !== "undefined" && STYLES[style]) { try { voice = voiceOf(Object.assign({}, opt, so), STYLES[style]); } catch (eV) {} }
+  var tier = voice === "jsco" || voice === "hancock" || voice === "mccoy" ? voice : (LEX_MOD_STYLES[style] ? "mod" : (LEX_IN_STYLES[style] ? "in" : null));
+  if (!tier) return;
+  var stm = varStem(song, "solo") || null; if (!stm || !stm.notes.length) return;
+  var secs = (song.sections || []).filter(function (x) { return x.kind === "solo" || x.kind === "trade"; }); if (!secs.length) return;
+  var bpc = (song.barsPerChorus || 0) * beats;
+  var chordAt = function (t) { var sec = null, i; for (i = 0; i < song.sections.length; i++) if (t >= song.sections[i].at - 1e-6 && t < song.sections[i].at + song.sections[i].beats - 1e-6) sec = song.sections[i]; if (!sec || !song.chords || !song.chords.length) return null; var rel = (t - sec.at) + (sec.from || 0) * beats; if (bpc > 0) rel = ((rel % bpc) + bpc) % bpc; var c = song.chords[0]; for (i = 0; i < song.chords.length; i++) if (song.chords[i].at <= rel + 1e-6) c = song.chords[i]; return { root: ((c.root + (sec.tr || 0)) % 12 + 12) % 12, q: c.q }; };
+  var lo = 127, hi = 0; stm.notes.forEach(function (n) { if (n.p < lo) lo = n.p; if (n.p > hi) hi = n.p; });
+  var inSolo = function (t) { return secs.some(function (s) { return t >= s.at - 0.03 && t < s.at + s.beats - 0.03; }); };
+  var U = beats === 4 ? 2 : 3;      /* 見る単位：2 拍（3 拍子は 1 小節）。8 分の線は 2 拍で 4 音 */
+  var by = {}; stm.notes.forEach(function (n) { if (!inSolo(n.t)) return; var b = Math.floor((n.t + 0.03) / U) * U; (by[b] = by[b] || []).push(n); });
+  var keys = Object.keys(by).map(Number).sort(function (a, b) { return a - b; });
+  var isHalf = function (q) { return q === "m7b5"; }, kindOf = function (q) { return isHalf(q) ? "half" : (isDom(q) || q === "sus7" || q === "dom7s11" ? "dom" : (isMin(q) || q === "phryg" || q === "phryg11" ? "min" : "maj")); };
+  var abs = function (root, sh, rel) { return rel.map(function (x) { return (root + sh + x) % 12; }); };
+  /* 近い音へ寄せる（同じ音に潰れないよう、元の動きの向きに 1 つずらす） */
+  var snapLine = function (g, pcs) {
+    var prev = null, prevO = null;
+    g.forEach(function (n) {
+      var o = n.p, best = null, d, p;
+      for (d = 0; d <= 6 && best === null; d++) { var cand = [o + d, o - d]; if (prevO !== null && o < prevO) cand.reverse(); for (var k = 0; k < 2; k++) { p = cand[k]; if (p >= lo && p <= hi && pcs.indexOf(((p % 12) + 12) % 12) >= 0) { best = p; break; } } }
+      if (best === null) best = o;
+      if (prev !== null && best === prev && o !== prevO) { var dir = o > prevO ? 1 : -1; for (p = best + dir; Math.abs(p - best) <= 5; p += dir) if (p >= lo && p <= hi && pcs.indexOf(((p % 12) + 12) % 12) >= 0) { best = p; break; } }
+      prev = best; prevO = o; n.p = best;
+    });
+  };
+  /* 和音の分散（目安の高さから上か下へ） */
+  var arp = function (g, pcs, from, up) {
+    var start = from, p, out = [], cur; for (p = from; p >= from - 6; p--) if (pcs.indexOf(((p % 12) + 12) % 12) >= 0) { start = p; break; }
+    cur = start; out.push(cur);
+    while (out.length < g.length) { var step = up ? 1 : -1; for (p = cur + step; Math.abs(p - cur) <= 7; p += step) if (pcs.indexOf(((p % 12) + 12) % 12) >= 0) { cur = p; break; } if (cur < lo || cur > hi) { up = !up; cur = out[out.length - 1]; continue; } out.push(cur); }
+    g.forEach(function (n, i) { n.p = Math.max(lo, Math.min(hi, out[i])); });
+  };
+  var insideOf = function (c) { var k = kindOf(c.q); return k === "dom" ? LEX_SC.mixo : (k === "min" ? LEX_SC.dorian : (k === "half" ? LEX_SC.locr : (c.q === "maj7s11" ? LEX_SC.lyd : LEX_SC.ion))); };
+  /* 手の重み（語法・曲種ごと） */
+  var W = {
+    jsco: [["scale", 5], ["side", 1.2], ["dimshift", 1.0], ["sus4", 0.8], ["delay", 1.5], ["encl", 0.8]],
+    hancock: [["scale", 3], ["encl", 2.5], ["head", 1.8], ["sixth", 1], ["maj3", 0.8], ["mmaj7", 0.8], ["motif", 0.7], ["delay", 0.6]],
+    mccoy: [["penta", 8], ["pout", 0.8], ["head", 0.5]],
+    mod: [["scale", 2], ["encl", 2], ["delay", 1.5], ["penta", 2], ["head", 1.2], ["side", 0.8], ["dimshift", 0.6], ["sixth", 0.5], ["maj3", 0.4], ["sus4", 0.5], ["motif", 0.3]],
+    "in": [["encl", 3], ["delay", 2], ["head", 1.5], ["penta", 1], ["scale", 0.8]]
+  }[tier];
+  var rate = { jsco: 0.5, hancock: 0.42, mccoy: 0.62, mod: 0.18, "in": 0.1 }[tier];
+  var cnt = {}, skip = -1, k;
+  for (k = 0; k < keys.length; k++) {
+    var b = keys[k]; if (b <= skip) continue;
+    var g = by[b].filter(function (n) { return n.d <= 0.6; }).sort(function (x, y) { return x.t - y.t; });
+    if (g.length < 3 || !R.chance(rate)) continue;
+    var c = chordAt(g[0].t); if (!c) continue;
+    var kd = kindOf(c.q), dev = R.wpick(W), out = false;
+    var nb = by[b + U] && by[b + U].slice().sort(function (x, y) { return x.t - y.t; })[0], T = nb && Math.abs(nb.t - (b + U)) < 0.1 ? nb.p : null;
+    if (dev === "scale") {
+      var pick;
+      if (tier === "jsco" || tier === "mod") pick = kd === "min" ? R.wpick([[[0, "dorian"], 3], [[0, "mixo"], 1], [[0, "tdim"], 1], [[7, "alt"], 1], [[2, "pmin"], 1.5]]) : (kd === "half" ? R.wpick([[[5, "condemi"], 2], [[2, "alt"], 1]]) : R.wpick([[[0, "mixob3"], 3], [[0, "condemi"], 2], [[0, "tdim"], 1], [[0, "lyd7"], 1.5], [[0, "phryg"], 1], [[0, "alt"], 1.5], [[0, "spanish"], 1.5], [[0, "dorian"], 1]]));
+      else if (tier === "hancock") pick = kd === "dom" ? R.wpick([[[0, "condemi"], 3], [[0, "alt"], 3], [[0, "lyd7"], 1]]) : (kd === "half" ? R.wpick([[[5, "condemi"], 3], [[2, "alt"], 1.5], [[0, "dorian"], 0.5]]) : (kd === "min" ? R.wpick([[[0, "dorian"], 2], [[0, "hmin"], 1]]) : [0, "lyd"]));
+      else pick = kd === "dom" ? R.wpick([[[0, "condemi"], 2], [[0, "mixob3"], 1]]) : [0, kd === "min" ? "dorian" : (kd === "half" ? "locr" : "ion")];
+      if (kd === "maj" && tier !== "jsco" && pick[1] !== "lyd") pick = [0, R.chance(0.5) ? "lyd" : "ion"];
+      if (kd === "maj" && tier === "jsco" && c.q !== "maj" && c.q !== "maj6" && c.q !== "maj69") pick = R.wpick([[[0, "lyd"], 2], [[0, "ion"], 1], [[0, "lyd7"], 0.5]]);
+      snapLine(g, abs(c.root, pick[0], LEX_SC[pick[1]])); out = ["alt", "condemi", "tdim", "spanish", "phryg"].indexOf(pick[1]) >= 0 && kd !== "dom";
+    } else if (dev === "side") { snapLine(g, abs(c.root, R.chance(0.6) ? 1 : 11, kd === "dom" ? LEX_SC.phryg : insideOf(c))); out = true; }
+    else if (dev === "dimshift") { if (kd !== "dom" && tier !== "jsco") continue; snapLine(g, abs(c.root, R.pick([3, 6, 9]), LEX_SC.spanish)); out = true; }
+    else if (dev === "sus4") { arp(g, abs(c.root, R.pick([10, 9]), [0, 3, 5, 7]), g[0].p, R.chance(0.5)); out = true; }
+    else if (dev === "head") {
+      var hd = kd === "dom" ? R.wpick([[[0, [0, 4, 7]], 2], [[6, [0, 4, 7]], 1], [[0, [0, 4, 8]], 1]]) : (kd === "half" ? [8, [0, 4, 7, 10]] : (kd === "min" ? R.wpick([[[7, [0, 3, 7, 10]], 2], [[3, [0, 4, 7, 11]], 1]]) : R.wpick([[[0, [0, 4, 7]], 1], [[2, [0, 4, 7]], 1.5]])));
+      var h3 = g.slice(0, Math.min(g.length, hd[1].length)); arp(h3, abs(c.root, hd[0], hd[1]), h3[0].p, R.chance(0.6));
+    } else if (dev === "maj3") { if (kd !== "dom") continue; arp(g, abs(c.root, 4, [0, 4, 7, 11]), g[0].p, R.chance(0.5)); out = true; }
+    else if (dev === "mmaj7") { if (kd !== "dom") continue; arp(g, abs(c.root, 1, [0, 3, 7, 11]), g[0].p, R.chance(0.5)); out = true; }
+    else if (dev === "sixth") { if (kd !== "dom" && kd !== "half") continue; snapLine(g, abs(c.root, kd === "dom" ? 9 : 2, LEX_SC.alt)); out = true; }
+    else if (dev === "encl" || dev === "delay") {
+      if (T === null) continue;
+      var pat = dev === "encl" ? R.pick([[2, 1, -2, -1], [3, 4, 2, 1], [4, 2, -1, 1], [-1, 2, 1, -1]]) : R.pick([[1, -1], [-1, 1], [2, -1], [-2, 1]]);
+      var tail = g.slice(Math.max(0, g.length - pat.length)), off = pat.length - tail.length;
+      tail.forEach(function (n, i) { var p = T + pat[i + off]; if (p >= lo - 2 && p <= hi + 2) n.p = p; });
+    } else if (dev === "motif") {
+      var g1 = by[b + U], g2 = by[b + 2 * U]; if (!g1 || !g2 || g1.length !== g.length || g2.length !== g.length) continue;
+      g1 = g1.slice().sort(function (x, y) { return x.t - y.t; }); g2 = g2.slice().sort(function (x, y) { return x.t - y.t; });
+      if (g.some(function (n) { return n.p + 2 > hi; })) continue;
+      g1.forEach(function (n, i) { n.p = g[i].p + 1; }); g2.forEach(function (n, i) { n.p = g[i].p + 2; }); skip = b + 2 * U; out = false;
+    } else if (dev === "penta" || dev === "pout") {
+      var pp;
+      if (dev === "pout") pp = kd === "dom" ? R.pick([[2, "pdom"], [11, "pmin"]]) : [11, kd === "min" ? "pmin" : "pmaj"];
+      else pp = kd === "dom" ? R.wpick([[[0, "pdom"], 3], [[2, "pmaj"], 2], [[10, "pmaj"], 2], [[7, "pmaj"], 1]]) : (kd === "min" ? R.wpick([[[0, "pmin"], 2], [[3, "pmaj"], 2], [[10, "pmaj"], 1.5], [[5, "pmaj"], 1]]) : (kd === "half" ? [3, "pmin"] : R.wpick([[[0, "pmaj"], 2], [[2, "pmaj"], 2], [[7, "pmaj"], 1]])));
+      var g2b = g;      /* 2 拍ごと */
+      snapLine(g2b, abs(c.root, pp[0], LEX_SC[pp[1]]));
+      if (tier === "mccoy") g2b.forEach(function (n) { n.d = Math.min(n.d, 0.2); });      /* スタッカート気味 */
+      out = dev === "pout";
+    }
+    cnt[dev] = (cnt[dev] || 0) + U;
+    if (out && skip < b + U) skip = b + U;      /* 外した次の拍は、内側に戻す（触らない） */
+  }
+  var used = Object.keys(cnt); if (!used.length) return;
+  info.lex = { tier: tier, n: cnt };
+  lines.push("語法の手（" + ({ jsco: "ジョン・スコフィールド", hancock: "ハービー・ハンコック", mccoy: "マッコイ・タイナー", mod: "ジョンスコ・ハンコック・マッコイの手を少し", "in": "ターゲッティング等の内側の手を少し" })[tier] + "。採譜の分析から）：" + used.map(function (x) { return LEX_JP[x] + " " + cnt[x] + "拍"; }).join("・"));
+}
 
 function generateMain(opt) {
   if (FORMS[opt.form] && FORMS[opt.form].gen === "yamtrem") return generateYamTrem(opt);
@@ -30785,7 +30911,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 693;
+var BUILD_NO = 694;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
@@ -32740,6 +32866,8 @@ var KW_RULES = [
   [/チック・?コリア|chick\s*corea/i, { voice: "corea" }, 6, "語法：チック・コリア"],
   [/マイルス|miles\s*davis|モードジャズ|modal/i, { voice: "miles" }, 6, "語法：マイルス"],
   [/コルトレーン|coltrane|トレーン|trane/i, { voice: "trane" }, 6, "語法：コルトレーン"],
+  [/スコフィールド|scofield|ジョンスコ|john\s*sco/i, { voice: "jsco" }, 6, "語法：ジョン・スコフィールド"],
+  [/マッコイ|mccoy|タイナー|tyner/i, { voice: "mccoy" }, 6, "語法：マッコイ・タイナー"],
   [/ロリンズ|rollins/i, { voice: "rollins" }, 7, "語法：ソニー・ロリンズ"],
   /* 音源の作者・「〇〇風」の指示（第303版）：名前から、スタイル・語法・形式を選ぶ */
   [/ガレスピー|gillespie|バド・?パウエル|bud\s*powell|ソニー・?ロリンズ|sonny\s*rollins/i, { style: "bebop" }, 6, "ビバップの巨匠（ビバップ）"],

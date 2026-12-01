@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-02_fu_funk_chame16",
+  "date": "2026-12-02",
+  "style": "fu_funk",
+  "styleShort": "フュージョン：ハンコック型",
+  "styleLabel": "フュージョン：ハンコック型（ヘッドハンターズ・16分のファンク）",
+  "form": "chame16",
+  "formLabel": "ヘッドハンターズ型 16小節（im7 ⇄ IV7 の 2 コードのファンク・ヴァンプ、サビは ♭VII maj7 → ♭VI maj7 → V7♯9）",
+  "title": "Prism Vamp (Bbm)",
+  "key": "Bbm",
+  "tempo": 96,
+  "tempoGenerated": 96,
+  "bars": 109,
+  "seed": 20261201,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 26
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 26
+    },
+    {
+      "id": "comp",
+      "name": "Rhodes",
+      "prog": 4
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "A#m7",
+    "D#9",
+    "A#m7",
+    "D#9",
+    "A#m6",
+    "D#9",
+    "A#m7",
+    "D#9",
+    "G#maj7",
+    "G#maj7",
+    "F#maj7",
+    "F#maj7",
+    "G#maj7",
+    "F#maj7",
+    "Cm7",
+    "F7",
+    "F7alt"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-02_fu_funk_chame16/2026-12-02_fu_funk_chame16_midi-set.zip",
+    "midi": "demos/2026-12-02_fu_funk_chame16/2026-12-02_fu_funk_chame16_all.mid",
+    "info": "demos/2026-12-02_fu_funk_chame16/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-02_fu_funk_chame16/2026-12-02_fu_funk_chame16.mp3"
+}

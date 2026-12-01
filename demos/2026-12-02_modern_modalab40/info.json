@@ -1,0 +1,109 @@
+{
+  "id": "2026-12-02_modern_modalab40",
+  "date": "2026-12-02",
+  "style": "modern",
+  "styleShort": "モダン／フュージョン",
+  "styleLabel": "モダン／フュージョン（ストレート8分）",
+  "form": "modalab40",
+  "formLabel": "モーダル 40小節（マイルス型の速いモード：A16＝短調ドリアン→B16＝全音上のエオリアン→A8）",
+  "title": "Pentatonic Sunrise (Fm)",
+  "key": "Fm",
+  "tempo": 220,
+  "tempoGenerated": 220,
+  "bars": 254,
+  "seed": 20261202,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 26
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 26
+    },
+    {
+      "id": "comp",
+      "name": "Piano (quartal)",
+      "prog": 4
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm6",
+    "Fm11",
+    "Fm11",
+    "F7sus4",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "F7sus4",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "G7sus4",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "Gm9",
+    "G7sus4",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm11",
+    "Fm6",
+    "Fm11",
+    "Fm11"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-02_modern_modalab40/2026-12-02_modern_modalab40_midi-set.zip",
+    "midi": "demos/2026-12-02_modern_modalab40/2026-12-02_modern_modalab40_all.mid",
+    "info": "demos/2026-12-02_modern_modalab40/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    }
+  },
+  "audio": "demos/2026-12-02_modern_modalab40/2026-12-02_modern_modalab40.mp3"
+}
