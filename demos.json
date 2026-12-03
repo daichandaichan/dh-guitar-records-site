@@ -1,5 +1,126 @@
 [
  {
+  "id": "2026-12-03_waltz_manouche32",
+  "date": "2026-12-03",
+  "style": "waltz",
+  "styleShort": "ジャズ・ワルツ",
+  "styleLabel": "ジャズ・ワルツ",
+  "form": "manouche32",
+  "formLabel": "マヌーシュ AABA 32小節",
+  "title": "Rue des Lilas (F#m)",
+  "key": "F#m",
+  "tempo": 146,
+  "tempoGenerated": 146,
+  "bars": 141,
+  "seed": 20261203,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 25
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 25
+   },
+   {
+    "id": "comp",
+    "name": "Rhythm Gtr",
+    "prog": 26
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 32
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "F#m9",
+   "F#m6",
+   "Bm9",
+   "C#7b9",
+   "F#mMaj7",
+   "Dmaj7(#11)",
+   "G#m7b5",
+   "C#7b9",
+   "F#m6",
+   "F#m9",
+   "F#m9",
+   "Bm7",
+   "C#7b9",
+   "F#m6",
+   "A7b9",
+   "Dmaj7",
+   "D#7b9",
+   "G#m7b5",
+   "C#7b9",
+   "F#m6",
+   "Amaj7",
+   "Amaj7(#11)",
+   "Am7",
+   "D7",
+   "Gmaj7(#11)",
+   "Gmaj7",
+   "Am6",
+   "D7b9",
+   "Amaj7(#11)",
+   "G#m7b5",
+   "C#7b9",
+   "F#m6",
+   "F#m6",
+   "BmMaj7",
+   "C#7b9",
+   "F#m9",
+   "Dmaj7",
+   "G#m7b5",
+   "C#7alt",
+   "F#m9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-03_waltz_manouche32/2026-12-03_waltz_manouche32_midi-set.zip",
+   "midi": "demos/2026-12-03_waltz_manouche32/2026-12-03_waltz_manouche32_all.mid",
+   "info": "demos/2026-12-03_waltz_manouche32/info.md"
+  },
+  "playable": {
+   "Melody": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Solo": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Rhythm Gtr": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-03_waltz_manouche32/2026-12-03_waltz_manouche32.mp3",
+  "scorePages": [
+   "scores/2026-12-03_waltz_manouche32-1.png"
+  ],
+  "cover": "covers/2026-12-03_waltz_manouche32.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-02_fu_funk_chame16",
   "date": "2026-12-02",
   "style": "fu_funk",
