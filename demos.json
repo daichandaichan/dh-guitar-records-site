@@ -1,27 +1,5 @@
 [
  {
-  "id": "2026-12-05_indian_requiem",
-  "date": "2026-12-05",
-  "style": "indian",
-  "styleShort": "インド古典（シャクティ型）",
-  "styleLabel": "インド古典（シャクティ型）",
-  "form": "in_shakti",
-  "formLabel": "祈り → 主題 → 中間部 → 結び（ラーガ：プーリヤー・ダナーシュリー、7拍子）・約10分",
-  "title": "Requiem in Puriya Dhanasri",
-  "key": "D",
-  "tempo": 208,
-  "tempoGenerated": 208,
-  "seed": 7,
-  "rights": "© 2026 D・H Guitar Records.",
-  "status": "demo",
-  "files": {
-   "info": "demos/2026-12-05_indian_requiem/info.md"
-  },
-  "audio": "demos/2026-12-05_indian_requiem/requiem.mp3",
-  "cover": "covers/2026-12-05_indian_requiem.jpg",
-  "coverKind": "generated"
- },
- {
   "id": "2026-12-05_indian_winter-noon-raga",
   "date": "2026-12-05",
   "style": "indian",
@@ -724,6 +702,28 @@
    "scores/2026-12-02_fu_funk_funkblues12-1.png"
   ],
   "cover": "covers/2026-12-02_fu_funk_funkblues12.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-05_indian_requiem",
+  "date": "2026-12-01",
+  "style": "indian",
+  "styleShort": "インド古典（シャクティ型）",
+  "styleLabel": "インド古典（シャクティ型）",
+  "form": "in_shakti",
+  "formLabel": "祈り → 主題 → 中間部 → 結び（ラーガ：プーリヤー・ダナーシュリー、7拍子）・約10分",
+  "title": "Requiem in Puriya Dhanasri",
+  "key": "D",
+  "tempo": 208,
+  "tempoGenerated": 208,
+  "seed": 7,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-05_indian_requiem/info.md"
+  },
+  "audio": "demos/2026-12-05_indian_requiem/requiem.mp3",
+  "cover": "covers/2026-12-05_indian_requiem.jpg",
   "coverKind": "generated"
  },
  {
