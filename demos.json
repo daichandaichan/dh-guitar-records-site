@@ -1,5 +1,28 @@
 [
  {
+  "id": "2026-12-05_indian_winter-noon-raga",
+  "date": "2026-12-05",
+  "style": "indian",
+  "styleShort": "インド瞑想×DJ",
+  "styleLabel": "インド瞑想 × DJ ダウンテンポ（ラーガ：グジャリ・トーディー）",
+  "form": "indo_meditation",
+  "formLabel": "起承転結 140小節（ティーンタール16拍）・約7分",
+  "title": "Winter Noon Raga (Gujari Todi)",
+  "key": "D",
+  "tempo": 80,
+  "tempoGenerated": 80,
+  "bars": 140,
+  "seed": 20261205,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-05_indian_winter-noon-raga/info.md"
+  },
+  "audio": "demos/2026-12-05_indian_winter-noon-raga/winter-noon-raga.mp3",
+  "cover": "covers/2026-12-05_indian_winter-noon-raga.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-05_rk_britpop_rk_bp3",
   "date": "2026-12-05",
   "style": "rk_britpop",
