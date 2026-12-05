@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-05_rk_britpop_rk_bp3",
+  "date": "2026-12-05",
+  "style": "rk_britpop",
+  "styleShort": "ロック：ブリットポップ",
+  "styleLabel": "ロック：ブリットポップ（オアシス・ブラー型・アンセムのコーラス／ギター2本）",
+  "form": "rk_bp3",
+  "formLabel": "ブリットポップ：vi → V → IV → V（ほろ苦い短調寄り）16小節",
+  "title": "Tempo de Paris (Ab)",
+  "key": "Ab",
+  "tempo": 87,
+  "tempoGenerated": 87,
+  "bars": 93,
+  "seed": 20261205,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 27
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 27
+    },
+    {
+      "id": "comp",
+      "name": "Chord Gtr",
+      "prog": 27
+    },
+    {
+      "id": "gtr2",
+      "name": "Guitar 2 (rhythm riff)",
+      "prog": 30
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    },
+    {
+      "id": "gtr3",
+      "name": "Guitar 3 (harmony)",
+      "prog": 30
+    },
+    {
+      "id": "gtr4",
+      "name": "Guitar 4 (riff double / harmony)",
+      "prog": 30
+    }
+  ],
+  "chordsOneChorus": [
+    "Fm",
+    "Fm7",
+    "D#",
+    "D#",
+    "C#",
+    "C#",
+    "D#",
+    "D#",
+    "Fm",
+    "Fm9",
+    "D#",
+    "D#",
+    "C#",
+    "C#",
+    "G#",
+    "G#"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-05_rk_britpop_rk_bp3/2026-12-05_rk_britpop_rk_bp3_midi-set.zip",
+    "midi": "demos/2026-12-05_rk_britpop_rk_bp3/2026-12-05_rk_britpop_rk_bp3_all.mid",
+    "info": "demos/2026-12-05_rk_britpop_rk_bp3/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Chord Gtr": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 4 (riff double / harmony)": {
+      "tuning": "7dropA",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 3 (harmony)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 2 (rhythm riff)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    }
+  },
+  "audio": "demos/2026-12-05_rk_britpop_rk_bp3/2026-12-05_rk_britpop_rk_bp3.mp3"
+}
