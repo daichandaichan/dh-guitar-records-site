@@ -26095,9 +26095,9 @@ function generateP(opt) {                                                       
       } catch (eT4) {}
     }
     if (soloK) { try { sgV._soloBase = soloBaseOf(soloK, opt.form); soloMerge(sgV, soloK); soloHuman(sgV, soloK, opt); if (soloK === "cgsolo" && opt.yamPat !== false) { try { yamPatApply(sgV, opt); yamDynApply(sgV, opt); } catch (eYM) { if (typeof console !== "undefined" && console.warn) console.warn("yamPat:", eYM && eYM.message); } } if (soloK === "flsolo" && /^(soleamod|solealetra|soleaporbuleria|pormedio|cana|serrana|petenera|verdiales|colombianas|milonga|garrotin|zambra|tanguillo|sevillanas)/.test(String(opt.form || ""))) { try { yamOtherApply(sgV, opt, "flsolo"); } catch (eYO) { if (typeof console !== "undefined" && console.warn) console.warn("yamOther:", eYO && eYO.message); } }
-    if (soloK === "flsolo" && (opt.tangosPM || (opt.tangosPM !== false && /^(tangos|rumba|bulerias|sole12|alegrias|taranta|minera|cantinas|fandangos|zapateado|tientos|seguiriya|rondena|granaina|guajira12|malaguena)/.test(String(opt.form || ""))))) { try { tangosPMApply(sgV, opt); yamOtherApply(sgV, opt, "flsolo"); } catch (eTP) { if (typeof console !== "undefined" && console.warn) console.warn("tangosPM:", eTP && eTP.message); } } if (soloK === "flsolo" && /^(farruca|tanguillo)/.test(String(opt.form || ""))) { try { yamOtherApply(sgV, opt, "flsolo"); } catch (eFa) { if (typeof console !== "undefined" && console.warn) console.warn("yamOther:", eFa && eFa.message); } } sgV.opt.style = soloK; if (sgV.optIn) sgV.optIn.style = soloK; sgV.sty = STYLES[soloK]; } catch (eS) { if (typeof console !== "undefined" && console.warn) console.warn("solo:", eS && eS.message); } }
+    if (soloK === "flsolo" && (opt.tangosPM || (opt.tangosPM !== false && /^(tangos|rumba|bulerias|sole12|alegrias|taranta|minera|cantinas|fandangos|zapateado|tientos|seguiriya|rondena|granaina|guajira12|malaguena)/.test(String(opt.form || ""))))) { try { tangosPMApply(sgV, opt); yamOtherApply(sgV, opt, "flsolo"); } catch (eTP) { if (typeof console !== "undefined" && console.warn) console.warn("tangosPM:", eTP && eTP.message); } } if (soloK === "flsolo" && /^(farruca|tanguillo)/.test(String(opt.form || ""))) { try { yamOtherApply(sgV, opt, "flsolo"); } catch (eFa) { if (typeof console !== "undefined" && console.warn) console.warn("yamOther:", eFa && eFa.message); } } if (soloK === "flsolo" && flStoryWanted(opt)) { try { flStoryApply(sgV, opt); } catch (eFS) { FLST_X = null; if (typeof console !== "undefined" && console.warn) console.warn("flStory:", eFS && eFS.stack); } } sgV.opt.style = soloK; if (sgV.optIn) sgV.optIn.style = soloK; sgV.sty = STYLES[soloK]; } catch (eS) { if (typeof console !== "undefined" && console.warn) console.warn("solo:", eS && eS.message); } }
     if (!soloK && opt.style === "gypsy") { try { gypsyCompReach(sgV); } catch (eG) {} }      /* リズムギターを押さえられる和音に */
-    if (opt.playFix !== false) { try { guitarStemPlayable(sgV, opt); } catch (eP) {} }
+    if (opt.playFix !== false && !sgV.flStory) { try { guitarStemPlayable(sgV, opt); } catch (eP) {} }
     if (opt.themeFix !== false && !opt.theme && !opt.noThemeFix && !soloK && (THEME_FIX[opt.style] || /^(rk_|fu_|mcl_)/.test(opt.style))) {          /* 変化の在庫（強拍へ寄せる・別の和音の音へ・反復進行）が、あとから半音のぶつかりを作るので、もう一度、土台を整える */
       try {
         var stT = sgV.stems.filter(function (z0) { return z0.id === "mel"; })[0];
@@ -26108,7 +26108,7 @@ function generateP(opt) {                                                       
         }
       } catch (eT3) {}
     }
-    if (opt.padFix !== false && opt.harmFix !== false) { try { sgV._padFix = padClashFix(sgV, opt); } catch (eK) {} }          /* パッドと旋律の半音のぶつかり */      /* フラメンコ・クラシックギターを弾ける範囲に */
+    if (opt.padFix !== false && opt.harmFix !== false && !sgV.flStory) { try { sgV._padFix = padClashFix(sgV, opt); } catch (eK) {} }          /* パッドと旋律の半音のぶつかり */      /* フラメンコ・クラシックギターを弾ける範囲に */
     if (opt.fugue === "art" && (opt.style === "orchestra" || opt.style === "baroque")) { try { sgV = fugueArt(sgV, opt); if (sgV.optIn) sgV.optIn.fugue = "art"; } catch (eF) { if (typeof console !== "undefined" && console.warn) console.warn("fugue:", eF && eF.message); } }      /* 本格フーガ（2026-11-19） */
     try { endTail(sgV, opt); } catch (eT) {} }
   return sgV;
@@ -28153,6 +28153,527 @@ function lexApply(song, R, beats, lines, info, opt) {
   var used = Object.keys(cnt); if (!used.length) return;
   info.lex = { tier: tier, n: cnt };
   lines.push("語法の手（" + ({ jsco: "ジョン・スコフィールド", hancock: "ハービー・ハンコック", mccoy: "マッコイ・タイナー", mod: "ジョンスコ・ハンコック・マッコイの手を少し", "in": "ターゲッティング等の内側の手を少し" })[tier] + "。採譜の分析から）：" + used.map(function (x) { return LEX_JP[x] + " " + cnt[x] + "拍"; }).join("・"));
+}
+/* ===================== フラメンコギター・ソロの組み立て直し（起承転結・2026-12-05） =====================
+   ユーザー「パターンがずっと一緒」「単調な感じが否めない」。旧：伴奏の曲を1本にまとめ、同じ型を並べていた。
+   新：曲全体を、奏法の部品（導入・トレモロ・分散和音・親指・ピカード・アルサプア・ラスゲアード・結び）から組む。
+   ・どの曲にも 導入／トレモロ／分散和音／ピカード／アルサプア／ラスゲアード を必ず入れる（順番・型・和音の回し方は seed で変わる）
+   ・起（静かに／呼び込み）→承（歌う・広げる）→転（速く・強く）→結（回想か締め）
+   ・区間の長さは、必ずコンパス（12拍・8拍）の整数倍。アクセントの位置は曲種ごと
+   ・音は、押さえる形（開放弦の調＋セハ）の上で作り、13フレットまで。教則本の旋律は写さず、型だけ
+   opt.flStory === false で従来の作り方。テーマや和音進行を指定した曲も従来のまま。 */
+var FLST_OPEN = [40, 45, 50, 55, 59, 64];
+var FLST_X = null;
+/* 押さえの形：6弦→1弦のフレット（x は鳴らさない）。pc＝調の主音の音名、sh[役]＝[形, 和音の根音（主音から）, 種類] */
+var FLST_TOQUE = {
+  phrE: { pc: 4, jp: "ポル・アリーバ（E の形）", sc: [0, 1, 3, 5, 7, 8, 10], sh: { I: ["022100", 0, "maj"], II: ["133200", 1, "maj"], III: ["320003", 3, "maj"], iv: ["x02210", 5, "min"], VI: ["x32010", 8, "maj"], vii: ["xx0231", 10, "min"] } },
+  phrA: { pc: 9, jp: "ポル・メディオ（A の形）", sc: [0, 1, 3, 5, 7, 8, 10], sh: { I: ["x02220", 0, "maj"], II: ["x13330", 1, "maj"], III: ["x32010", 3, "maj"], iv: ["xx0231", 5, "min"], VI: ["xx3211", 8, "maj"], vii: ["355333", 10, "min"] } },
+  phrFs: { pc: 6, jp: "ポル・タランタ（F# の形）", sc: [0, 1, 3, 5, 7, 8, 10], sh: { I: ["244300", 0, "maj"], II: ["355400", 1, "maj"], III: ["x02220", 3, "maj"], iv: ["x24432", 5, "min"], VI: ["xx0232", 8, "maj"], vii: ["022000", 10, "min"] } },
+  phrB: { pc: 11, jp: "ポル・グラナイーナ（B の形）", sc: [0, 1, 3, 5, 7, 8, 10], sh: { I: ["x24440", 0, "maj"], II: ["x32000", 1, "maj"], III: ["xx0232", 3, "maj"], iv: ["022000", 5, "min"], VI: ["320003", 8, "maj"], vii: ["x02210", 10, "min"] } },
+  majA: { pc: 9, jp: "A の形", sc: [0, 2, 4, 5, 7, 9, 11], sh: { I: ["x02220", 0, "maj"], V: ["020100", 7, "dom7"], IV: ["xx0232", 5, "maj"], ii: ["x24432", 2, "min"], vi: ["244222", 9, "min"] } },
+  majE: { pc: 4, jp: "E の形", sc: [0, 2, 4, 5, 7, 9, 11], sh: { I: ["022100", 0, "maj"], V: ["x21202", 7, "dom7"], IV: ["x02220", 5, "maj"], ii: ["244222", 2, "min"], vi: ["x46654", 9, "min"] } },
+  majC: { pc: 0, jp: "C の形", sc: [0, 2, 4, 5, 7, 9, 11], sh: { I: ["x32010", 0, "maj"], V: ["320001", 7, "dom7"], IV: ["xx3211", 5, "maj"], ii: ["xx0231", 2, "min"], vi: ["x02210", 9, "min"] } },
+  minA: { pc: 9, jp: "Am の形", sc: [0, 2, 3, 5, 7, 8, 10], sh: { i: ["x02210", 0, "min"], iv: ["xx0231", 5, "min"], V: ["020100", 7, "dom7"], VI: ["xx3211", 8, "maj"], VII: ["320003", 10, "maj"], III: ["x32010", 3, "maj"] } },
+  minE: { pc: 4, jp: "Em の形", sc: [0, 2, 3, 5, 7, 8, 10], sh: { i: ["022000", 0, "min"], iv: ["x02210", 5, "min"], V: ["x21202", 7, "dom7"], VI: ["x32010", 8, "maj"], VII: ["xx0232", 10, "maj"], III: ["320003", 3, "maj"] } },
+  minD: { pc: 2, jp: "Dm の形", sc: [0, 2, 3, 5, 7, 8, 10], sh: { i: ["xx0231", 0, "min"], iv: ["355333", 5, "min"], V: ["x02020", 7, "dom7"], VI: ["x13331", 8, "maj"], VII: ["x32010", 10, "maj"], III: ["xx3211", 3, "maj"] } }
+};
+/* 和音の回し方（1コンパスの中の [拍, 役]） */
+var FLST_CYC = {
+  solea: [[[0, "I"], [2, "II"], [9, "I"]], [[0, "iv"], [3, "III"], [6, "II"], [9, "I"]], [[0, "VI"], [3, "III"], [6, "II"], [9, "I"]], [[0, "I"], [2, "iv"], [6, "II"], [9, "I"]], [[0, "III"], [6, "II"], [9, "I"]]],
+  bul: [[[0, "I"], [2, "II"], [10, "I"]], [[0, "iv"], [3, "III"], [6, "II"], [10, "I"]], [[0, "II"], [3, "I"], [6, "II"], [10, "I"]], [[0, "VI"], [3, "III"], [6, "II"], [10, "I"]], [[0, "I"], [6, "II"], [10, "I"]]],
+  seg: [[[0, "iv"], [4, "III"], [7, "II"], [10, "I"]], [[0, "I"], [4, "II"], [10, "I"]], [[0, "VI"], [4, "III"], [7, "II"], [10, "I"]], [[0, "III"], [7, "II"], [10, "I"]]],
+  fand: [[[0, "I"], [3, "II"], [6, "III"], [9, "II"]], [[0, "VI"], [6, "III"], [9, "II"]], [[0, "III"], [3, "VI"], [6, "II"], [9, "I"]], [[0, "iv"], [3, "III"], [6, "II"], [9, "I"]]],
+  duple: [[[0, "iv"], [2, "III"], [4, "II"], [6, "I"]], [[0, "I"], [2, "II"], [4, "I"], [6, "I"]], [[0, "II"], [2, "III"], [4, "II"], [6, "I"]], [[0, "VI"], [2, "III"], [4, "II"], [6, "I"]], [[0, "II"], [6, "I"]]],
+  libre: [[[0, "I"], [4, "II"], [6, "I"]], [[0, "iv"], [4, "II"]], [[0, "III"], [4, "II"], [6, "I"]], [[0, "VI"], [4, "III"]], [[0, "II"], [4, "I"]]],
+  maj12: [[[0, "I"], [2, "V"]], [[0, "V"], [9, "I"]], [[0, "I"]], [[0, "I"], [3, "IV"], [6, "V"], [9, "I"]], [[0, "vi"], [3, "ii"], [6, "V"], [9, "I"]]],
+  maj8: [[[0, "I"], [4, "V"]], [[0, "V"], [4, "I"]], [[0, "IV"], [2, "I"], [4, "V"], [6, "I"]], [[0, "vi"], [2, "ii"], [4, "V"], [6, "I"]]],
+  min8: [[[0, "i"], [4, "iv"], [6, "i"]], [[0, "iv"], [2, "i"], [4, "V"], [6, "i"]], [[0, "VII"], [2, "III"], [4, "VI"], [6, "V"]], [[0, "i"], [2, "VI"], [4, "V"], [6, "i"]]],
+  min12: [[[0, "i"], [6, "V"], [10, "i"]], [[0, "iv"], [3, "i"], [6, "V"], [10, "i"]], [[0, "VII"], [3, "III"], [6, "VI"], [8, "V"]], [[0, "i"], [3, "iv"], [6, "V"], [10, "i"]]],
+  silencio: [[[0, "i"], [6, "V"]], [[0, "iv"], [6, "i"]], [[0, "i"], [3, "iv"], [6, "V"], [9, "i"]], [[0, "V"], [9, "i"]]]
+};
+/* 曲種の性格：unit＝コンパスの拍数、acc＝アクセント、mood（jondo＝深い／fiesta＝祭り／libre＝自由） */
+var FLST_PALO = [
+  [/^(sole12|solealetra|soleamod|cana)/, { jp: "ソレア系", unit: 12, acc: [2, 5, 7, 9, 11], cyc: "solea", mode: "phr", mood: "jondo", tq: ["phrE", "phrA"] }],
+  [/^soleaporbuleria/, { jp: "ソレア・ポル・ブレリア", unit: 12, acc: [2, 5, 7, 9, 11], cyc: "solea", mode: "phr", mood: "mid", tq: ["phrA", "phrE"] }],
+  [/^(buleria|phrygvamp)/, { jp: "ブレリア", unit: 12, acc: [0, 3, 6, 8, 10], cyc: "bul", mode: "phr", mood: "fiesta", tq: ["phrA", "phrE"] }],
+  [/^(seguiriya|serrana)/, { jp: "シギリージャ系", unit: 12, acc: [0, 2, 4, 7, 10], cyc: "seg", mode: "phr", mood: "jondo", tq: ["phrA", "phrE"] }],
+  [/^(alegrias|cantinas)/, { jp: "アレグリアス系", unit: 12, acc: [2, 5, 7, 9, 11], cyc: "maj12", mode: "maj", mood: "fiesta", tq: ["majA", "majE", "majC"], silencio: true }],
+  [/^(taranta|minera)/, { jp: "タランタ系（リブレ）", unit: 8, acc: [0, 4], cyc: "libre", mode: "phr", mood: "libre", tq: ["phrFs", "phrB", "phrE", "phrA"] }],
+  [/^granaina/, { jp: "グラナイーナ（リブレ）", unit: 8, acc: [0, 4], cyc: "libre", mode: "phr", mood: "libre", tq: ["phrB", "phrE", "phrFs", "phrA"] }],
+  [/^(rondena|malaguena)/, { jp: "ロンデーニャ／マラゲーニャ（リブレ）", unit: 8, acc: [0, 4], cyc: "libre", mode: "phr", mood: "libre", tq: ["phrE", "phrFs", "phrA", "phrB"] }],
+  [/^tientos/, { jp: "ティエントス", unit: 8, acc: [0, 2, 4, 6], cyc: "duple", mode: "phr", mood: "jondo", tq: ["phrA", "phrE"] }],
+  [/^(tangos|pormedio|zambra|auto16m)/, { jp: "タンゴス系", unit: 8, acc: [1, 2, 3, 5, 6, 7], cyc: "duple", mode: "phr", mood: "mid", tq: ["phrA", "phrE"] }],
+  [/^rumba/, { jp: "ルンバ", unit: 8, acc: [0, 1.5, 3, 4, 5.5, 7], cyc: "duple", mode: "phr", mood: "fiesta", tq: ["phrA", "phrE", "phrFs", "phrB"] }],
+  [/^(fandangos|verdiales)/, { jp: "ファンダンゴ系", unit: 12, acc: [0, 3, 6, 9], cyc: "fand", mode: "phr", mood: "mid", tq: ["phrE", "phrA", "phrB", "phrFs"] }],
+  [/^farruca/, { jp: "ファルーカ", unit: 8, acc: [0, 2, 4, 6], cyc: "min8", mode: "min", mood: "mid", tq: ["minA", "minE", "minD"] }],
+  [/^milonga/, { jp: "ミロンガ", unit: 8, acc: [0, 1.5, 2, 3, 4, 5.5, 6, 7], cyc: "min8", mode: "min", mood: "jondo", tq: ["minA", "minE", "minD"] }],
+  [/^petenera/, { jp: "ペテネーラ", unit: 12, acc: [0, 3, 6, 8, 10], cyc: "min12", mode: "min", mood: "jondo", tq: ["minA", "minE", "minD"] }],
+  [/^guajira/, { jp: "グアヒーラ", unit: 12, acc: [0, 3, 6, 8, 10], cyc: "maj12", mode: "maj", mood: "mid", tq: ["majA", "majE", "majC"] }],
+  [/^(colombianas|garrotin)/, { jp: "コロンビアーナス／ガロティン", unit: 8, acc: [0, 2, 4, 6], cyc: "maj8", mode: "maj", mood: "mid", tq: ["majA", "majC", "majE"] }],
+  [/^sevillanas/, { jp: "セビジャーナス", unit: 12, acc: [0, 3, 6, 9], cyc: "maj12", mode: "maj", mood: "fiesta", tq: ["majA", "majE", "majC"] }],
+  [/^(zapateado|tanguillo)/, { jp: "サパテアード／タンギージョ", unit: 12, acc: [0, 3, 6, 9], cyc: "maj12", mode: "maj", mood: "fiesta", tq: ["majC", "majA", "majE"] }]
+];
+function flStoryPalo(form, tempo) {
+  var i; for (i = 0; i < FLST_PALO.length; i++) if (FLST_PALO[i][0].test(form)) return FLST_PALO[i][1];
+  if (/^autoc/.test(form)) return flStoryPalo(tempo > 150 ? "bulerias12" : "sole12", tempo);
+  return null;
+}
+function flStoryWanted(opt) {
+  return opt.flStory !== false && opt.tangosPM !== true && !(opt.theme && opt.theme.length) && !opt.customProg && !/^fltrem/.test(String(opt.form || ""));
+}
+
+/* ---------- 道具 ---------- */
+function flsShape(role) {
+  var X = FLST_X, e = X.TQ.sh[role] || X.TQ.sh[X.home], out = [], i;
+  for (i = 0; i < 6; i++) { var c = e[0].charAt(i); if (c === "x") continue; var f = +c; if (f + X.capo > 13) continue; out.push({ s: 6 - i, f: f, p: FLST_OPEN[i] + f }); }
+  return out;                                                                    /* 低い弦から */
+}
+function flsRoleAt(cyc, bt) { var r = cyc[0][1], i; for (i = 0; i < cyc.length; i++) if (cyc[i][0] <= bt + 1e-6) r = cyc[i][1]; return r; }
+function flsAcc(bt) { var X = FLST_X, a = X.P.acc, u = X.P.unit, m = ((bt % u) + u) % u, i; for (i = 0; i < a.length; i++) if (Math.abs(a[i] - m) < 0.02) return true; return false; }
+function flsAdd(t, d, p, v, kind) {
+  var X = FLST_X; if (p < 40 || p + X.capo > 83) { while (p + X.capo > 83) p -= 12; while (p < 40) p += 12; }
+  X.ev.push({ t: t, d: Math.max(0.04, d), p: p, v: Math.round(v), k: kind || "" });
+}
+function flsMs(ms) { return ms / 1000 * FLST_X.tempo / 60; }
+/* 1秒に何音まで、で拍の割り方を選ぶ */
+function flsSub(max, list) { var T = FLST_X.tempo, i; for (i = 0; i < list.length; i++) if (list[i] * T / 60 <= max) return list[i]; return list[list.length - 1]; }
+/* かき鳴らし：弦の本数 n（0＝全部）、up＝上げ（高い弦から） */
+function flsStrum(t, role, d, v, up, n, gapMs) {
+  var sh = flsShape(role);
+  if (n) sh = up ? sh.slice(-n) : sh.slice(0, n);
+  var arr = up ? sh.slice().reverse() : sh, gap = flsMs(gapMs == null ? 11 : gapMs);
+  arr.forEach(function (x, i) { flsAdd(t + i * gap, Math.max(0.1, d - i * gap), x.p, v - (up ? 5 : 0) + (i === 0 ? 4 : 0) - (i % 2) * 3, "ras"); });
+}
+function flsRoll(t, role, d, v, spreadBeats) {
+  var sh = flsShape(role), g = (spreadBeats || 0.5) / Math.max(1, sh.length - 1);
+  sh.forEach(function (x, i) { flsAdd(t + i * g, d - i * g, x.p, v - 6 + (i === sh.length - 1 ? 12 : 0) + (i === 0 ? 4 : 0), "roll"); });
+}
+function flsBass(role, alt) {                                                    /* 和音の低音（alt＝2番目の低音） */
+  var sh = flsShape(role), X = FLST_X, root = (X.TQ.pc + (X.TQ.sh[role] || X.TQ.sh[X.home])[1]) % 12, i;
+  if (!alt) { for (i = 0; i < sh.length && i < 3; i++) if (sh[i].p % 12 === root) return sh[i].p; return sh[0].p; }
+  return sh[Math.min(1, sh.length - 1)].p;
+}
+/* 音階（書いた調の高さ）：役が I のフリジアンは長3度に */
+function flsScale(lo, hi, role) {
+  var X = FLST_X, out = [], p, sc = X.TQ.sc.slice();
+  if (X.TQ.sc[1] === 1 && role === "I") sc = [0, 1, 4, 5, 7, 8, 10];
+  if (X.mode === "min" && role === "V") sc = [0, 2, 3, 5, 7, 8, 11];
+  hi = Math.min(hi, 64 + 13 - X.capo);
+  for (p = lo; p <= hi; p++) if (sc.indexOf(((p - X.TQ.pc) % 12 + 12) % 12) >= 0) out.push(p);
+  return out;
+}
+function flsNear(list, p) { var b = 0, i; for (i = 1; i < list.length; i++) if (Math.abs(list[i] - p) < Math.abs(list[b] - p)) b = i; return b; }
+function flsChordPcs(role) { var o = {}; flsShape(role).forEach(function (x) { o[x.p % 12] = 1; }); return o; }
+/* 旋律の次の音：段を1つ進めて、強拍では和音の音へ寄せる */
+function flsSnap(list, i, role) { var pcs = flsChordPcs(role), k; for (k = 0; k < 4; k++) { if (pcs[list[i] % 12]) return i; var j = i + (k % 2 ? k + 1 : -(k + 1)); if (list[j] != null && pcs[list[j] % 12]) return j; } return i; }
+/* 旋律の形（8点ぶんの上り下り）。seed と区間ごとに選ぶ */
+var FLST_CONTOUR = [[0, 1, 2, 1, 0, -1, -2, -1], [2, 1, 0, -1, 1, 0, -1, -2], [0, 0, 1, 2, 3, 2, 1, 0], [3, 3, 2, 1, 2, 2, 1, 0], [0, 2, 1, 3, 2, 4, 3, 2], [4, 3, 2, 1, 0, 1, 0, -1], [0, -1, 0, 2, 1, 0, -1, 0], [1, 2, 3, 3, 2, 3, 1, 0], [0, 1, 0, 3, 2, 1, 2, 0], [5, 4, 3, 4, 2, 3, 1, 2]];
+
+/* 低音をいちばん楽な（フレットの低い）所で押さえたまま、高音（1弦か2弦）に指が届くか */
+function flsReach(bass, mel) {
+  var fb = 99, i; for (i = 0; i < 3; i++) { var f = bass - FLST_OPEN[i]; if (f >= 0 && f < fb) fb = f; }
+  return [64, 59].some(function (o) { var g = mel - o; return g >= 0 && g <= 13 && (g === 0 || (fb === 0 && g <= 8) || Math.abs(g - fb) <= 3); });
+}
+/* ---------- 締め（コンパスの終わり） ---------- */
+function flsCierre(t, role, len, v, kind) {
+  var X = FLST_X, home = X.home;
+  if (kind === 0) {                                     /* アクセントで2発＋止める */
+    flsStrum(t, role, Math.min(0.45, len / 4), v + 12, false, 0, 14);
+    flsStrum(t + len / 2, home, Math.min(1.2, len / 2), v + 18, false, 0, 16);
+  } else if (kind === 1) {                              /* 下りの走り→主和音 */
+    var k = flsSub(8.5, [4, 3, 2, 1]), n = Math.max(3, Math.round((len - len / 3) * k)), sc = flsScale(45, 69, home), i0 = Math.min(sc.length - 1, flsNear(sc, flsBass(home)) + n - 1), i;
+    for (i = 0; i < n; i++) flsAdd(t + i * (len - len / 3) / n, (len - len / 3) / n * 0.95, sc[Math.max(0, i0 - i)], v + (i % k === 0 ? 8 : -2), "cierre");
+    flsStrum(t + len - len / 3, home, len / 3, v + 16, false, 0, 15);
+  } else if (kind === 2) {                              /* 3連のかき鳴らし→主和音 */
+    var u = len / 6, j; for (j = 0; j < 4; j++) flsStrum(t + j * u, role, u * 0.9, v + (j === 0 ? 10 : -4) + j * 2, j === 2, j === 2 ? 3 : 0, 8);
+    flsStrum(t + 4 * u, home, 2 * u, v + 18, false, 0, 15);
+  } else {                                              /* 和音をほどいて置く（静かな締め） */
+    flsRoll(t, home, len, v - 4, Math.min(0.9, len * 0.45));
+  }
+}
+/* コンパスの末尾の長さ（締めの分） */
+function flsTailLen() { var u = FLST_X.P.unit; return u === 12 ? (FLST_X.P.cyc === "fand" || FLST_X.P.acc[0] === 0 && FLST_X.P.acc[1] === 3 && FLST_X.P.acc[3] === 9 ? 3 : (FLST_X.P.cyc === "seg" || FLST_X.P.cyc === "bul" ? 2 : 3)) : 2; }
+
+/* ---------- 起：導入 ---------- */
+var FLST_INTRO = {
+  libre: { jp: "和音をほどき、単音で呼ぶ（間を大きく）", run: function (T, n, cyc, v) {
+    var X = FLST_X, u = X.P.unit, c, sc = flsScale(50, 72), i = flsNear(sc, 64), ct = X.R.pick(FLST_CONTOUR);
+    for (c = 0; c < n; c++) { var t = T + c * u, role = flsRoleAt(cyc(c), 0), j, at = [u * 0.34, u * 0.5, u * 0.625, u * 0.75];
+      flsRoll(t, role, u * 0.33, v - 4, u * 0.12);
+      for (j = 0; j < 4; j++) { var k = Math.max(0, Math.min(sc.length - 1, i + ct[(j + c * 4) % 8])); flsAdd(t + at[j], j === 3 ? u * 0.22 : u * 0.12, sc[k], v + (j === 0 ? 6 : -2), "mel"); } } } },
+  bordon: { jp: "親指の低音の歌と、アクセントの和音", run: function (T, n, cyc, v) {
+    var X = FLST_X, u = X.P.unit, c, bt, sc = flsScale(40, 57), i = flsNear(sc, 47), ct = X.R.pick(FLST_CONTOUR), step = flsSub(5, [2, 1, 0.5]), st = 1 / step, q = 0;
+    for (c = 0; c < n; c++) { for (bt = 0; bt < u - 1e-6; bt += Math.max(st, 1)) { var role = flsRoleAt(cyc(c), bt), t = T + c * u + bt;
+        if (flsAcc(bt) && bt > 0) { flsStrum(t, role, 0.8, v + 4, false, 0, 24); continue; }
+        if (X.R.chance(0.2)) continue;
+        var k = flsSnap(sc, Math.max(0, Math.min(sc.length - 1, i + ct[q++ % 8])), role); flsAdd(t, 0.9, sc[k], v + 8, "mel");
+        if (X.R.chance(0.35)) flsAdd(t + 0.5, 0.45, sc[Math.max(0, k - 1)], v - 2, "mel"); } } } },
+  campana: { jp: "開放弦を鳴らしたまま、高い音を置く（カンパネーラ）", run: function (T, n, cyc, v) {
+    var X = FLST_X, u = X.P.unit, c, j, sc = flsScale(55, 74), i = flsNear(sc, 67), ct = X.R.pick(FLST_CONTOUR);
+    for (c = 0; c < n; c++) { var t = T + c * u, cy = cyc(c);
+      for (j = 0; j < 4; j++) { var bt = j * u / 4, role = flsRoleAt(cy, bt), tt = t + bt, k = Math.max(0, Math.min(sc.length - 1, i + ct[(c * 4 + j) % 8]));
+        flsAdd(tt, u / 4, flsBass(role), v - 2, "bass"); flsAdd(tt + u / 16, u / 5, sc[k], v + 10, "mel"); flsAdd(tt + u / 8, u / 8, 59, v - 12, "open"); flsAdd(tt + u * 3 / 16, u / 16, sc[Math.max(0, k - 1)], v - 4, "mel"); } } } },
+  llamada: { jp: "ラスゲアードの呼び込み（リャマーダ）", run: function (T, n, cyc, v) {
+    var X = FLST_X, u = X.P.unit, c, bt;
+    for (c = 0; c < n; c++) { var t = T + c * u, cy = cyc(c), last = c === n - 1;
+      for (bt = 0; bt < u - (last ? flsTailLen() : 0) - 1e-6; bt += 1) { var role = flsRoleAt(cy, bt);
+        if (flsAcc(bt)) flsStrum(t + bt, role, 0.7, v + 12 + c * 3, false, 0, 15);
+        else if (c > 0 && (bt % 2 === 1)) flsStrum(t + bt + 0.5, role, 0.3, v - 10, true, 3, 8);
+        else if (bt === 0) flsAdd(t, 0.9, flsBass(role), v + 8, "bass"); }
+      if (last) flsCierre(t + u - flsTailLen(), flsRoleAt(cy, u - flsTailLen()), flsTailLen(), v + 4, 2); } } }
+};
+
+/* ---------- トレモロ ---------- */
+function flsTremolo(T, n, cyc, v, vari, memo) {
+  var X = FLST_X, u = X.P.unit, c, bt;
+  /* 1拍を5つ（16分の5連符）：親指の低音＋同じ高音4回（p-i-a-m-i・2026-12-05 ユーザー指示）。速すぎる曲種（♩150超）だけ、2拍を5つに（6/8 の♪300 は2拍で12.5音/秒） */
+  var su = 5 * X.tempo / 60 <= 12.5 ? 1 : 5 * X.tempo / 120 <= 13 ? 2 : 3, i;
+  var steps = Math.max(1, Math.round(u / su)), top = X.capo ? Math.max(66, 69 - X.capo) : 72, sc = flsScale(57, top), base = flsNear(sc, top - 5), ct = X.R.pick(FLST_CONTOUR), ct2 = X.R.pick(FLST_CONTOUR), bassPat = X.R.i(3);
+  var made = [];
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), rise = n > 2 ? Math.round(3 * Math.sin(Math.PI * (c + 0.5) / n)) : c, cc = c % 2 ? ct2 : ct, row = [];
+    for (i = 0; i < steps; i++) {
+      bt = i * su; var role = flsRoleAt(cy, bt), t = T + c * u + bt, sc2 = flsScale(57, top, role);
+      var k = Math.max(0, Math.min(sc2.length - 1, base + rise + cc[(i + (c % 2) * 3) % 8]));
+      if (flsAcc(bt) || i === 0) k = flsSnap(sc2, k, role);
+      var mp = sc2[k]; if (c === n - 1 && i === steps - 1) mp = sc2[flsSnap(sc2, flsNear(sc2, top - 7), role)];
+      var low = bassPat === 0 ? flsBass(role, i % 2) : bassPat === 1 ? flsBass(role, i % 4 >= 2) : flsBass(role);
+      if (low > 57) low = flsBass(role);
+      var rk = k; while (rk > 0 && !flsReach(low + X.capo, mp + X.capo)) mp = sc2[--rk];      /* 低音を押さえたまま届く高さに */
+      var vv = v + (flsAcc(bt) ? 7 : 0) + Math.round(8 * Math.sin(Math.PI * (c * steps + i) / (n * steps)));
+      flsAdd(t, su * 0.95, low, vv + 6, "bass");
+      var q; for (q = 1; q < 5; q++) flsAdd(t + q * su / 5, su / 5 * 0.95, mp, vv - 10 + q * 2, "trem");
+      row.push({ role: role, mp: mp, low: low });
+    }
+    made.push(row);
+  }
+  if (memo) { memo.rows = made; memo.su = su; }
+}
+/* ---------- 分散和音 ---------- */
+var FLST_ARP = [
+  { jp: "p-i-m-a の4つ割り", k: [4, 3, 2], pat: function (sh, top) { var n = sh.length; return [sh[0].p, sh[n - 3].p, sh[n - 2].p, top]; } },
+  { jp: "p-i-m-a-m-i の6連", k: [6, 3, 2], pat: function (sh, top) { var n = sh.length; return [sh[0].p, sh[n - 3].p, sh[n - 2].p, top, sh[n - 2].p, sh[n - 3].p]; } },
+  { jp: "高音の歌を先に置く3連（a-m-i）", k: [3, 2], pat: function (sh, top) { var n = sh.length; return [[sh[0].p, top], sh[n - 2].p, sh[n - 3].p]; } },
+  { jp: "p-a-m-i の下り（トレモロ風の分散）", k: [4, 2], pat: function (sh, top) { var n = sh.length; return [sh[0].p, top, sh[n - 2].p, sh[n - 3].p]; } },
+  { jp: "3+3+2 の跳ねる分散", k: [4, 2], group: true, pat: function (sh, top) { var n = sh.length; return [sh[0].p, sh[n - 2].p, top, sh[1].p, sh[n - 2].p, top, sh[n - 3].p, top]; } }
+];
+function flsArpeggio(T, n, cyc, v, vari) {
+  var X = FLST_X, u = X.P.unit, A = FLST_ARP[vari % FLST_ARP.length], k = flsSub(9, A.k), c, bt, j, ct = X.R.pick(FLST_CONTOUR), ct2 = X.R.pick(FLST_CONTOUR), q = 0;
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), last = c === n - 1, end = last ? u - flsTailLen() : u, cc = c % 2 ? ct2 : ct, idx = 0;
+    for (bt = 0; bt < end - 1e-6; bt += 1) {
+      var role = flsRoleAt(cy, bt), sh = flsShape(role), t = T + c * u + bt, hiS = sh[sh.length - 1].p, sc = flsScale(hiS - 2, hiS + Math.max(2, 4 - X.capo), role);
+      if (!sc.length) sc = [hiS];
+      var top = sc[Math.max(0, Math.min(sc.length - 1, flsNear(sc, hiS) + cc[q++ % 8]))];
+      if (flsAcc(bt)) top = sc[flsSnap(sc, flsNear(sc, top), role)];
+      var pat = A.pat(sh, top);
+      for (j = 0; j < k; j++) {
+        var el = pat[(A.group ? idx++ : j) % pat.length], vv = v + (j === 0 ? 6 : -6) + (flsAcc(bt) && j === 0 ? 6 : 0) + Math.round(7 * Math.sin(Math.PI * (c * u + bt) / (n * u)));
+        if (el instanceof Array) el.forEach(function (p, ix) { flsAdd(t + j / k, 1.2 / k, p, vv + (ix ? 10 : 0), "arp"); });
+        else flsAdd(t + j / k, Math.max(1.6 / k, j === 0 ? 0.9 : 0), el, vv + (el === top ? 11 : 0), "arp");
+      }
+    }
+    if (last) flsCierre(T + c * u + end, flsRoleAt(cy, end), u - end, v + 2, X.P.mood === "fiesta" ? 1 : 3);
+  }
+}
+/* ---------- 親指のファルセータ ---------- */
+function flsPulgar(T, n, cyc, v, vari) {
+  var X = FLST_X, u = X.P.unit, c, bt, sc = flsScale(40, 59), i = flsNear(sc, 47 + X.R.i(5)), ct = X.R.pick(FLST_CONTOUR), ct2 = X.R.pick(FLST_CONTOUR), q = 0;
+  var k = flsSub(6.5, [4, 3, 2, 1]);
+  var cells = [[[0], [0, 0.5], [0, 0.5], [0]], [[0, 0.5], [0], [0, 0.333, 0.667], [0]], [[0], [0.5], [0, 0.5], [0, 0.25, 0.5]], [[0, 0.667], [0, 0.333, 0.667], [0], [0, 0.5]]][vari % 4];
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), last = c === n - 1, end = last ? u - flsTailLen() : u, cc = c % 2 ? ct2 : ct;
+    for (bt = 0; bt < end - 1e-6; bt += 1) {
+      var role = flsRoleAt(cy, bt), t = T + c * u + bt, cell = cells[(bt + c) % 4];
+      if (k < 3) cell = cell.length > 1 ? [0, 0.5] : cell;
+      if (flsAcc(bt) && (bt + c) % 3 !== 0) { flsAdd(t, 0.9, flsBass(role), v + 14, "bass"); var sh = flsShape(role); sh.slice(-3).forEach(function (x, ix) { flsAdd(t + 0.5 + ix * flsMs(12), 0.45, x.p, v - 4, "pinch"); }); continue; }
+      var sc2 = flsScale(40, 59, role);
+      cell.forEach(function (off, ix) { i = Math.max(0, Math.min(sc2.length - 1, flsNear(sc2, sc[i]) + (cc[q % 8] > cc[(q + 7) % 8] ? 1 : -1))); q++; if (ix === 0 && flsAcc(bt)) i = flsSnap(sc2, i, role); flsAdd(t + off, (cell[ix + 1] != null ? cell[ix + 1] : 1) - off, sc2[i], v + 10 + (ix === 0 ? 6 : -2), "mel"); i = flsNear(sc, sc2[i]); });
+    }
+    if (last) flsCierre(T + c * u + end, flsRoleAt(cy, end), u - end, v + 4, 1);
+  }
+}
+/* ---------- ピカード（速い単音） ---------- */
+var FLST_PIC = [
+  { jp: "3つずつ下りる連なり", step: function (j) { return -(Math.floor(j / 3) + (j % 3)); }, dir: 1 },
+  { jp: "4音の折り返しで上る", step: function (j) { return Math.floor(j / 4) + [0, 1, 2, 0][j % 4]; }, dir: -1 },
+  { jp: "駆け上がって駆け下りる", step: function (j, N) { var h = Math.min(11, Math.floor(N * 0.55)); return j <= h ? j : 2 * h - j; }, dir: -1 },
+  { jp: "上の音を軸にした往復", step: function (j) { return j % 2 ? -(Math.floor(j / 4) + 1 + (j % 4 === 3 ? 1 : 0)) : -Math.floor(j / 4); }, dir: 1 },
+  { jp: "跳ねて下りる", step: function (j) { return -Math.floor(j / 2) + (j % 4 === 1 ? 2 : j % 4 === 3 ? -1 : 0); }, dir: 1 }
+];
+function flsPicado(T, n, cyc, v, vari) {
+  var X = FLST_X, u = X.P.unit, c, j, k = flsSub(9.6, [6, 4, 3, 2, 1]);
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), t = T + c * u, Pn = FLST_PIC[(vari + c) % FLST_PIC.length], stop = u - flsTailLen(), start = c % 2 && u > 8 ? 2 : (c % 3 === 2 ? 1 : 0);
+    if (start) { var r0 = flsRoleAt(cy, 0); flsStrum(t, r0, 0.5, v + 10, false, 0, 12); flsAdd(t + 0.5, 0.4, flsBass(r0), v, "bass"); }
+    var N = Math.round((stop - start) * k), base = Pn.dir > 0 ? 69 - X.capo + X.R.i(4) : 50 + X.R.i(6), prev = null;
+    for (j = 0; j < N; j++) {
+      var bt = start + j / k, role = flsRoleAt(cy, bt), sc = flsScale(43, 74 - X.capo, role), i0 = flsNear(sc, base), i = i0 + Pn.step(j, N);
+      while (i < 0) i = -i; while (i > sc.length - 1) i = 2 * (sc.length - 1) - i;
+      var p = sc[i]; if (p === prev) p = sc[i > 0 ? i - 1 : i + 1]; prev = p;
+      flsAdd(t + bt, 0.92 / k, p, v + (flsAcc(bt) ? 12 : j % k === 0 ? 6 : -3) + Math.round(8 * j / N), "pic");
+    }
+    flsCierre(t + stop, flsRoleAt(cy, stop), u - stop, v + 4, c === n - 1 ? 2 : (c % 2 ? 0 : 2));
+  }
+}
+/* ---------- アルサプア（親指の下げ・上げ） ---------- */
+function flsAlzapua(T, n, cyc, v, vari) {
+  var X = FLST_X, u = X.P.unit, c, bt, sc = flsScale(40, 55), i = flsNear(sc, 45), ct = X.R.pick(FLST_CONTOUR), q = 0;
+  var k = flsSub(10, [4, 3, 2]); if (vari % 2 === 0 && k === 4) k = 3;
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), last = c === n - 1, end = last ? u - flsTailLen() : u;
+    for (bt = 0; bt < end - 1e-6; bt += 1) {
+      var role = flsRoleAt(cy, bt), t = T + c * u + bt, sc2 = flsScale(40, 55, role), sh = flsShape(role);
+      i = Math.max(0, Math.min(sc2.length - 1, flsNear(sc2, 45) + 2 + ct[q++ % 8] + (c % 2 ? 1 : 0)));
+      if (flsAcc(bt)) i = flsSnap(sc2, i, role);
+      var b = sc2[i], up = sh.slice(1, 4), vv = v + (flsAcc(bt) ? 13 : 3);
+      var down = function (tt, val) { flsAdd(tt, 0.9 / k, b, val, "alz"); if (flsAcc(bt) && up[1] && up[1].p > b) flsAdd(tt + flsMs(9), 0.9 / k, up[1].p, val - 6, "alz"); };
+      var upS = function (tt, val) { up.slice().reverse().slice(0, 2).forEach(function (x, ix) { flsAdd(tt + ix * flsMs(9), 0.9 / k, x.p, val - ix * 3, "alz"); }); };
+      down(t, vv + 4);
+      if (k === 2) upS(t + 0.5, v - 6);
+      else if (k === 3) { upS(t + 1 / 3, v - 7); flsAdd(t + 2 / 3, 0.3, vari % 4 === 2 ? sc2[Math.max(0, i - 1)] : b, vv - 6, "alz"); }
+      else { upS(t + 0.25, v - 7); flsAdd(t + 0.5, 0.24, sc2[Math.min(sc2.length - 1, i + 1)], vv - 6, "alz"); flsAdd(t + 0.75, 0.24, b, vv - 10, "alz"); }
+    }
+    if (last) flsCierre(T + c * u + end, flsRoleAt(cy, end), u - end, v + 6, 0);
+  }
+}
+/* ---------- ラスゲアード（コンパス） ---------- */
+var FLST_RAS = [
+  { jp: "3連のアバニコ（下・下・上）", acc: function (t, r, v) { var j; for (j = 0; j < 3; j++) flsStrum(t + j / 3, r, 0.3, v + (j === 0 ? 14 : -6), j === 2, j === 2 ? 3 : 0, 8); }, weak: function (t, r, v) { flsStrum(t, r, 0.45, v - 6, false, 4, 9); flsStrum(t + 0.5, r, 0.3, v - 14, true, 3, 7); } },
+  { jp: "4本指で開くラスゲアード", acc: function (t, r, v) { var j; for (j = 0; j < 4; j++) flsStrum(t + j * 0.125, r, 0.14, v - 8 + j * 4, false, 4, 6); flsStrum(t + 0.5, r, 0.45, v + 14, false, 0, 11); }, weak: function (t, r, v) { flsStrum(t + 0.5, r, 0.35, v - 12, true, 3, 7); } },
+  { jp: "間を空けた打ち込み（裏で返す）", acc: function (t, r, v) { flsStrum(t, r, 0.5, v + 16, false, 0, 13); }, weak: function (t, r, v) { flsAdd(t, 0.45, flsBass(r), v - 2, "bass"); flsStrum(t + 0.5, r, 0.25, v - 10, true, 3, 7); } },
+  { jp: "8分の下げ上げ", acc: function (t, r, v) { flsStrum(t, r, 0.45, v + 14, false, 0, 11); flsStrum(t + 0.5, r, 0.4, v, true, 4, 8); }, weak: function (t, r, v) { flsStrum(t, r, 0.4, v - 10, false, 3, 8); flsStrum(t + 0.5, r, 0.3, v - 14, true, 3, 7); } }
+];
+function flsRasgueo(T, n, cyc, v, vari) {
+  var X = FLST_X, u = X.P.unit, c, bt, fast = X.tempo > 165;
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), R1 = FLST_RAS[(vari + Math.floor(c / 2)) % FLST_RAS.length], last = c === n - 1, end = last ? u - flsTailLen() : u;
+    if (fast && (vari + Math.floor(c / 2)) % 4 <= 1) R1 = FLST_RAS[2 + (c % 2)];
+    for (bt = 0; bt < end - 1e-6; bt += 1) {
+      var role = flsRoleAt(cy, bt), t = T + c * u + bt;
+      var half = X.P.acc.filter(function (a) { return a > bt && a < bt + 1; })[0];
+      if (half != null) { flsStrum(t, role, 0.4, v - 8, false, 3, 8); flsStrum(T + c * u + half, role, 0.45, v + 12, false, 0, 11); continue; }
+      if (flsAcc(bt)) R1.acc(t, role, v); else if (!(c % 2 === 1 && bt === 4)) R1.weak(t, role, v);
+    }
+    if (last) flsCierre(T + c * u + end, flsRoleAt(cy, end), u - end, v + 6, 0);
+  }
+}
+/* ---------- 頂点：だんだん強く ---------- */
+function flsClimax(T, n, cyc, v) {
+  var X = FLST_X, u = X.P.unit, c, bt, j, k = flsSub(7.6, [4, 3, 2, 1]);
+  for (c = 0; c < n; c++) {
+    var cy = cyc(c), last = c === n - 1, end = last ? u - flsTailLen() : u;
+    for (bt = 0; bt < end - 1e-6; bt += 1) {
+      var role = flsRoleAt(cy, bt), t = T + c * u + bt, g = (c * u + bt) / (n * u);
+      for (j = 0; j < k; j++) flsStrum(t + j / k, role, 0.9 / k, v - 8 + 24 * g + (j === 0 ? (flsAcc(bt) ? 14 : 4) : -6), j === k - 1 && k > 1, j === 0 && flsAcc(bt) ? 0 : 3, 6);
+    }
+    if (last) flsCierre(T + c * u + end, flsRoleAt(cy, end), u - end, v + 14, 0);
+  }
+}
+/* ---------- アレグリアスのシレンシオ（短調の静かな歌） ---------- */
+function flsSilencio(T, n, v) {
+  var X = FLST_X, u = X.P.unit, c, bt, save = { TQ: X.TQ, mode: X.mode, home: X.home };
+  var min = X.TQ.pc === 9 ? FLST_TOQUE.minA : X.TQ.pc === 4 ? FLST_TOQUE.minE : { pc: 0, sc: [0, 2, 3, 5, 7, 8, 10], sh: { i: ["x35543", 0, "min"], iv: ["xx3111", 5, "min"], V: ["320001", 7, "dom7"] } };
+  X.TQ = min; X.mode = "min"; X.home = "i";
+  var sc = flsScale(55, 72), i = flsNear(sc, 64), ct = X.R.pick(FLST_CONTOUR), q = 0, ch = [];
+  for (c = 0; c < n; c++) {
+    var cy = FLST_CYC.silencio[c % FLST_CYC.silencio.length];
+    cy.forEach(function (x) { ch.push({ at: T + c * u + x[0], role: x[1], pc: min.pc, sh: min.sh }); });
+    for (bt = 0; bt < u - 1e-6; bt += 2) {
+      var role = flsRoleAt(cy, bt), t = T + c * u + bt, sc2 = flsScale(55, 72, role);
+      var k = flsSnap(sc2, Math.max(0, Math.min(sc2.length - 1, i + ct[q++ % 8])), role);
+      flsAdd(t, 1.9, flsBass(role), v, "bass"); flsAdd(t, X.R.chance(0.5) ? 1.4 : 0.95, sc2[k], v + 14, "mel");
+      var inner = flsShape(role).slice(-3, -1);
+      inner.forEach(function (x, ix) { flsAdd(t + 0.5 + ix * 0.25, 0.4, x.p, v - 10, "arp"); });
+      if (t % 4 < 2) flsAdd(t + 1.5, 0.45, sc2[Math.max(0, k - 1)], v + 4, "mel");
+    }
+  }
+  X.TQ = save.TQ; X.mode = save.mode; X.home = save.home;
+  return ch;
+}
+/* ---------- 結 ---------- */
+function flsCoda(T, n, cyc, v, kind, memo) {
+  var X = FLST_X, u = X.P.unit, c, i, bt;
+  if (kind === "recuerdo" && memo && memo.rows) {                                 /* 承のトレモロの回想：同じ歌を、静かに */
+    for (c = 0; c < n - 1; c++) {
+      var row = memo.rows[Math.max(0, memo.rows.length - (n - 1) + c)];
+      for (i = 0; i < row.length; i++) { var t = T + c * u + i * memo.su, vv = v - 6 - c * 4, q;
+        flsAdd(t, memo.su * 0.95, row[i].low, vv + 6, "bass"); for (q = 1; q < 5; q++) flsAdd(t + q * memo.su / 5, memo.su / 5 * 0.95, row[i].mp, vv - 9 + q * 2, "trem"); }
+    }
+    var t1 = T + (n - 1) * u; flsRoll(t1, "II" in X.TQ.sh ? "II" : "V", u * 0.4, v - 8, u * 0.12); flsRoll(t1 + u * 0.45, X.home, u * 0.55, v - 10, u * 0.18);
+  } else if (kind === "lenta") {                                                  /* ゆっくりの単音と、最後の和音 */
+    var sc = flsScale(45, 69), k = flsNear(sc, 62);
+    for (c = 0; c < n - 1; c++) { var cy = cyc(c); flsAdd(T + c * u, u * 0.45, flsBass(flsRoleAt(cy, 0)), v - 4, "bass");
+      for (i = 0; i < 6; i++) { k = Math.max(0, k - (i % 3 === 2 ? -1 : 1)); flsAdd(T + c * u + u * (0.1 + i * 0.14), u * 0.13, sc[Math.max(flsNear(sc, 47), k)], v - i * 2, "mel"); } }
+    flsRoll(T + (n - 1) * u, X.home, u * 0.95, v - 6, u * 0.3);
+  } else {                                                                        /* 祭り：速いかき鳴らしで切る */
+    if (n > 1) flsClimax(T, n - 1, cyc, v);
+    var t2 = T + (n - 1) * u, cy2 = cyc(n - 1);
+    for (bt = 0; bt < u - flsTailLen() - 1e-6; bt++) if (flsAcc(bt)) flsStrum(t2 + bt, flsRoleAt(cy2, bt), 0.4, v + 16, false, 0, 10); else if (bt % 2 === 0) flsAdd(t2 + bt, 0.4, flsBass(flsRoleAt(cy2, bt)), v + 6, "bass");
+    flsCierre(t2 + u - flsTailLen(), flsRoleAt(cy2, u - flsTailLen()), flsTailLen(), v + 12, X.R.chance(0.5) ? 1 : 2);
+  }
+}
+
+/* ---------- 構成 ---------- */
+/* 承（歌う）と転（動く）の並び。どれにも tremolo・arpegio・picado・alzapua・rasgueo が入る */
+var FLST_PLAN = {
+  jondo: [
+    { id: "歌から嵐へ", sho: ["tremolo", "arpegio"], ten: ["rasgueo", "picado", "alzapua"], ketsu: "recuerdo" },
+    { id: "指の波→親指→震える歌", sho: ["arpegio", "pulgar", "tremolo"], ten: ["picado", "rasgueo", "alzapua", "climax"], ketsu: "lenta" },
+    { id: "親指の語り→走り→静かな中ほど", sho: ["pulgar", "arpegio"], ten: ["picado", "tremolo", "alzapua", "rasgueo"], ketsu: "lenta" },
+    { id: "分散から掛け合い", sho: ["arpegio", "tremolo"], ten: ["alzapua", "rasgueo", "pulgar", "picado", "climax"], ketsu: "recuerdo" }
+  ],
+  fiesta: [
+    { id: "呼び込み→走り→踊り", sho: ["rasgueo", "pulgar", "arpegio"], ten: ["picado", "tremolo", "alzapua", "climax"], ketsu: "fiesta" },
+    { id: "親指で押して指で抜ける", sho: ["pulgar", "alzapua", "arpegio"], ten: ["tremolo", "rasgueo", "picado", "climax"], ketsu: "fiesta" },
+    { id: "分散で入り、掛け合いで締める", sho: ["arpegio", "rasgueo", "picado"], ten: ["tremolo", "alzapua", "pulgar", "climax"], ketsu: "fiesta" },
+    { id: "走りから始める", sho: ["picado", "arpegio", "rasgueo"], ten: ["alzapua", "tremolo", "picado", "climax"], ketsu: "fiesta" }
+  ]
+};
+var FLST_JP = { intro: "導入", tremolo: "トレモロ", arpegio: "分散和音", pulgar: "親指のファルセータ", picado: "ピカード", alzapua: "アルサプア", rasgueo: "ラスゲアード", climax: "頂点", silencio: "シレンシオ", coda: "結び" };
+var FLST_ENERGY = { tremolo: 58, arpegio: 62, pulgar: 74, picado: 80, alzapua: 82, rasgueo: 86, climax: 90 };
+
+function flStoryApply(song, opt) {
+  var st = song && song.stems && song.stems[0]; if (!st) return false;
+  var form = String(opt.form || ""), F = FORMS[opt.form] || {}, tempo = (song.opt && song.opt.tempo) || opt.tempo || F.tempo || 120;
+  var P = flStoryPalo(form, tempo); if (!P) return false;
+  var hs = 0, i; for (i = 0; i < form.length; i++) hs = (hs * 31 + form.charCodeAt(i)) % 65521;
+  var R = RNG((((opt.seed || 1) * 48271 + hs * 977 + (opt.tonic || 0) * 131) % 2147483646) + 1); for (i = 0; i < 8; i++) R.f();
+  var tonic = (((opt.tonic || 0) % 12) + 12) % 12;
+  var keyPc = P.mode === "phr" ? (tonic + (F.minor === false && !/^granaina/.test(form) ? 4 : 7)) % 12 : tonic;
+  /* 押さえの形とセハ：曲種の定番を優先し、セハは 4 まで（無ければ最小） */
+  var all = P.mode === "phr" ? ["phrE", "phrA", "phrFs", "phrB"] : P.mode === "maj" ? ["majC", "majE", "majA"] : ["minA", "minE", "minD"];
+  var capOf = function (n) { return (keyPc - FLST_TOQUE[n].pc + 12) % 12; };
+  var tqName = P.tq.filter(function (n) { return capOf(n) <= 4; })[0] || all.slice().sort(function (a, b) { return capOf(a) - capOf(b); })[0];
+  var capo = capOf(tqName), TQ = FLST_TOQUE[tqName];
+  var home = P.mode === "min" ? "i" : "I";
+  FLST_X = { P: P, TQ: TQ, capo: capo, tempo: tempo, R: R, ev: [], mode: P.mode, home: home };
+  var u = P.unit, spc = u * 60 / tempo;
+  var target = 150 + R.i(45), total = Math.max(14, Math.min(60, Math.round(target / spc)));
+  var libre = P.mood === "libre";
+  var family = P.mood === "fiesta" ? "fiesta" : P.mood === "mid" ? (R.chance(0.5) ? "fiesta" : "jondo") : "jondo";
+  var plan = R.pick(FLST_PLAN[family]);
+  var sho = plan.sho.slice(), ten = plan.ten.slice();
+  if (R.chance(0.4)) sho.reverse();
+  if (R.chance(0.35) && ten.length > 3) { var sw = ten[0]; ten[0] = ten[1]; ten[1] = sw; }
+  var mods = sho.map(function (m) { return { m: m, part: "承" }; }).concat(ten.map(function (m) { return { m: m, part: "転" }; }));
+  if (P.silencio) { var at = sho.length + R.i(2); mods.splice(at, 0, { m: "silencio", part: "転" }); }
+  /* 短い曲（コンパスが長い）では、必須の奏法を残して間引く */
+  var minC = u === 12 && spc > 6 ? 2 : spc > 6 ? 1 : 2;
+  var nIntro = Math.max(spc > 6 ? 1 : 2, Math.min(4, Math.round(total * 0.1))), nCoda = Math.max(2, Math.min(6, Math.round(total * 0.1)));
+  var need = function () { return mods.length * minC; };
+  while (need() > total - nIntro - nCoda + 2 && mods.length > 5) {
+    var drop = -1; for (i = mods.length - 1; i >= 0; i--) if (mods[i].m === "climax" || mods[i].m === "pulgar") { drop = i; break; }
+    if (drop < 0) break; mods.splice(drop, 1);
+  }
+  var body = Math.max(mods.length * minC, total - nIntro - nCoda), each = mods.map(function () { return minC; }), left = body - mods.length * minC, guard = 0;
+  var w = { tremolo: 1.4, arpegio: 1.2, pulgar: 1, picado: 1, alzapua: 0.9, rasgueo: 0.8, climax: 0.4, silencio: 0.7 };
+  while (left > 0 && guard++ < 200) { var cand = mods.map(function (x, ix) { return [ix, w[x.m] / each[ix]]; }).filter(function (x) { return !(mods[x[0]].m === "climax" && each[x[0]] >= 3); }); cand.sort(function (a, b) { return b[1] - a[1]; }); each[cand[R.chance(0.7) ? 0 : Math.min(1, cand.length - 1)][0]]++; left--; }
+  /* 和音の回し方：区間ごとに別の並び */
+  var cycles = FLST_CYC[P.cyc], usedFirst = -1;
+  var mkCyc = function (contrast) {
+    var a = R.i(cycles.length), b = R.i(cycles.length), g = 0; while (a === usedFirst && g++ < 9) a = R.i(cycles.length); g = 0; while (b === a && g++ < 9) b = R.i(cycles.length); usedFirst = a;
+    if (contrast && P.mode === "phr" && cycles.length > 2) a = 1 + R.i(2);
+    return function (c) { return cycles[c % 4 === 3 ? 0 : (c % 2 ? b : a)]; };
+  };
+  var chords = [], secs = [], T = 0, memo = {}, lines = [], arpV = R.i(FLST_ARP.length), rasV = R.i(FLST_RAS.length), picV = R.i(FLST_PIC.length), tremV = u === 12 || libre || tempo < 130 ? R.i(2) : 0, alzV = R.i(4), pulV = R.i(4), seen = {};
+  var chordsFrom = function (T0, n, cyc) { var c; for (c = 0; c < n; c++) cyc(c).forEach(function (x) { chords.push({ at: T0 + c * u + x[0], role: x[1], pc: TQ.pc, sh: TQ.sh }); }); };
+  var addSec = function (kind, n, part, mod, label) { secs.push({ kind: kind, at: T, beats: n * u, from: T / (F.ts ? F.ts[0] : u), tr: 0, pivot: null, bar0: Math.round(T / (F.ts ? F.ts[0] : u)), inten: kind === "intro" ? 0.25 : kind === "outro" ? 0.4 : 0.7, part: part, mod: mod, compases: n }); lines.push({ part: part, mod: mod, n: n, label: label || "", at: T }); };
+  /* 起 */
+  var introPool = libre ? ["libre", "campana", "bordon"] : family === "fiesta" ? ["llamada", "llamada", "bordon", "campana"] : ["bordon", "campana", "libre"];
+  var intro = R.pick(introPool), cyI = mkCyc(false);
+  addSec("intro", nIntro, "起", "intro", FLST_INTRO[intro].jp);
+  FLST_INTRO[intro].run(T, nIntro, cyI, intro === "llamada" ? 78 : 62); chordsFrom(T, nIntro, cyI); T += nIntro * u;
+  /* 承・転 */
+  mods.forEach(function (x, ix) {
+    var n = each[ix], cy = mkCyc(x.part === "転"), m = x.m, label = "", nth = seen[m] || 0; seen[m] = nth + 1;
+    var v = FLST_ENERGY[m] || 64; if (x.part === "転") v += 4; if (P.mood === "jondo" || libre) v -= 4;
+    addSec(m === "climax" ? "shout" : "solo", n, x.part, m, "");      /* head は使わない（MIDI の読み直しで、和音の表示がテーマの位置からずれる） */
+    var ln = lines[lines.length - 1];
+    if (m === "silencio") { chords = chords.concat(flsSilencio(T, n, 62)); label = "短調に移り、ゆっくり歌う"; }
+    else {
+      if (m === "tremolo") { flsTremolo(T, n, cy, v, tremV, memo); label = (memo.su === 1 ? "1拍の5連符" : memo.su + "拍の5連符") + "（p-i-a-m-i）"; }
+      else if (m === "arpegio") { var av = arpV + nth * 2; if (n >= 5) { var h = Math.ceil(n / 2); flsArpeggio(T, h, cy, v, av); flsArpeggio(T + h * u, n - h, function (c) { return cy(c + h); }, v + 4, av + 1); label = FLST_ARP[av % 5].jp + "→" + FLST_ARP[(av + 1) % 5].jp; } else { flsArpeggio(T, n, cy, v, av); label = FLST_ARP[av % 5].jp; } }
+      else if (m === "pulgar") { flsPulgar(T, n, cy, v, pulV + nth); label = "低音で歌い、アクセントに和音"; }
+      else if (m === "picado") { flsPicado(T, n, cy, v, picV + nth * 2); label = FLST_PIC[(picV + nth * 2) % 5].jp + "ほか"; }
+      else if (m === "alzapua") { flsAlzapua(T, n, cy, v, alzV + nth); label = "親指の下げ・上げ"; }
+      else if (m === "rasgueo") { flsRasgueo(T, n, cy, v - (ix === 0 ? 8 : 0), rasV + nth); label = FLST_RAS[(rasV + nth) % 4].jp; }
+      else if (m === "climax") { flsClimax(T, n, cy, v); label = "連続のかき鳴らしで上りつめる"; }
+      chordsFrom(T, n, cy);
+    }
+    ln.label = label; T += n * u;
+  });
+  /* 結 */
+  var ketsu = plan.ketsu === "fiesta" && libre ? "recuerdo" : plan.ketsu;
+  if (P.mood === "mid" && ketsu === "lenta" && R.chance(0.5)) ketsu = "fiesta";
+  if (ketsu === "recuerdo" && !memo.rows) ketsu = "lenta";
+  var cyE = mkCyc(false), nc = ketsu === "recuerdo" ? Math.min(nCoda, memo.rows.length + 1) : nCoda;
+  addSec("outro", nc, "結", "coda", ketsu === "recuerdo" ? "承のトレモロを静かに回想して消える" : ketsu === "lenta" ? "単音でゆっくり下り、和音を置く" : "かき鳴らして切る");
+  flsCoda(T, nc, cyE, ketsu === "fiesta" ? 86 : 60, ketsu, memo); chordsFrom(T, nc, cyE); T += nc * u;
+
+  /* ---------- 弾ける形に整える・人の揺れ ---------- */
+  var ev = FLST_X.ev.sort(function (a, b) { return a.t - b.t || a.p - b.p; }), live = [], released = 0, dropped = 0, out = [], win = Math.max(0.03, flsMs(120));
+  var dyn = RNG((((opt.seed || 1) * 4099 + 17) % 2147483646) + 1);
+  ev.forEach(function (n) { n.p += capo; });
+  ev.forEach(function (n) {
+    live = live.filter(function (x) { return !x.dead && (x.t + x.d > n.t + 0.001 || n.t - x.t < win); });
+    live.forEach(function (x) { if (x.p === n.p && x.t < n.t - 0.001) { x.d = Math.max(0.04, n.t - x.t - 0.01); } });
+    if (live.some(function (x) { return x.p === n.p && Math.abs(x.t - n.t) < 0.015; })) { dropped++; return; }
+    var guard2 = 0;
+    while (live.length && !guitarFits(live.map(function (x) { return x.p; }).concat([n.p])) && guard2++ < 12) {
+      var oldest = null; live.forEach(function (x) { if (n.t - x.t >= 0.03 && (!oldest || x.t < oldest.t)) oldest = x; });
+      if (!oldest) { dropped++; return; }
+      oldest.d = Math.max(0.04, Math.min(oldest.d, n.t - oldest.t - 0.01)); oldest.dead = true; released++;
+      live = live.filter(function (x) { return x !== oldest; });
+    }
+    live.push(n); out.push(n);
+  });
+  var jt = flsMs(5);
+  out.forEach(function (n) {
+    n.t = Math.max(0, n.t + (dyn.f() - 0.5) * jt * (libre ? 2.4 : 1.4));
+    n.v = Math.max(28, Math.min(122, Math.round(n.v + (dyn.f() - 0.5) * 9)));
+  });
+  var notes = out.map(function (n) { return { t: n.t, d: n.d, p: n.p, v: n.v }; }).sort(function (a, b) { return a.t - b.t || a.p - b.p; });
+  st.notes = notes; song.stems = [st];
+  /* ---------- 和音・区間・譜面 ---------- */
+  var bpb = song.beats || u;
+  chords.sort(function (a, b) { return a.at - b.at; });
+  var list = [];
+  chords.forEach(function (c) {
+    var e = c.sh[c.role] || c.sh[home] || c.sh.i || c.sh.I, root = (c.pc + e[1] + capo) % 12, q = e[2], pv = list[list.length - 1];
+    if (pv && pv.root === root && pv.q === q && Math.floor(pv.at / bpb) === Math.floor(c.at / bpb)) return;
+    list.push({ root: root, q: q, at: c.at, bar: Math.floor(c.at / bpb + 1e-6) });
+  });
+  list.forEach(function (c, ix) { c.b = (ix + 1 < list.length ? list[ix + 1].at : T) - c.at; });
+  secs.forEach(function (s) { s.from = s.at / bpb; s.bar0 = Math.round(s.at / bpb); });
+  song.chords = list; song.chordsAbs = list.map(function (c) { return { t: c.at, root: c.root, q: c.q }; });
+  song.sections = secs; song.order = secs.map(function (s) { return s.kind; });
+  song.totalBeats = T; song.barsPerChorus = Math.round(T / bpb);
+  var melody = [], lastT = -1;
+  notes.forEach(function (n) {
+    var tq = Math.round(n.t * 12) / 12;
+    if (tq - lastT < 0.16) { var m0 = melody[melody.length - 1]; if (m0 && Math.abs(tq - m0.t) < 0.1 && n.p > m0.p) m0.p = n.p; return; }
+    melody.push({ t: tq, p: n.p }); lastT = tq;
+  });
+  melody.forEach(function (m, ix) { var nx = ix + 1 < melody.length ? melody[ix + 1].t : T; m.dn = Math.max(1 / 12, Math.min(nx - m.t, 2)); });
+  if (song.sheet) {
+    var sh2 = {}, kk; for (kk in song.sheet) sh2[kk] = song.sheet[kk];
+    sh2.notes = melody; sh2.chords = list; sh2.bars = song.barsPerChorus; sh2.beats = bpb; delete sh2.barLens; delete sh2.meters; delete sh2.bass;
+    song.sheet = sh2;
+  }
+  song.chordText = chordTextOf(list, bpb, song.barsPerChorus, song.flats);
+  delete song.flTremolo; delete song.sheetSynced; delete song.yamFl; delete song.serBu; delete song.serFl; delete song.tangosPM; delete song.tangosAccel; delete song.variety;
+  song.flStory = { palo: P.jp, toque: TQ.jp, capo: capo, unit: u, plan: plan.id, intro: intro, ketsu: ketsu, released: released, dropped: dropped, parts: lines };
+  try { Object.defineProperty(song, "_soloLead", { value: melody.map(function (m) { return { t: m.t, d: m.dn, p: m.p, v: 80 }; }), enumerable: false, writable: true, configurable: true }); } catch (eL) {}
+  var clock = function (b) { var s = Math.round(b * 60 / tempo); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
+  var keep = (song.explain || []).filter(function (x) { return /^【(パロの解説|曲の個性)】/.test(String(x)); });
+  if (FLAM_NOTES[opt.form] && !keep.some(function (x) { return /^【パロの解説】/.test(x); })) keep.push("【パロの解説】" + FLAM_NOTES[opt.form]);
+  song.explain = [
+    "【フラメンコギター・ソロ（起承転結）】" + P.jp + "／構成の型「" + plan.id + "」。" + TQ.jp + (capo ? "・セハ " + capo + " フレット" : "・セハなし") + "。コンパスは " + u + " 拍（アクセント " + P.acc.map(function (a) { return a + 1; }).join("・") + " 拍目）で、どの区間もコンパスの整数倍。シードを変えると、構成と型が変わります。",
+    "【構成】" + lines.map(function (l) { return clock(l.at) + " " + l.part + "：" + FLST_JP[l.mod] + "（" + l.n + " コンパス" + (l.label ? "、" + l.label : "") + "）"; }).join(" ／ ")
+  ].concat(keep, ["聴感は未確認です。"]);
+  FLST_X = null;
+  return true;
 }
 
 function generateMain(opt) {
@@ -30911,7 +31432,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 694;
+var BUILD_NO = 695;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }

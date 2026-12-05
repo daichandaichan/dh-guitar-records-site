@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-06_flsolo_taranta16",
+  "date": "2026-12-06",
+  "style": "flsolo",
+  "styleShort": "フラメンコギター・ソロ",
+  "styleLabel": "フラメンコギター・ソロ（1本のギターだけで弾く）",
+  "form": "taranta16",
+  "formLabel": "タランタ 16小節（フリジアン＋開放弦の響き）",
+  "title": "Taranta de la Noche (F♯)",
+  "key": "Dm",
+  "tempo": 92,
+  "tempoGenerated": 92,
+  "bars": 72,
+  "seed": 20261206,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Flamenco Guitar",
+      "prog": 24
+    }
+  ],
+  "chordsOneChorus": [
+    "F#(b9)",
+    "Gmaj7",
+    "F#(b9)",
+    "Gmaj7",
+    "F#(b9)"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-06_flsolo_taranta16/2026-12-06_flsolo_taranta16_midi-set.zip",
+    "midi": "demos/2026-12-06_flsolo_taranta16/2026-12-06_flsolo_taranta16_all.mid",
+    "info": "demos/2026-12-06_flsolo_taranta16/info.md"
+  },
+  "playable": {
+    "Flamenco Guitar": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    }
+  },
+  "audio": "demos/2026-12-06_flsolo_taranta16/2026-12-06_flsolo_taranta16.mp3"
+}
