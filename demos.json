@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-07_indian_dawn-prayer",
+  "date": "2026-12-07",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "夜明けの祈り（ラーガ：バイラヴ）：不動明王の真言 → 光明真言 → 南無大師遍照金剛・約10分",
+  "title": "Dawn Prayer in Bhairav",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 1,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-07_indian_dawn-prayer/info.md"
+  },
+  "audio": "demos/2026-12-07_indian_dawn-prayer/dawn-prayer.mp3",
+  "cover": "covers/2026-12-07_indian_dawn-prayer.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-07_indian_in_shakti",
   "date": "2026-12-07",
   "style": "indian",
