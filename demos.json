@@ -1,5 +1,84 @@
 [
  {
+  "id": "2026-12-07_indian_in_shakti",
+  "date": "2026-12-07",
+  "style": "indian",
+  "styleShort": "インド音楽×DJビート",
+  "styleLabel": "インド音楽 × DJ ハウス・ビート（ラーガ：カーフィー）",
+  "form": "in_shakti",
+  "formLabel": "ローズ・ベース・ドラムが主役の伴奏に、シタールとヴァイオリンの旋律（コンガとタンプーラが絡む）・起承転結・約7分",
+  "title": "Kafi Night Groove",
+  "key": "D",
+  "tempo": 116,
+  "tempoGenerated": 116,
+  "bars": 204,
+  "seed": 20261207,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "sitar",
+    "name": "Sitar",
+    "prog": 104
+   },
+   {
+    "id": "solo",
+    "name": "Violin",
+    "prog": 40
+   },
+   {
+    "id": "comp",
+    "name": "Rhodes",
+    "prog": 4
+   },
+   {
+    "id": "harp",
+    "name": "Tanpura",
+    "prog": 46
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   },
+   {
+    "id": "perc",
+    "name": "Percussion",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Dm9",
+   "G9",
+   "Dm9",
+   "Cmaj7",
+   "Dm9",
+   "G9",
+   "Dm9",
+   "Cmaj7",
+   "Dm9",
+   "G9",
+   "Dm9",
+   "Cmaj7",
+   "Dm9",
+   "G9",
+   "Dm9",
+   "Cmaj7"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-07_indian_in_shakti/2026-12-07_indian_in_shakti_midi-set.zip",
+   "midi": "demos/2026-12-07_indian_in_shakti/2026-12-07_indian_in_shakti_all.mid",
+   "info": "demos/2026-12-07_indian_in_shakti/info.md",
+   "song": "demos/2026-12-07_indian_in_shakti/song.json"
+  }
+ },
+ {
   "id": "2026-12-06_flsolo_taranta16",
   "date": "2026-12-06",
   "style": "flsolo",
