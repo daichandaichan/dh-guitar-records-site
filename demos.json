@@ -74,9 +74,102 @@
   "files": {
    "zip": "demos/2026-12-07_indian_in_shakti/2026-12-07_indian_in_shakti_midi-set.zip",
    "midi": "demos/2026-12-07_indian_in_shakti/2026-12-07_indian_in_shakti_all.mid",
-   "info": "demos/2026-12-07_indian_in_shakti/info.md",
-   "song": "demos/2026-12-07_indian_in_shakti/song.json"
-  }
+   "info": "demos/2026-12-07_indian_in_shakti/info.md"
+  },
+  "audio": "demos/2026-12-07_indian_in_shakti/2026-12-07_indian_in_shakti.mp3",
+  "scorePages": [
+   "scores/2026-12-07_indian_in_shakti-1.png"
+  ],
+  "cover": "covers/2026-12-07_indian_in_shakti.jpg",
+  "coverKind": "generated",
+  "video": "demos/2026-12-07_indian_in_shakti/2026-12-07_indian_in_shakti.mp4",
+  "videoKind": "score"
+ },
+ {
+  "id": "2026-12-07_indian_in_ravi",
+  "date": "2026-12-07",
+  "style": "indian",
+  "styleShort": "インド音楽×DJビート",
+  "styleLabel": "インド音楽 × DJ ハウス・ビート（ラーガ：カーフィー）",
+  "form": "in_ravi",
+  "formLabel": "シタールと笛の旋律にハウス・ビート・起承転結・約5分半（前掲との比較用）",
+  "title": "Kafi Night Groove (Bansuri Version)",
+  "key": "D",
+  "tempo": 116,
+  "tempoGenerated": 116,
+  "bars": 160,
+  "seed": 20261207,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "sitar",
+    "name": "Sitar",
+    "prog": 104
+   },
+   {
+    "id": "mel",
+    "name": "Bansuri (flute)",
+    "prog": 73
+   },
+   {
+    "id": "solo",
+    "name": "Violin",
+    "prog": 40
+   },
+   {
+    "id": "harp",
+    "name": "Tanpura",
+    "prog": 46
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   },
+   {
+    "id": "perc",
+    "name": "Percussion",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Dm7",
+   "G7",
+   "Dm7",
+   "Cmaj7",
+   "Dm7",
+   "G7",
+   "Dm7",
+   "Cmaj7",
+   "Dm7",
+   "G7",
+   "Dm7",
+   "Cmaj7",
+   "Dm7",
+   "G7",
+   "Dm7",
+   "Cmaj7"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-07_indian_in_ravi/2026-12-07_indian_in_ravi_midi-set.zip",
+   "midi": "demos/2026-12-07_indian_in_ravi/2026-12-07_indian_in_ravi_all.mid",
+   "info": "demos/2026-12-07_indian_in_ravi/info.md"
+  },
+  "audio": "demos/2026-12-07_indian_in_ravi/2026-12-07_indian_in_ravi.mp3",
+  "scorePages": [
+   "scores/2026-12-07_indian_in_ravi-1.png"
+  ],
+  "cover": "covers/2026-12-07_indian_in_ravi.jpg",
+  "coverKind": "generated",
+  "video": "demos/2026-12-07_indian_in_ravi/2026-12-07_indian_in_ravi.mp4",
+  "videoKind": "score"
  },
  {
   "id": "2026-12-06_flsolo_taranta16",
