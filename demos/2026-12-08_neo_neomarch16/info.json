@@ -1,0 +1,121 @@
+{
+  "id": "2026-12-08_neo_neomarch16",
+  "date": "2026-12-08",
+  "style": "neo",
+  "styleShort": "ネオクラシカル",
+  "styleLabel": "ネオクラシカル（ハーモニック・マイナー）",
+  "form": "neomarch16",
+  "formLabel": "ヘヴィ・ネオクラシカル 16小節（テンポ140・16分の走句・i–♭VI–V と減7、ブリッツクリーク風）",
+  "title": "Nuit Bleue (Am)",
+  "key": "Am",
+  "tempo": 140,
+  "tempoGenerated": 140,
+  "bars": 125,
+  "seed": 20261210,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 30
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 30
+    },
+    {
+      "id": "comp",
+      "name": "Rhythm Gtr (power)",
+      "prog": 29
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    },
+    {
+      "id": "gtr3",
+      "name": "Guitar 3 (riff double / harmony)",
+      "prog": 30
+    },
+    {
+      "id": "gtr2",
+      "name": "Guitar 2 (twin harmony)",
+      "prog": 30
+    },
+    {
+      "id": "org",
+      "name": "Organ sustain (chords)",
+      "prog": 19
+    }
+  ],
+  "chordsOneChorus": [
+    "Am",
+    "Am",
+    "F",
+    "E",
+    "Am7",
+    "Dm",
+    "E",
+    "Am",
+    "Am",
+    "G",
+    "F",
+    "E",
+    "Dm",
+    "G#dim7",
+    "E7",
+    "Am"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-08_neo_neomarch16/2026-12-08_neo_neomarch16_midi-set.zip",
+    "midi": "demos/2026-12-08_neo_neomarch16/2026-12-08_neo_neomarch16_all.mid",
+    "info": "demos/2026-12-08_neo_neomarch16/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Rhythm Gtr (power)": {
+      "tuning": "7B",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 3 (riff double / harmony)": {
+      "tuning": "7B",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 2 (twin harmony)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-08_neo_neomarch16/2026-12-08_neo_neomarch16.mp3"
+}
