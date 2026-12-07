@@ -1,0 +1,79 @@
+{
+  "id": "2026-12-08_indian_in_shakti",
+  "date": "2026-12-08",
+  "style": "indian",
+  "styleShort": "インド音楽×DJクラブ・ビート",
+  "styleLabel": "インド音楽 × DJ クラブ・ビート（ラーガ：ガウド・サーラング）",
+  "form": "in_shakti",
+  "formLabel": "ビート主体（ローズ・MODOベース・ドラム）にシタールとヴァイオリンの旋律・イントロ→ドロップ→ブレイクダウン→ドロップ→アウトロ・♩124・約5分43秒",
+  "title": "Gaud Sarang Club",
+  "key": "D",
+  "tempo": 124,
+  "tempoGenerated": 124,
+  "bars": 176,
+  "seed": 20261207,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "prog": 104
+    },
+    {
+      "id": "solo",
+      "name": "Violin",
+      "prog": 40
+    },
+    {
+      "id": "comp",
+      "name": "Rhodes",
+      "prog": 4
+    },
+    {
+      "id": "harp",
+      "name": "Tanpura",
+      "prog": 46
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    },
+    {
+      "id": "perc",
+      "name": "Percussion",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "Dmaj7",
+    "Em9",
+    "Gmaj7",
+    "A7sus4",
+    "Dmaj7",
+    "Em9",
+    "Gmaj7",
+    "A7sus4",
+    "Dmaj7",
+    "Em9",
+    "Gmaj7",
+    "A7sus4",
+    "Dmaj7",
+    "Em9",
+    "Gmaj7",
+    "A7sus4"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-08_indian_in_shakti/2026-12-08_indian_in_shakti_midi-set.zip",
+    "midi": "demos/2026-12-08_indian_in_shakti/2026-12-08_indian_in_shakti_all.mid",
+    "info": "demos/2026-12-08_indian_in_shakti/info.md"
+  },
+  "audio": "demos/2026-12-08_indian_in_shakti/2026-12-08_indian_in_shakti.mp3"
+}

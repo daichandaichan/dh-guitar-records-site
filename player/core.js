@@ -28549,7 +28549,7 @@ function flStoryApply(song, opt) {
   var home = P.mode === "min" ? "i" : "I";
   FLST_X = { P: P, TQ: TQ, capo: capo, tempo: tempo, R: R, ev: [], mode: P.mode, home: home };
   var u = P.unit, spc = u * 60 / tempo;
-  var target = 150 + R.i(45), total = Math.max(14, Math.min(60, Math.round(target / spc)));
+  var target = 150 + R.i(45); if (opt.flSec > 0) target = opt.flSec; var total = Math.max(14, Math.min(60, Math.round(target / spc)));      /* opt.flSec＝狙いの長さ（秒）。指定が無いときは従来どおり（乱数の使い方は同じ） */
   var libre = P.mood === "libre";
   var family = P.mood === "fiesta" ? "fiesta" : P.mood === "mid" ? (R.chance(0.5) ? "fiesta" : "jondo") : "jondo";
   var plan = R.pick(FLST_PLAN[family]);
