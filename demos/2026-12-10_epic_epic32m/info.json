@@ -1,0 +1,99 @@
+{
+  "id": "2026-12-10_epic_epic32m",
+  "date": "2026-12-10",
+  "style": "epic",
+  "styleShort": "エピック（シタール）",
+  "styleLabel": "エピック・オーケストラ × シタール主旋律",
+  "form": "epic32m",
+  "formLabel": "起承転結：祈り → 主題 → 高まりと転調 → 頂点 → 空へ昇る（シタール・弦・合唱・金管・ハープ）・約5分",
+  "title": "Ascension of Light",
+  "key": "Dm",
+  "tempo": 76,
+  "tempoGenerated": 76,
+  "bars": 96,
+  "seed": 20261210,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "prog": 104
+    },
+    {
+      "id": "solo",
+      "name": "Violin",
+      "prog": 40
+    },
+    {
+      "id": "comp",
+      "name": "Strings",
+      "prog": 48
+    },
+    {
+      "id": "cello",
+      "name": "Cello",
+      "prog": 42
+    },
+    {
+      "id": "bass",
+      "name": "Contrabass",
+      "prog": 43
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "prog": 52
+    },
+    {
+      "id": "horn",
+      "name": "Brass",
+      "prog": 61
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "prog": 46
+    },
+    {
+      "id": "timp",
+      "name": "Timpani",
+      "prog": 47
+    },
+    {
+      "id": "drums",
+      "name": "Cymbals",
+      "prog": 0
+    },
+    {
+      "id": "tanp",
+      "name": "Tanpura",
+      "prog": 46
+    }
+  ],
+  "chordsOneChorus": [
+    "Dmaj7",
+    "E",
+    "Bm7",
+    "A",
+    "Dmaj7",
+    "E",
+    "Bm7",
+    "A",
+    "Dmaj7",
+    "E",
+    "Bm7",
+    "A",
+    "Dmaj7",
+    "E",
+    "Bm7",
+    "A"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-10_epic_epic32m/2026-12-10_epic_epic32m_midi-set.zip",
+    "midi": "demos/2026-12-10_epic_epic32m/2026-12-10_epic_epic32m_all.mid",
+    "info": "demos/2026-12-10_epic_epic32m/info.md"
+  },
+  "audio": "demos/2026-12-10_epic_epic32m/2026-12-10_epic_epic32m.mp3"
+}
