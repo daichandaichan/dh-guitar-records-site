@@ -8441,6 +8441,7 @@ function idiomBar(idiom, ch, t0, beats, vel) {
     else if (idiom === "chopin") { [rt, r5, P(T.t3, rt + 12, rt + 24)].forEach(function (p, i) { add(b + i / 3, 0.38, p, (i === 0 ? 56 : 46) * acc); }); }
     else if (idiom === "bach") { [rt, r3, r5, hi].forEach(function (p, i) { add(b + i * 0.25, 0.23, p, (i === 0 ? 58 : 48) * acc); }); }
     else if (idiom === "haydn") { if (b % 2 === 0) add(b, 0.8, rt, 62 * acc); else { add(b, 0.4, r3, 50); add(b + 0.005, 0.4, r5, 48); } }
+    else if (idiom === "fantasy") fmBar(add, b, beats, rt, r3, r5, hi);
     else if (idiom === "ravel") { for (k = 0; k < 4; k++) add(b + k * 0.25, 0.22, r5, (k === 0 ? 44 : 38)); }
     else if (idiom === "gershwin") { if (b === 0) add(0, 0.9, rt, 60); if (b % 2 === 1) { add(b + 0.5, 0.4, r3, 56); add(b + 0.505, 0.4, r5, 54); add(b + 0.51, 0.4, hi, 52); } }
   }
@@ -8451,6 +8452,7 @@ function idiomBar(idiom, ch, t0, beats, vel) {
    fusion を土台に、同じ形式・同じ調・同じシードで、旋律(mel)と第2の旋律(solo)だけを作り、伴奏(弦)と低音は、和音から、その作曲家の型で作る。 */
 var ORCH_COMPOSERS = ["vivaldi", "mozart", "beethoven", "chopin", "haydn", "ravel", "gershwin"];
 function generateOrchestraComposer(opt, S0) {
+  FM_FEEL = (FORMS[opt.form] && FORMS[opt.form].fmFeel) || "waltz";
   var o2 = { style: "fusion", form: opt.form, tonic: opt.tonic, tempo: opt.tempo, tempoFixed: true, seed: opt.seed, solos: opt.solos != null ? opt.solos : 2, outhead: opt.outhead !== false,
     arrange: true, useDrums: false, expr: true, swing: 0.5, reharm: 0, motif: opt.motif != null ? opt.motif : 0.7, voice: opt.voice, emotion: opt.emotion || "none", mchar: opt.mchar || "std",
     leadInst: "auto", themeMode: "classic", melLo: opt.melLo != null ? opt.melLo : 55, melHi: opt.melHi != null ? opt.melHi : 90, thin: false };
@@ -8458,7 +8460,7 @@ function generateOrchestraComposer(opt, S0) {
   var by = {}; song.stems.forEach(function (s) { by[s.id] = s; });
   var mel = by.mel, solo = by.solo; if (!mel) return song;
   /* 同音の反復（解析：同音の割合 ヴィヴァルディ33%・モーツァルト28%・ベートーヴェン27%・ショパン21%・ハイドン14%・ラヴェル43%・ガーシュウィン11%）：長めの音を、同じ高さの2つに割る */
-  var prR = { vivaldi: 0.45, mozart: 0.38, beethoven: 0.36, chopin: 0.26, haydn: 0.16, ravel: 0.55, gershwin: 0.1 }[opt.voice] || 0.2, rpC = RNG((((opt.seed || 1) * 67 + 13) % 2147483647) || 1);
+  var prR = { vivaldi: 0.45, mozart: 0.38, beethoven: 0.36, chopin: 0.26, haydn: 0.16, ravel: 0.55, gershwin: 0.1, fantasy: 0.1 }[opt.voice] || 0.2, rpC = RNG((((opt.seed || 1) * 67 + 13) % 2147483647) || 1);
   [mel, solo].forEach(function (stm) {
     if (!stm) return;
     var ex = [];
@@ -8483,9 +8485,13 @@ function generateOrchestraComposer(opt, S0) {
   song.stems = song.stems.filter(function (s) { return ["mel", "solo"].indexOf(s.id) >= 0; });
   song.stems.push(comp, bass);
   song.stems.sort(function (a, b) { return ({ mel: 0, solo: 1, comp: 2, bass: 3 }[a.id] || 9) - ({ mel: 0, solo: 1, comp: 2, bass: 3 }[b.id] || 9); });
-  song.opt.style = "orchestra"; song.opt.voice = opt.voice; song.sty = S0; if (song.optIn) song.optIn.style = "orchestra";
+  var stK = S0.fmFilm ? "fantasy" : "orchestra";
+  song.opt.style = stK; song.opt.voice = opt.voice; song.sty = S0; if (song.optIn) song.optIn.style = stK;
+  if (S0.fmFilm) fmSmooth(song);
   try { orchestrate(song, opt); } catch (eO) {}
+  if (S0.fmFilm) fantasyPost(song, opt);
   var note = "【クラシック・オーケストラ：" + opt.voice + "】旋律＝語法で動く生成（" + opt.voice + "）、伴奏＝その作曲家の型（解析：参考資料_古典派作曲家の解析.md）、弦楽合奏＋木管・ホルン・トランペット・ティンパニ。";
+  if (S0.fmFilm) note = "【ファンタジー映画風】映画の原曲になったクラシック（チャイコフスキーのバレエ音楽、ベートーヴェン「田園」。著作権の切れた楽譜データ）の和声と伴奏の型を分析して作った、新しい曲。弦・木管・ホルン・ハープ・チェレスタ。";
   if (song.explain && song.explain.unshift) song.explain.unshift(note); else if (!song.explain) song.explain = [note];
   return song;
 }
@@ -8532,7 +8538,7 @@ function orchestrate(song, opt) {
   if (solo) { solo.name = "Violin II"; solo.jp = "ヴァイオリン2（第2声部・独奏）"; solo.prog = 40; solo.ch = 1; }
   if (comp) { comp.name = "Strings (viola ensemble)"; comp.jp = "弦楽合奏（和声・ヴィオラ）"; comp.prog = 48; comp.ch = 2; comp.notes.forEach(function (n) { n.v = Math.max(28, n.v - 12); n.d = Math.max(n.d, Math.min(1.5, n.d * 3)); });
     /* 作曲家の語法のとき：和声の伴奏を、その作曲家の型に置き換える（バッハ・パガニーニ以外。バッハは分散和音、パガニーニは通奏低音のまま） */
-    if (["vivaldi", "mozart", "beethoven", "chopin", "haydn", "ravel", "gershwin"].indexOf(opt.voice) >= 0) {
+    if (["vivaldi", "mozart", "beethoven", "chopin", "haydn", "ravel", "gershwin", "fantasy"].indexOf(opt.voice) >= 0) {
       var figN = [], nbT = Math.round(song.totalBeats / beats), bb;
       for (bb = 0; bb < nbT; bb++) {
         var tt0 = bb * beats, cc = orchChordAt(song, tt0 + 0.01), sect = song.sections.filter(function (S) { return tt0 >= S.at - 1e-6 && tt0 < S.at + S.beats - 1e-6; })[0];
@@ -26266,7 +26272,7 @@ function generate1(opt) {
     if (!opt.voice || opt.voice === "auto") opt.voice = S0.voice || "mclaughlin";
     if (!opt.toneOf) opt.toneOf = S0.mclTone; if (S0.orgTrade) opt.orgTrade = true; if (S0.orgVoice) opt.orgVoice = S0.orgVoice; if (S0.orgPool && !opt.orgVoiceFixed) opt.orgVoice = S0.orgPool[RNG(((opt.seed || 1) * 211 + 13) % 2147483647).i(S0.orgPool.length)];      /* オルガンの弾き方：ラリー・ヤング／ジミー・スミス／デフランチェスコから曲ごとに */ if (S0.orgBass) opt.orgBass = true;
   } else if (S0.orchBase) {
-    if (!opt.voice || opt.voice === "auto") opt.voice = RNG((((opt.seed || 1) * 83 + 5) % 2147483647) || 1).pick(VOICE_POOL.orchestra);
+    if (!opt.voice || opt.voice === "auto") opt.voice = S0.fmFilm ? "fantasy" : RNG((((opt.seed || 1) * 83 + 5) % 2147483647) || 1).pick(VOICE_POOL.orchestra);
   } else if (S0.fuTone && !opt.toneOf) opt.toneOf = S0.fuTone;
   if (S0.orchBase && ORCH_COMPOSERS.indexOf(opt.voice) >= 0) { opt.style = key; return arcPost(generateOrchestraComposer(opt, S0), opt); }
   STYLES[baseKey] = mix; CUR_FU_KEY = key;
@@ -28674,6 +28680,123 @@ function flStoryApply(song, opt) {
   ].concat(keep, ["聴感は未確認です。"]);
   FLST_X = null;
   return true;
+}
+/* ===== ファンタジー映画風（2026-12-10）=====
+   ユーザー「disney 関連の無料 midi を取り入れたい」→ ディズニー曲は使わず、映画の原曲になった著作権の切れたクラシックを分析して曲種にした。
+   素材：PDMX の CC0／パブリックドメインの MIDI（チャイコフスキー「眠れる森の美女」ワルツ・「くるみ割り人形」・「白鳥の湖」、ベートーヴェン「田園」第2楽章）。
+   分析：tools/analyze_fantasy.py → tools/fantasy_stats.json（小節ごとの和音・拍の発音位置・旋律の動き）。進行の型は、その和声の癖
+   （長調のワルツ＝減7の経過和音と副属7、妖精＝短調＋♭VI7・減7、雪＝iiø7→V7、白鳥＝短調の持続＋♭VII7・♭II、田園＝I の長い持続＋V7・ii7）から組んだ。旋律は写していない。 */
+var FM_FEEL = "waltz";
+function fmCh(list, beats) { return list.map(function (x) { return T(x[0], x[1], beats); }); }
+FORMS.fm_waltz32 = { tempo: 168, label: "ファンタジー映画風：舞踏会のワルツ 32小節（長調・減7の経過和音・副属7）", bars: 32, minor: false, ts: [3, 4], sec: "AABA", fmFeel: "waltz",
+  ch: fmCh([[0, "maj"], [0, "maj"], [0, "dim7"], [0, "maj"], [2, "m7"], [7, "dom7"], [0, "maj"], [9, "dom7"],
+    [2, "min"], [9, "dom7"], [2, "min"], [2, "dom7"], [7, "dom7"], [6, "dim7"], [7, "dom7"], [7, "dom7"],
+    [0, "maj"], [0, "maj"], [0, "dim7"], [0, "maj"], [4, "dom7"], [4, "dom7"], [9, "min"], [0, "dom7"],
+    [5, "maj"], [5, "min"], [0, "maj"], [9, "dom7"], [2, "m7"], [7, "dom7"], [0, "maj"], [0, "maj"]], 3) };
+FORMS.fm_fairy16 = { tempo: 104, label: "ファンタジー映画風：妖精の踊り 16小節（短調・軽いスタッカート・♭VI7と減7、チェレスタ）", bars: 16, minor: true, ts: [4, 4], sec: "AB", fmFeel: "pizz",
+  ch: fmCh([[0, "min"], [0, "dim7"], [0, "min"], [0, "dom7"], [8, "dom7"], [3, "dim7"], [2, "dom7"], [7, "maj"],
+    [0, "min"], [0, "dom7"], [0, "dim7"], [0, "min"], [2, "dom7"], [10, "dom7"], [7, "dom7"], [0, "min"]], 4) };
+FORMS.fm_snow32 = { tempo: 152, label: "ファンタジー映画風：雪のワルツ 32小節（短調・iiø7→V7の波）", bars: 32, minor: true, ts: [3, 4], sec: "AABA", fmFeel: "waltz",
+  ch: fmCh([[0, "min"], [0, "min"], [2, "m7b5"], [7, "dom7"], [0, "min"], [0, "min"], [9, "m7b5"], [2, "dom7"],
+    [7, "maj"], [7, "maj"], [9, "m7b5"], [9, "m7b5"], [7, "dom7"], [7, "dom7"], [2, "m7b5"], [7, "dom7"],
+    [0, "min"], [0, "min"], [2, "m7b5"], [3, "maj"], [0, "min"], [0, "m7"], [8, "dom7"], [7, "dom7"],
+    [10, "maj"], [2, "m7b5"], [3, "maj"], [7, "min"], [2, "m7b5"], [7, "dom7"], [0, "min"], [0, "min"]], 3) };
+FORMS.fm_swan24 = { tempo: 76, label: "ファンタジー映画風：湖の情景 24小節（短調・ゆっくり・ハープの分散和音）", bars: 24, minor: true, ts: [4, 4], sec: "AAB", fmFeel: "flow",
+  ch: fmCh([[0, "min"], [0, "min"], [0, "min"], [0, "min"], [2, "m7b5"], [0, "min"], [0, "min"], [5, "m7"],
+    [0, "min"], [10, "dom7"], [3, "maj"], [5, "m7"], [2, "dom7"], [10, "dom7"], [8, "maj"], [7, "dom7"],
+    [8, "maj"], [3, "maj"], [5, "min"], [0, "min"], [1, "maj"], [7, "dom7"], [0, "min"], [7, "dom7"]], 4) };
+FORMS.fm_pastoral16 = { tempo: 72, label: "ファンタジー映画風：朝の野原 16小節（長調・ゆったり・主和音を長く）", bars: 16, minor: false, ts: [4, 4], sec: "AB", fmFeel: "flow",
+  ch: fmCh([[0, "maj"], [0, "maj"], [7, "dom7"], [7, "dom7"], [2, "m7"], [0, "maj"], [0, "maj"], [0, "maj"],
+    [7, "dom7"], [7, "dom7"], [9, "m7"], [0, "maj"], [4, "m7"], [2, "dom7"], [7, "dom7"], [0, "maj"]], 4) };
+STYLES.fantasy = { label: "ファンタジー映画風（おとぎ話のオーケストラ：舞踏会のワルツ・妖精の踊り・雪・湖・朝の野原）", swing: 0.5, tempo: 150,
+  comp: "continuo", bass: "continuo", drums: "none", mel: "bebop", orchBase: "baroque", fmFilm: true,
+  forms: ["fm_waltz32", "fm_fairy16", "fm_snow32", "fm_swan24", "fm_pastoral16"], voice: "fantasy", lead: 40, compProg: 48, feel: 16 };
+/* 語法「fantasy」：旋律の癖はショパン風（半音の下降・広い跳躍・歌う分散和音。分析のワルツは半音の動きが多い）を土台にする */
+(function () {
+  [VOICES, VOICE_PROFILE, TECH_CFG].forEach(function (tb) { if (tb && tb.chopin && !tb.fantasy) { var c = {}, k; for (k in tb.chopin) c[k] = tb.chopin[k]; tb.fantasy = c; } });
+  VOICES.fantasy.label = "ファンタジー映画風（舞踏会・妖精・雪の情景：半音の飾りと広い跳躍）";
+  if (ORCH_COMPOSERS.indexOf("fantasy") < 0) ORCH_COMPOSERS.push("fantasy");
+})();
+/* 弦の伴奏の型。waltz＝1拍目に低い根音、2・3拍目に短い和音。pizz＝拍の頭に低音、裏に短い和音。flow＝8分のゆるい分散和音。 */
+function fmBar(add, b, beats, rt, r3, r5, hi) {
+  if (FM_FEEL === "waltz" && beats === 3) {
+    if (b === 0) add(0, 0.8, rt, 66);
+    else { add(b, 0.36, r3 + 12, 50); add(b + 0.004, 0.36, r5, 46); add(b + 0.008, 0.36, hi, 44); }
+  } else if (FM_FEEL === "pizz") {
+    if (b % 2 === 0) add(b, 0.22, rt, 58);
+    add(b + 0.5, 0.2, r3 + 12, 46); add(b + 0.504, 0.2, r5 + 12, 42);
+  } else {
+    var seq = [rt, r5, r3 + 12, r5];
+    add(b, 0.62, seq[(b * 2) % 4], b === 0 ? 50 : 44); add(b + 0.5, 0.62, seq[(b * 2 + 1) % 4], 40);
+  }
+}
+/* ヴァイオリンは長い音を主体にする（短い音の連なりは、弦の音源で「ガチャガチャ」する）：近すぎる次の音は間引き、残した音を次の音までなめらかに伸ばす。
+   mel は約0.42秒、solo（第2ヴァイオリン）は約0.75秒より詰めない。妖精の踊り（pizz）の旋律は軽さを残して少し短めまで許す。編曲（木管の重ね）の前に掛ける。 */
+function fmSmooth(song) {
+  var tempo = song.opt.tempo || 120;
+  song.stems.forEach(function (s) {
+    if (s.id !== "mel" && s.id !== "solo") return;
+    var sec = s.id === "solo" ? 0.75 : 0.49, gap = Math.max(0.5, Math.ceil(sec * tempo / 60 * 2) / 2);
+    var ns = s.notes.slice().sort(function (a, b) { return a.t - b.t || b.p - a.p; }), keep = [], i;
+    for (i = 0; i < ns.length; i++) {
+      var n = ns[i], last = keep[keep.length - 1];
+      if (last && n.t - last.t < gap - 0.05) { if (n.t + n.d > last.t + last.d) last.d = n.t + n.d - last.t; continue; }
+      keep.push({ t: n.t, d: n.d, p: n.p, v: n.v });
+    }
+    var prev = null;
+    for (i = 0; i < keep.length; i++) {
+      var k = keep[i], nx = keep[i + 1], free = nx ? nx.t - k.t : Math.max(k.d, gap);
+      if (nx && free <= gap * 2.5) k.d = free * 0.98;
+      else k.d = Math.min(Math.max(k.d, gap), free * 0.98);
+      while (k.p > 88) k.p -= 12; while (k.p < 55) k.p += 12;          /* ヴァイオリンの弾きやすい音域 */
+      if (prev != null && Math.abs(k.p - prev) > 8) { var alt = k.p > prev ? k.p - 12 : k.p + 12; if (alt >= 55 && alt <= 88 && Math.abs(alt - prev) < Math.abs(k.p - prev)) k.p = alt; }   /* 大きな跳躍はオクターヴを寄せる */
+      prev = k.p;
+    }
+    s.notes = keep; s.extra = [];
+  });
+}
+/* オーケストラ音源（BBCSO など）は、モジュレーション(CC1)が音の強さ。曲の頭の初期値 0 のままだと無音になるので、場面ごとの強さを入れる */
+function fmDynamics(song) {
+  var LV = { intro: 62, head: 86, solo: 74, shout: 108, outro: 80, tag: 66 };
+  song.stems.forEach(function (s) {
+    if (s.id === "harp" || s.id === "cel" || s.id === "timp") return;
+    var ex = (s.extra || []).filter(function (e) { return e.cc !== 1; });
+    song.sections.forEach(function (S) {
+      var v = LV[S.kind] || 82, k, n = Math.max(1, Math.round(S.beats / 8));
+      for (k = 0; k < n; k++) {                    /* 8拍ごとに、ふくらんで戻る */
+        var a = S.at + k * S.beats / n, len = S.beats / n;
+        ex.push({ t: a, cc: 1, val: Math.max(30, v - 10) }); ex.push({ t: a + len * 0.25, cc: 1, val: v }); ex.push({ t: a + len * 0.55, cc: 1, val: Math.min(127, v + 8) }); ex.push({ t: a + len * 0.8, cc: 1, val: v - 4 });
+      }
+    });
+    s.extra = ex.sort(function (a, b) { return a.t - b.t; });
+  });
+}
+/* ハープとチェレスタを足す */
+function fantasyPost(song, opt) {
+  var beats = song.beats || 4, nb = Math.round(song.totalBeats / beats), harp = [], cel = [], b, k, rng = RNG((((opt.seed || 1) * 97 + 31) % 2147483647) || 1);
+  var mel = song.stems.filter(function (s) { return s.id === "mel"; })[0];
+  function secAt(t) { return song.sections.filter(function (S) { return t >= S.at - 1e-6 && t < S.at + S.beats - 1e-6; })[0]; }
+  for (b = 0; b < nb; b++) {
+    var t0 = b * beats, T0 = chordTonesOf(orchChordAt(song, t0 + 0.01)), base = ((T0.r % 12) + 12) % 12 + 48;
+    var up = [base, base + ((T0.f5 - T0.r + 24) % 12), base + 12, base + 12 + ((T0.t3 - T0.r + 24) % 12), base + 12 + ((T0.f5 - T0.r + 24) % 12), base + 24];
+    if (FM_FEEL === "flow") {
+      for (k = 0; k < beats * 2; k++) { var j = k < up.length ? k : Math.max(0, 2 * up.length - 2 - k); harp.push({ t: t0 + k * 0.5, d: 0.9, p: up[j % up.length], v: 40 + (k === 0 ? 10 : 0) }); }
+    } else if (b % (FM_FEEL === "waltz" ? 2 : 4) === 0) {
+      for (k = 0; k < 4; k++) harp.push({ t: t0 + k * 0.06, d: beats - 0.3, p: up[k + 1], v: 48 + k * 3 });
+    }
+    if (b % 8 === 7 && FM_FEEL !== "pizz") {                      /* 8小節の終わりに、駆け上がるきらめき */
+      for (k = 0; k < 6; k++) cel.push({ t: t0 + beats - 1 + k / 6, d: 0.16, p: up[k] + 24, v: 44 + k * 4 });
+    }
+  }
+  if (FM_FEEL === "pizz" && mel) mel.notes.forEach(function (n) { var S = secAt(n.t); if (S && (S.kind === "head" || S.kind === "outro") && n.p + 12 <= 103) cel.push({ t: n.t, d: Math.min(n.d, 0.45), p: n.p + 12, v: Math.max(30, n.v - 14) }); });
+  else if (mel && rng.chance(0.7)) mel.notes.forEach(function (n) { var S = secAt(n.t); if (S && S.kind === "outro" && n.p + 12 <= 103) cel.push({ t: n.t, d: Math.min(n.d, 0.6), p: n.p + 12, v: Math.max(30, n.v - 18) }); });
+  var FMT = { fm_waltz32: ["星降る舞踏会", "月あかりのワルツ", "硝子の大広間", "王宮の夜会"], fm_fairy16: ["小さな妖精の行進", "真夜中のおもちゃ箱", "銀の鈴の踊り", "森の灯り"], fm_snow32: ["雪の精のワルツ", "凍った庭", "白い森の輪舞", "冬の窓辺"], fm_swan24: ["湖の情景", "月の湖", "霧の水辺", "羽の記憶"], fm_pastoral16: ["朝の野原", "丘の上の目覚め", "小川のほとり", "鳥のいる朝"] }[opt.form];
+  if (FMT) { var KN = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][(((song.opt.tonic || 0) % 12) + 12) % 12] + (FORMS[opt.form].minor ? "m" : ""); song.title = FMT[rng.i(FMT.length)] + " (" + KN + ")"; }
+  song.stems = song.stems.filter(function (s) { return s.id !== "harp"; });
+  function srt(a) { return a.sort(function (x, y) { return x.t - y.t || x.p - y.p; }); }
+  song.stems.push({ id: "harp", name: "Harp", jp: "ハープ", prog: 46, ch: 11, notes: srt(harp), extra: [] });
+  if (cel.length) song.stems.push({ id: "cel", name: "Celesta", jp: "チェレスタ", prog: 8, ch: 12, notes: srt(cel), extra: [] });
+  fmDynamics(song);
 }
 
 function generateMain(opt) {
@@ -31432,7 +31555,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 695;
+var BUILD_NO = 697;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
@@ -33630,6 +33753,7 @@ var KW_RULES = [
   [/ヨーデル|yodel|アルプス|alps|チロル/i, { style: "folkworld", mode: "major", mchar: "leap" }, 9, "アルプス（ヨーデル：跳ねる旋律）"],
   [/印象派|impressionis|ドビュッシー|debussy|ラヴェル|ravel|サティ|satie/i, { style: "pianosolo", mchar: "flow", reharm: 80, emotion: "calm" }, 10, "印象派（ピアノ：流れる旋律・豊かな和声）"],
   [/ノクターン|夜想曲|nocturne|ショパン|chopin/i, { style: "pianosolo", emotion: "senti", mchar: "sing" }, 11, "ノクターン・ショパン風（ピアノ・ソロ）"],
+  [/ファンタジー映画|おとぎ話|プリンセス|舞踏会|妖精/i, { style: "fantasy" }, 12, "ファンタジー映画風"],
   [/ロマン派|romantic\s*(?:era|period)|チャイコフスキー|ブラームス|ラフマニノフ/i, { style: "orchestra", emotion: "senti", arc: "wave" }, 9, "ロマン派（オーケストラ・感傷的）"],
   [/ルネサンス|renaissance|リュート|lute/i, { style: "classical", voice: "dowland" }, 10, "ルネサンス（リュートの曲：ダウランド風）"],
   [/中世|medieval|グレゴリオ|gregorian|聖歌/i, { style: "hymn" }, 9, "中世・聖歌（賛美歌の型）"],

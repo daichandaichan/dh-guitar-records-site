@@ -1,5 +1,100 @@
 [
  {
+  "id": "2026-12-11_country_honky12",
+  "date": "2026-12-11",
+  "style": "country",
+  "styleShort": "カントリー／ブルーグラス",
+  "styleLabel": "カントリー／ブルーグラス（ブーム・チャック、フラットピッキングの8分、Gラン、三度・六度の重音）",
+  "form": "honky12",
+  "formLabel": "カントリー・ブルース 12小節（チキン・ピッキン）",
+  "title": "Honky Mornin' (D)",
+  "key": "D",
+  "tempo": 83,
+  "tempoGenerated": 83,
+  "bars": 73,
+  "seed": 20261211,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 25
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 25
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 25
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "D7",
+   "D7",
+   "D9",
+   "D9",
+   "G7",
+   "G7",
+   "D7",
+   "D7",
+   "Em7",
+   "A7",
+   "G9",
+   "D13",
+   "Em7",
+   "A7b9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-11_country_honky12/2026-12-11_country_honky12_midi-set.zip",
+   "midi": "demos/2026-12-11_country_honky12/2026-12-11_country_honky12_all.mid",
+   "info": "demos/2026-12-11_country_honky12/info.md"
+  },
+  "playable": {
+   "Melody": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Solo": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Piano": {
+    "tuning": "dropD",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-11_country_honky12/2026-12-11_country_honky12.mp3",
+  "scorePages": [
+   "scores/2026-12-11_country_honky12-1.png"
+  ],
+  "cover": "covers/2026-12-11_country_honky12.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-10_pianosolo_waltzM32",
   "date": "2026-12-10",
   "style": "pianosolo",

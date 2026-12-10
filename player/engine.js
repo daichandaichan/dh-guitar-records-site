@@ -306,6 +306,7 @@ var MIX = {
   cante: { gain: 0.7,  pan: 0.0,   verb: 0.34 },
   horn:  { gain: 0.8,  pan: -0.22, verb: 0.42 },
   harp:  { gain: 0.75, pan: 0.28, verb: 0.40 },
+  cel:   { gain: 0.6,  pan: -0.30, verb: 0.45 },     /* チェレスタ（ファンタジー映画風） */
   timp:  { gain: 0.9,  pan: 0.05, verb: 0.35 },
   cello: { gain: 0.8,  pan: 0.18, verb: 0.38 },
   fl:    { gain: 0.62, pan: 0.28, verb: 0.42 },
@@ -1778,6 +1779,7 @@ Engine.prototype.voice = function (kind, p, when, dur, vel, g, gd, ao, vw, fl, a
   if (TT.ind && kind === "solo") { this.orchVoice(kind, p, when, dur, vel, out, "strings"); return; }
   if ((kind === "mel" || kind === "solo") && TT.lead === "blown") { this.blownVoice(p, when, dur, vel, out); return; }
   if ((kind === "mel" || kind === "solo") && TT.lead === "keys") { this.keysVoice(p, when, dur, vel, out, TT.keysKind); return; }
+  if (kind === "cel") { this.keysVoice(p, when, dur, vel, out, "ep"); return; }
   if (kind === "org") { this.keysVoice(p, when, dur, vel, out, "organ"); return; }
   if (kind === "kbd") { this.orchVoice("kbd", p, when, dur, vel, out, "strShort"); return; }        /* ブラック・メタルのキーボード */        /* ネオクラシカルのオルガン（コードのサスティン） */
   if (kind === "pno") { this.keysVoice(p, when, dur, vel, out, "piano"); return; }
