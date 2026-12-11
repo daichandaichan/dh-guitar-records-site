@@ -1,0 +1,130 @@
+{
+  "id": "2026-12-12_fantasy_fm_waltz32",
+  "date": "2026-12-12",
+  "style": "fantasy",
+  "styleShort": "ファンタジー映画風",
+  "styleLabel": "ファンタジー映画風（おとぎ話のオーケストラ）",
+  "form": "fm_waltz32",
+  "formLabel": "舞踏会のワルツ（弦・木管・ホルン・ハープ・チェレスタのオーケストラ）",
+  "title": "星降る舞踏会 (C)",
+  "key": "C",
+  "tempo": 168,
+  "tempoGenerated": 168,
+  "bars": 142,
+  "seed": 1,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "solo",
+      "name": "Violin II",
+      "prog": 40
+    },
+    {
+      "id": "comp",
+      "name": "Strings (viola ensemble)",
+      "prog": 48
+    },
+    {
+      "id": "bass",
+      "name": "Contrabass",
+      "prog": 43
+    },
+    {
+      "id": "mel",
+      "name": "Violin I",
+      "prog": 40
+    },
+    {
+      "id": "cello",
+      "name": "Cello",
+      "prog": 42
+    },
+    {
+      "id": "cl",
+      "name": "Clarinet",
+      "prog": 71
+    },
+    {
+      "id": "fl",
+      "name": "Flute",
+      "prog": 73
+    },
+    {
+      "id": "ob",
+      "name": "Oboe",
+      "prog": 68
+    },
+    {
+      "id": "bsn",
+      "name": "Bassoon",
+      "prog": 70
+    },
+    {
+      "id": "horn",
+      "name": "Horn",
+      "prog": 60
+    },
+    {
+      "id": "tpt",
+      "name": "Trumpet",
+      "prog": 56
+    },
+    {
+      "id": "timp",
+      "name": "Timpani",
+      "prog": 47
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "prog": 46
+    },
+    {
+      "id": "cel",
+      "name": "Celesta",
+      "prog": 8
+    }
+  ],
+  "chordsOneChorus": [
+    "C",
+    "C",
+    "Cdim7",
+    "C",
+    "Dm7",
+    "G7",
+    "C",
+    "A7",
+    "Dm",
+    "A7",
+    "Dm",
+    "D7",
+    "G7",
+    "F#dim7",
+    "G7",
+    "G7",
+    "C",
+    "C",
+    "Cdim7",
+    "C",
+    "E7",
+    "E7",
+    "Am",
+    "C7",
+    "F",
+    "Fm",
+    "C",
+    "A7",
+    "Dm7",
+    "G7",
+    "C",
+    "C"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-12_fantasy_fm_waltz32/2026-12-12_fantasy_fm_waltz32_midi-set.zip",
+    "midi": "demos/2026-12-12_fantasy_fm_waltz32/2026-12-12_fantasy_fm_waltz32_all.mid",
+    "info": "demos/2026-12-12_fantasy_fm_waltz32/info.md"
+  },
+  "audio": "demos/2026-12-12_fantasy_fm_waltz32/2026-12-12_fantasy_fm_waltz32.mp3"
+}
