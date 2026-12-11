@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-11_tango_libertango",
+  "date": "2026-12-11",
+  "style": "tango",
+  "styleShort": "アルゼンチンタンゴ",
+  "styleLabel": "アルゼンチンタンゴ × シタール（冬の優美なタンゴ）",
+  "form": "libertango",
+  "formLabel": "雪の呼びかけ → テーマ → ヴァイオリンの歌 → シタールのテーマ → 長調 → 変奏 → 静かな結び（バンドネオン・シタール・ヴァイオリン・ピアノ・ベース）・約4分",
+  "title": "Tango de Nieve",
+  "key": "Am",
+  "tempo": 108,
+  "tempoGenerated": 108,
+  "bars": 104,
+  "seed": 20261211,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Bandoneon",
+      "prog": 23
+    },
+    {
+      "id": "mel2",
+      "name": "Violin",
+      "prog": 40
+    },
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "prog": 104
+    },
+    {
+      "id": "comp",
+      "name": "Piano",
+      "prog": 0
+    },
+    {
+      "id": "bass",
+      "name": "Contrabass",
+      "prog": 32
+    }
+  ],
+  "chordsOneChorus": [
+    "Am7",
+    "Dm7",
+    "Bm7b5",
+    "E7",
+    "Am7",
+    "E7",
+    "Am7",
+    "Dm7",
+    "E7",
+    "Am7"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-11_tango_libertango/2026-12-11_tango_libertango_midi-set.zip",
+    "midi": "demos/2026-12-11_tango_libertango/2026-12-11_tango_libertango_all.mid",
+    "info": "demos/2026-12-11_tango_libertango/info.md"
+  },
+  "audio": "demos/2026-12-11_tango_libertango/2026-12-11_tango_libertango.mp3"
+}
