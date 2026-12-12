@@ -1,5 +1,95 @@
 [
  {
+  "id": "2026-12-13_reggae_rg_dub",
+  "date": "2026-12-13",
+  "style": "reggae",
+  "styleShort": "レゲエ",
+  "styleLabel": "レゲエ（ワン・ドロップ：裏拍のスカンク、間のあるベース、ダブ、スカ）",
+  "form": "rg_dub",
+  "formLabel": "ダブ 16小節（短調のヴァンプ・低音と余白）",
+  "title": "Dub Dub (Em)",
+  "key": "Em",
+  "tempo": 74,
+  "tempoGenerated": 74,
+  "bars": 77,
+  "seed": 20261213,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 27
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 27
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 16
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Em",
+   "Em7",
+   "Em7",
+   "Em",
+   "Am7",
+   "Am",
+   "Em7",
+   "Em",
+   "Em",
+   "Em7",
+   "D",
+   "D",
+   "Am",
+   "Am",
+   "Em6",
+   "Em"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-13_reggae_rg_dub/2026-12-13_reggae_rg_dub_midi-set.zip",
+   "midi": "demos/2026-12-13_reggae_rg_dub/2026-12-13_reggae_rg_dub_all.mid",
+   "info": "demos/2026-12-13_reggae_rg_dub/info.md"
+  },
+  "playable": {
+   "Melody": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Solo": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-13_reggae_rg_dub/2026-12-13_reggae_rg_dub.mp3",
+  "scorePages": [
+   "scores/2026-12-13_reggae_rg_dub-1.png"
+  ],
+  "cover": "covers/2026-12-13_reggae_rg_dub.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-12_fantasy_fm_waltz32",
   "date": "2026-12-12",
   "style": "fantasy",
@@ -1198,7 +1288,10 @@
   },
   "audio": "demos/2026-12-07_indian_dawn-prayer/dawn-prayer.mp3",
   "cover": "covers/2026-12-07_indian_dawn-prayer.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-07_indian_dawn-prayer-1.png"
+  ]
  },
  {
   "id": "2026-12-07_indian_in_shakti",
