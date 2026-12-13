@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-14_contemporary_bija-mandala",
+  "date": "2026-12-14",
+  "style": "contemporary",
+  "styleShort": "現代音楽",
+  "styleLabel": "現代音楽（フォーミュラ作曲法・モメント形式・リング変調・倍音 × インド音楽）",
+  "form": "ct_graphic",
+  "formLabel": "映像作品（光の曼荼羅：シュトックハウゼンの技法 × ラーガ・ヤマン）",
+  "title": "Bija Mandala — 種の曼荼羅",
+  "key": "D",
+  "tempo": 66,
+  "tempoGenerated": 66,
+  "seed": 20261214,
+  "rights": "© 2026 D・H Guitar Records. Original composition and visuals (formula composition after Stockhausen's ideas × Raga Yaman). Sound synthesized by own tools.",
+  "status": "demo",
+  "files": {
+    "info": "demos/2026-12-14_contemporary_bija-mandala/info.md"
+  },
+  "audio": "demos/2026-12-14_contemporary_bija-mandala/2026-12-14_contemporary_bija-mandala.mp3",
+  "video": "demos/2026-12-14_contemporary_bija-mandala/2026-12-14_contemporary_bija-mandala.mp4",
+  "videoKind": "graphic-score",
+  "cover": "covers/2026-12-14_contemporary_bija-mandala.jpg",
+  "coverKind": "generated"
+}
