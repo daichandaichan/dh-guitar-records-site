@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-14_indian_morning-prayer",
+  "date": "2026-12-14",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "朝の祈り（ラーガ：バイラヴィー）：釈迦如来の真言 → 光明真言 → 南無大師遍照金剛・約10分",
+  "title": "Morning Prayer in Bhairavi",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 2,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-14_indian_morning-prayer/info.md"
+  },
+  "audio": "demos/2026-12-14_indian_morning-prayer/morning-prayer.mp3",
+  "cover": "covers/2026-12-14_indian_morning-prayer.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-14_celtic_waltz_c",
   "date": "2026-12-14",
   "style": "celtic",
