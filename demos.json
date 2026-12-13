@@ -1,5 +1,91 @@
 [
  {
+  "id": "2026-12-14_celtic_waltz_c",
+  "date": "2026-12-14",
+  "style": "celtic",
+  "styleShort": "ケルト／アイリッシュ",
+  "styleLabel": "ケルト／アイリッシュ（リール・ホーンパイプ・エア：ドローンの上の装飾された8分の旋律）",
+  "form": "waltz_c",
+  "formLabel": "ケルトのワルツ 24小節 (3/4)",
+  "title": "The Morning (Bm)",
+  "key": "Bm",
+  "tempo": 92,
+  "tempoGenerated": 92,
+  "bars": 133,
+  "seed": 20261214,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 73
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 73
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 25
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Bm",
+   "Bm",
+   "A",
+   "A",
+   "G",
+   "A",
+   "Bm",
+   "Bm",
+   "D",
+   "D",
+   "A",
+   "A",
+   "G",
+   "A",
+   "Bm",
+   "Bm",
+   "Bm",
+   "Bm7",
+   "A",
+   "A",
+   "G",
+   "A",
+   "Bm",
+   "Bm7"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-14_celtic_waltz_c/2026-12-14_celtic_waltz_c_midi-set.zip",
+   "midi": "demos/2026-12-14_celtic_waltz_c/2026-12-14_celtic_waltz_c_all.mid",
+   "info": "demos/2026-12-14_celtic_waltz_c/info.md",
+   "song": "demos/2026-12-14_celtic_waltz_c/song.json"
+  },
+  "playable": {
+   "Piano": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  }
+ },
+ {
   "id": "2026-12-13_brazil_varanda",
   "date": "2026-12-13",
   "style": "brazil",
