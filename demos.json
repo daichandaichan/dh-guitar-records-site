@@ -1,5 +1,30 @@
 [
  {
+  "id": "2026-12-13_brazil_varanda",
+  "date": "2026-12-13",
+  "style": "brazil",
+  "styleShort": "ブラジル風クラシックギター",
+  "styleLabel": "ブラジル風（サンバ → バイアォン）",
+  "form": "brasil1",
+  "formLabel": "クラシックギターの主旋律＋バンド（ローズ・ナイロンギター・サックス・ベース・ドラム・打楽器）・イントロ→テーマ AABA→変奏→半音上げのサビ→テーマ・♩132・約3分53秒",
+  "title": "Varanda ao Sol",
+  "key": "Am",
+  "tempo": 132,
+  "bars": 128,
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo (own software and virtual instruments).",
+  "status": "demo",
+  "files": {},
+  "audio": "demos/2026-12-13_brazil_varanda/2026-12-13_brazil_varanda.mp3",
+  "scorePages": [
+   "scores/2026-12-13_brazil_varanda-1.png",
+   "scores/2026-12-13_brazil_varanda-2.png"
+  ],
+  "cover": "covers/2026-12-13_brazil_varanda.jpg",
+  "coverKind": "generated",
+  "video": "demos/2026-12-13_brazil_varanda/2026-12-13_brazil_varanda.mp4",
+  "videoKind": "score"
+ },
+ {
   "id": "2026-12-13_reggae_rg_dub",
   "date": "2026-12-13",
   "style": "reggae",
