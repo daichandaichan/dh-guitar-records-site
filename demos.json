@@ -89,8 +89,7 @@
   "files": {
    "zip": "demos/2026-12-15_animefilm_an_summer32/2026-12-15_animefilm_an_summer32_midi-set.zip",
    "midi": "demos/2026-12-15_animefilm_an_summer32/2026-12-15_animefilm_an_summer32_all.mid",
-   "info": "demos/2026-12-15_animefilm_an_summer32/info.md",
-   "song": "demos/2026-12-15_animefilm_an_summer32/song.json"
+   "info": "demos/2026-12-15_animefilm_an_summer32/info.md"
   },
   "playable": {
    "Theme guitar": {
@@ -100,7 +99,13 @@
     "str": 0,
     "jump": 0
    }
-  }
+  },
+  "audio": "demos/2026-12-15_animefilm_an_summer32/2026-12-15_animefilm_an_summer32.mp3",
+  "scorePages": [
+   "scores/2026-12-15_animefilm_an_summer32-1.png"
+  ],
+  "cover": "covers/2026-12-15_animefilm_an_summer32.jpg",
+  "coverKind": "generated"
  },
  {
   "id": "2026-12-14_contemporary_bija-mandala",
@@ -124,7 +129,10 @@
   "video": "demos/2026-12-14_contemporary_bija-mandala/2026-12-14_contemporary_bija-mandala.mp4",
   "videoKind": "graphic-score",
   "cover": "covers/2026-12-14_contemporary_bija-mandala.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-14_contemporary_bija-mandala-1.png"
+  ]
  },
  {
   "id": "2026-12-14_indian_morning-prayer",
