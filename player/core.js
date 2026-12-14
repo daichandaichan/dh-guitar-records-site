@@ -99,7 +99,7 @@ var QUAL = {
 };
 
 function chordSym(ch, flats) {
-  return pcName(ch.root, flats) + QUAL[ch.q].sym;
+  return pcName(ch.root, flats) + QUAL[ch.q].sym + (ch.slash != null ? "/" + pcName(ch.slash, flats) : "");
 }
 
 /* ---------- 進行テンプレート ----------
@@ -26082,7 +26082,7 @@ function generateP(opt) {                                                       
   if (soloK) { soloSaved = { style: opt.style, useDrums: opt.useDrums }; opt.style = soloBaseOf(soloK, opt.form); opt.useDrums = false; }
   VAR_DEPTH++;
   var sgV; try { sgV = generateCore(opt); } finally { VAR_DEPTH--; if (soloSaved) { opt.style = soloSaved.style; opt.useDrums = soloSaved.useDrums; } }
-  if (VAR_DEPTH === 0 && !(FORMS[opt.form] && FORMS[opt.form].gen === "jazzdj")) { try { varietyApply(sgV, opt); } catch (eV) { if (typeof console !== "undefined" && console.warn) console.warn("variety:", eV && eV.message); }
+  if (VAR_DEPTH === 0 && !(FORMS[opt.form] && (FORMS[opt.form].gen === "jazzdj" || FORMS[opt.form].gen === "animefilm"))) { try { varietyApply(sgV, opt); } catch (eV) { if (typeof console !== "undefined" && console.warn) console.warn("variety:", eV && eV.message); }
     if (!soloK && VAR_SKIP[(sgV.opt && sgV.opt.style) || opt.style] && !sgV.contemporary && opt.style !== "indian") { try { skipIntroEnd(sgV, opt); } catch (eIE) { if (typeof console !== "undefined" && console.warn) console.warn("introEnd:", eIE && eIE.message); } }      /* 変化の在庫の対象外の曲種：イントロ・終わり方 */
     if (!soloK) { try { mclViolinApply(sgV, opt); } catch (eMV) { if (typeof console !== "undefined" && console.warn) console.warn("mclViolin:", eMV && eMV.message); } }
     if (!soloK) { try { pompeStdApply(sgV, opt); } catch (ePS) { if (typeof console !== "undefined" && console.warn) console.warn("pompeStd:", ePS && ePS.message); } }      /* 定番のラ・ポンプ */
@@ -28798,6 +28798,288 @@ function fantasyPost(song, opt) {
   if (cel.length) song.stems.push({ id: "cel", name: "Celesta", jp: "チェレスタ", prog: 8, ch: 12, notes: srt(cel), extra: [] });
   fmDynamics(song);
 }
+/* ===== 日本のアニメ映画風（2026-12-14）=====
+   郷愁のある進行と、歌いやすい旋律の曲種。ギターがテーマ、ピアノと弦が伴奏、木管が合いの手と変奏。
+   参考 MIDI は使わず、既存の曲は写していない。進行は一般的な型（下降する低音、サブドミナント・マイナー、V7sus4）から組み、旋律はこの生成器がその場で作る。
+   テーマは音域 A3〜E5（ギターの12フレットまで）。和音は [主音からの半音, 種類, 拍数, 低音（分数コードのときだけ）]。 */
+var AF_P = {
+  summerA: [[0, "maj"], [7, "maj", 4, 11], [9, "m7"], [0, "maj", 4, 7], [5, "maj7"], [0, "maj", 4, 4], [2, "m7"], [[7, "sus7", 2], [7, "dom7", 2]]],
+  summerAend: [[[2, "m7", 2], [7, "dom7", 2]], [0, "maj"]],
+  summerB: [[5, "maj7"], [7, "dom7"], [4, "m7"], [9, "m7"], [2, "m7"], [5, "m6"], [0, "maj", 4, 7], [[7, "sus7", 2], [7, "dom7", 2]]],
+  flightA: [[0, "maj"], [0, "maj"], [10, "maj"], [5, "maj"], [0, "maj", 4, 4], [5, "maj7"], [7, "sus7"], [7, "dom7"]],
+  flightAend: [[[5, "maj", 2], [7, "dom7", 2]], [0, "maj"]],
+  flightB: [[9, "m7"], [4, "m7"], [5, "maj7"], [0, "maj"], [8, "maj7"], [10, "maj"], [7, "sus7"], [7, "dom7"]],
+  waltzA: [[0, "min"], [5, "m7"], [10, "dom7"], [3, "maj7"], [8, "maj7"], [2, "m7b5"], [7, "sus7"], [7, "dom7"]],
+  waltzAend: [[[2, "m7b5", 2], [7, "dom7", 1]], [0, "min"]],
+  waltzB: [[8, "maj7"], [10, "maj"], [3, "maj7"], [0, "min"], [5, "m7"], [10, "dom7"], [2, "m7b5"], [7, "dom7"]],
+  rainA: [[0, "min"], [0, "min", 4, 10], [8, "maj7"], [0, "min", 4, 7], [5, "m7"], [3, "maj7"], [2, "m7b5"], [7, "dom7"]],
+  rainAend: [[[2, "m7b5", 2], [7, "dom7", 2]], [0, "min"]],
+  rainB: [[8, "maj7"], [10, "maj"], [3, "maj7"], [0, "m7"], [5, "m6"], [0, "min", 4, 7], [[2, "m7b5", 2], [8, "dom7", 2]], [[7, "sus7", 2], [7, "dom7", 2]]]
+};
+function afBar(x, beats) {                       /* 1小節ぶんの和音の並びにそろえる */
+  var list = Array.isArray(x[0]) ? x : [x], n = list.length, out = [];
+  list.forEach(function (c, i) { var b = n === 1 ? beats : (c[2] != null ? c[2] : beats / n); out.push({ deg: c[0], q: c[1], b: b, sl: c[3] != null ? c[3] : null }); });
+  return out;
+}
+function afForm(sec, key, beats) {
+  var out = [], i, k;
+  for (i = 0; i < sec.length; i++) {
+    var S = sec.charAt(i), P = AF_P[key + (S === "B" ? "B" : "A")].slice();
+    if (S === "A" && (i === sec.length - 1 || sec.charAt(i + 1) === "B") && !(i === 0 && sec.charAt(1) === "A")) { var E = AF_P[key + "Aend"]; P[6] = E[0]; P[7] = E[1]; }
+    for (k = 0; k < P.length; k++) out.push(afBar(P[k], beats));
+  }
+  return out;
+}
+FORMS.an_summer32 = { gen: "animefilm", tempo: 88, label: "アニメ映画風：夏の丘（長調・4/4・ゆったり、32小節 AABA）", bars: 32, minor: false, ts: [4, 4], sec: "AABA", afKey: "summer", comp: "ballad", ch: [] };
+FORMS.an_flight32 = { gen: "animefilm", tempo: 112, label: "アニメ映画風：空を行く（長調・4/4・流れる分散和音、32小節 AABA）", bars: 32, minor: false, ts: [4, 4], sec: "AABA", afKey: "flight", comp: "flight", ch: [] };
+FORMS.an_waltz32 = { gen: "animefilm", tempo: 138, label: "アニメ映画風：風の町のワルツ（短調・3/4、32小節 AABA）", bars: 32, minor: true, ts: [3, 4], sec: "AABA", afKey: "waltz", comp: "waltz", ch: [] };
+FORMS.an_rain24 = { gen: "animefilm", tempo: 68, label: "アニメ映画風：雨上がりの帰り道（短調・4/4・静か、24小節 ABA）", bars: 24, minor: true, ts: [4, 4], sec: "ABA", afKey: "rain", comp: "rain", ch: [] };
+["an_summer32", "an_flight32", "an_waltz32", "an_rain24"].forEach(function (k) {
+  var F = FORMS[k]; afForm(F.sec, F.afKey, F.ts[0]).forEach(function (bar) { bar.forEach(function (c) { F.ch.push(T(c.deg, c.q, c.b)); }); });
+});
+STYLES.animefilm = { label: "日本のアニメ映画風（郷愁の旋律：ギターのテーマ・ピアノ・弦・木管）", swing: 0.5, tempo: 92,
+  comp: "continuo", bass: "continuo", drums: "none", mel: "bebop",
+  forms: ["an_summer32", "an_flight32", "an_waltz32", "an_rain24"], lead: 24, compProg: 0, feel: 16, formTempo: true };
+
+var AF_CELLS = {
+  summer: { a: [[[0, 1.5], [1.5, 0.5], [2, 1], [3, 1]], [[0, 1], [1, 1], [2, 1.5], [3.5, 0.5]], [[0, 0.5], [0.5, 0.5], [1, 2], [3, 1]]],
+    b: [[[0, 3], [3, 1]], [[0, 2], [2, 1], [3, 1]], [[0, 1.5], [1.5, 2.5]]], long: [[0, 3]], end: [[0, 3.5]] },
+  flight: { a: [[[0, 0.5], [0.5, 0.5], [1, 1], [2, 1.5], [3.5, 0.5]], [[0, 1.5], [1.5, 0.5], [2, 0.5], [2.5, 0.5], [3, 1]], [[0, 1], [1, 0.5], [1.5, 0.5], [2, 2]]],
+    b: [[[0, 2], [2, 1], [3, 0.5], [3.5, 0.5]], [[0, 1.5], [1.5, 1.5], [3, 1]]], long: [[0, 3]], end: [[0, 3.5]] },
+  waltz: { a: [[[0, 1.5], [1.5, 0.5], [2, 1]], [[0, 1], [1, 1], [2, 1]], [[0, 0.5], [0.5, 0.5], [1, 2]]],
+    b: [[[0, 2], [2, 1]], [[0, 1], [1, 2]]], long: [[0, 3]], end: [[0, 2.5]] },
+  rain: { a: [[[0, 1.5], [1.5, 0.5], [2, 2]], [[0, 1], [1, 1], [2, 2]], [[0, 2], [2, 1], [3, 1]]],
+    b: [[[0, 3], [3, 1]], [[0, 2], [2, 2]]], long: [[0, 3]], end: [[0, 3.5]] }
+};
+function afPcs(c, tonic, minor) {               /* その和音の上で使う音：調の音階を、和音の音に合わせて直す */
+  var iv = QUAL[c.q].iv, ct = iv.map(function (x) { return (tonic + c.deg + x) % 12; });
+  var sc = (minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(function (x) { return (tonic + x) % 12; });
+  ct.forEach(function (p) {
+    if (sc.indexOf(p) >= 0) return;
+    sc = sc.filter(function (s) { var d = Math.min((s - p + 12) % 12, (p - s + 12) % 12); return d > 1 || ct.indexOf(s) >= 0; });
+    sc.push(p);
+  });
+  return { scale: sc, chord: ct };
+}
+/* テーマ（1コーラス）。2小節の動機を置き、3小節目で1段下げて繰り返し、5〜6小節目で戻る。区間の最後は長い音で落ち着く。
+   2回目以降の A は1回目の旋律をそのまま使い、終わりの2小節だけ直す（覚えて歌える形）。 */
+function afTheme(form, bars, tonic, R, LO, HI) {
+  var beats = form.ts[0], cells = AF_CELLS[form.afKey], minor = form.minor;
+  var base = 58;                                   /* 旋律の中心（実音 E4〜C5 あたり＝五線の中。2026-12-14 高すぎたので下げた） */
+  var mid = 65;
+  var mA = R.i(cells.a.length), mB = R.i(cells.b.length), mC = (mA + 1) % cells.a.length, mD = R.i(cells.b.length);
+  var notes = [], store = {}, prev = null;
+  function chordAtBar(bar, on) { var acc = 0, list = bars[bar], i; for (i = 0; i < list.length; i++) { if (on < acc + list[i].b - 1e-6) return list[i]; acc += list[i].b; } return list[list.length - 1]; }
+  function pick(c, strong, target, from, first, high) {
+    var S = afPcs(c, tonic, minor), best = null, bs = -1e9, p;
+    for (p = LO; p <= HI; p++) {
+      var pc = p % 12; if (S.scale.indexOf(pc) < 0) continue;
+      var sc = R.f() * 1.6 - Math.abs(p - target) * 0.32;
+      var isCt = S.chord.indexOf(pc) >= 0;
+      if (strong) sc += isCt ? 3 : -3.5; else sc += isCt ? 0.6 : 0.3;
+      if (from != null) {
+        var d = p - from, ad = Math.abs(d);
+        sc += ad === 0 ? -0.8 : ad <= 2 ? 2.2 : ad <= 4 ? 1.3 : ad <= 7 ? -0.4 : ad <= 9 ? -2 : -9;
+        if (first && d >= 7 && d <= 9) sc += 2.6;          /* 出だしの上向きの跳躍（郷愁の感じ） */
+      }
+      if (high && p < mid) sc -= 1.2;
+      if (sc > bs) { bs = sc; best = p; }
+    }
+    return best;
+  }
+  var nSec = form.sec.length, si, k, j;
+  for (si = 0; si < nSec; si++) {
+    var S = form.sec.charAt(si), isB = S === "B", last = si === nSec - 1;
+    var closing = last || form.sec.charAt(si + 1) === "B";
+    if (!isB && store.A) {                                       /* A の再現 */
+      var shift = si * 8 * beats;
+      store.A.forEach(function (n) { if (n.bar < 6) notes.push({ t: shift + n.rel, d: n.d, p: n.p, bar: si * 8 + n.bar }); });
+      prev = notes[notes.length - 1].p;
+      for (k = 6; k < 8; k++) makeBar(si, k, isB, closing, last);
+      continue;
+    }
+    for (k = 0; k < 8; k++) makeBar(si, k, isB, closing, last);
+    if (!isB && !store.A) store.A = notes.filter(function (n) { return n.bar >= si * 8 && n.bar < si * 8 + 8; }).map(function (n) { return { rel: n.t - si * 8 * beats, d: n.d, p: n.p, bar: n.bar - si * 8 }; });
+  }
+  function makeBar(si, k, isB, closing, last) {
+    var bar = si * 8 + k, t0 = bar * beats, cell;
+    if (k === 7) cell = cells.end;
+    else if (k === 3) cell = cells.long;
+    else if (k === 6) cell = cells.a[mC];
+    else if (k % 2 === 0) cell = isB ? cells.b[mD] : cells.a[mA];
+    else cell = cells.b[mB];
+    var curve = isB ? [4, 6, 5, 7, 6, 9, 5, 2] : [0, 3, -1, 2, 1, 6, 3, 0];
+    var target = base + 6 + curve[k];
+    var motifFrom = (!isB && (k === 2 || k === 4 || k === 5)) || (isB && (k === 2 || k === 4)) ? (k === 5 ? k - 4 : k % 2 === 0 ? 0 : 1) : -1;
+    var src = motifFrom >= 0 ? notes.filter(function (n) { return n.bar === si * 8 + motifFrom; }) : [];
+    for (j = 0; j < cell.length; j++) {
+      var on = cell[j][0], dur = cell[j][1];
+      if (on >= beats) continue; dur = Math.min(dur, beats - on);
+      var c = chordAtBar(bar, on), strong = on === 0 || (beats === 4 && on === 2) || dur >= 1.5, p;
+      if (k === 7) {                                             /* 区間の終わり */
+        var St = afPcs(c, tonic, minor), want = closing ? [tonic % 12] : St.chord.filter(function (x) { return x !== tonic % 12; });
+        var ref = prev == null ? base + 4 : prev; p = null;
+        for (var d = 0; d <= 12 && p == null; d++) [ref - d, ref + d].forEach(function (q) { if (p == null && q >= LO && q <= HI && want.indexOf(q % 12) >= 0) p = q; });
+      } else if (src[j]) {                                       /* 動機の繰り返し（3小節目は1段下げる） */
+        var want2 = src[j].p - (k === 2 ? 2 : 0), Sq = afPcs(c, tonic, minor), ok = strong ? Sq.chord : Sq.scale;
+        p = null;
+        for (var d2 = 0; d2 <= 6 && p == null; d2++) [want2 - d2, want2 + d2].forEach(function (q) { if (p == null && q >= LO && q <= HI && ok.indexOf(q % 12) >= 0) p = q; });
+        if (p == null || (prev != null && Math.abs(p - prev) > 9)) p = pick(c, strong, want2, prev, false, isB);
+      } else { var leap = !isB && k === 0 && j === 1 && prev != null; p = pick(c, strong, leap ? prev + 8 : target, prev, leap, isB); }
+      notes.push({ t: t0 + on, d: dur, p: p, bar: bar }); prev = p;
+    }
+  }
+  return notes.sort(function (a, b) { return a.t - b.t; });
+}
+function generateAnimeFilm(opt) {
+  var optIn = JSON.parse(JSON.stringify(opt)), form = FORMS[opt.form], beats = form.ts[0];
+  var seed = opt.seed || 1, R = RNG(((seed * 1297 + 77) % 2147483646) + 1), R2 = RNG(((seed * 353 + 19) % 2147483646) + 1);
+  if (!(opt.tonic >= 0)) opt.tonic = 0;
+  var tonic = opt.tonic % 12, minor = !!form.minor, tempo = opt.tempo > 0 ? opt.tempo : form.tempo;
+  opt.tempo = tempo;
+  var flats = [5, 10, 3, 8, 1].indexOf(minor ? (tonic + 3) % 12 : tonic) >= 0;
+  var bars = afForm(form.sec, form.afKey, beats), NB = bars.length, L = NB * beats;
+  var chords = [];
+  bars.forEach(function (bar, bi) {
+    var acc = 0;
+    bar.forEach(function (c) {
+      var o = { root: (tonic + c.deg) % 12, q: c.q, b: c.b, at: bi * beats + acc, bar: bi };
+      if (c.sl != null) { o.slash = (tonic + c.sl) % 12; o.bass = o.slash; }
+      chords.push(o); acc += c.b;
+    });
+  });
+  var theme = afTheme(form, bars, tonic, R, 57, 76);
+  var nSolo = opt.solos != null ? Math.max(0, Math.min(4, opt.solos | 0)) : 1, outhead = opt.outhead !== false;
+  var secs = [], at = 0;
+  function push(kind, len, from, inten) { secs.push({ kind: kind, at: at, beats: len, from: from, inten: inten }); at += len; }
+  push("intro", 4 * beats, 0, 0.35);
+  push("head", L, 0, 0.6);
+  var i; for (i = 0; i < nSolo; i++) push("solo", L, 0, 0.7);
+  if (outhead) push("head", L, 0, 0.85);
+  push("outro", 4 * beats, NB - 4, 0.45);
+  var mel = [], wind = [], fl = [], str = [], pf = [], bs = [];
+  function place(list, pc, lo) { var p = lo + (((pc - lo) % 12) + 12) % 12; return p; }
+  function vel(v, t) { return Math.max(28, Math.min(112, Math.round(v + (R2.f() - 0.5) * 6))); }
+  function arc(bar, on) { return Math.sin(Math.PI * (((bar % 8) + on / beats) / 8)); }
+  function isBbar(bar) { return form.sec.charAt(Math.floor(bar / 8)) === "B"; }
+  var nHead = 0, nSo = 0;
+  secs.forEach(function (S, sidx) {
+    var t0 = S.at, nb = Math.round(S.beats / beats), bi, inHead = S.kind === "head", final = inHead && nHead > 0;
+    /* 伴奏 */
+    for (bi = 0; bi < nb; bi++) {
+      var src = (S.from + bi) % NB, T0 = t0 + bi * beats, acc = 0, lv = S.kind === "intro" ? -8 : S.kind === "outro" ? -8 : final ? 6 : S.kind === "solo" ? -3 : 0;
+      bars[src].forEach(function (c) {
+        var at0 = T0 + acc, len = c.b, rootPc = (tonic + c.deg) % 12, bassPc = c.sl != null ? (tonic + c.sl) % 12 : rootPc, iv = QUAL[c.q].iv;
+        var tones = iv.slice(0, 4); if (tones.length < 4) tones = tones.concat([12]);
+        var voic = tones.map(function (x) { return place(null, (rootPc + x) % 12, 53); }).sort(function (a, b) { return a - b; });
+        voic = voic.filter(function (p, z) { return z === 0 || p !== voic[z - 1]; });
+        var low = place(null, bassPc, 36), j;
+        if (form.comp === "waltz") {
+          if (acc === 0) pf.push({ t: at0, d: 0.9, p: low + 12, v: vel(52 + lv, at0) });
+          for (j = 0; j < len; j++) if (acc + j > 0) voic.slice(0, 3).forEach(function (p, z) { pf.push({ t: at0 + j + z * 0.008, d: 0.7, p: p, v: vel((acc + j === 1 ? 52 : 46) + lv) }); });
+        } else if (form.comp === "rain") {
+          voic.forEach(function (p, z) { pf.push({ t: at0 + z * 0.045, d: Math.max(0.5, len - 0.15), p: p, v: vel(46 + lv) }); });
+          pf.push({ t: at0, d: len * 0.95, p: low + 12, v: vel(44 + lv) });
+          for (j = 1; j < len; j++) pf.push({ t: at0 + j, d: 0.95, p: voic[(j - 1) % voic.length] + 12, v: vel(38 + lv) });
+        } else {
+          var pat = form.comp === "flight" ? [0, 2, 1, 3, 2, 3, 1, 2] : [0, 1, 2, 3, 2, 1, 2, 1];
+          pf.push({ t: at0, d: len * 0.95, p: low + 12, v: vel(50 + lv) });
+          for (j = 0; j < len * 2; j++) pf.push({ t: at0 + j * 0.5, d: 0.75, p: voic[pat[(j + acc * 2) % 8] % voic.length], v: vel((j % 2 ? 40 : 48) + lv) });
+        }
+        if (S.kind !== "intro" || bi >= 2) {
+          if (form.comp === "waltz") { bs.push({ t: at0, d: len * 0.85, p: low, v: vel(70 + lv) }); }
+          else if (form.comp === "flight" && len >= 4) { bs.push({ t: at0, d: 1.4, p: low, v: vel(74 + lv) }); bs.push({ t: at0 + 1.5, d: 0.45, p: low, v: vel(60 + lv) }); bs.push({ t: at0 + 2, d: 1.9, p: c.sl != null ? low : place(null, (rootPc + (iv.indexOf(6) >= 0 ? 6 : 7)) % 12, 33), v: vel(68 + lv) }); }
+          else if (form.comp === "rain" || len < 4) { bs.push({ t: at0, d: len * 0.94, p: low, v: vel(66 + lv) }); }
+          else { bs.push({ t: at0, d: 1.9, p: low, v: vel(72 + lv) }); bs.push({ t: at0 + 2, d: 1.9, p: c.sl != null ? low : place(null, (rootPc + (iv.indexOf(6) >= 0 ? 6 : 7)) % 12, 33), v: vel(62 + lv) }); }
+        }
+        /* 弦：1回目のテーマは B から。和音の3度と7度（または5度）を長く */
+        var withStr = S.kind === "solo" || final || S.kind === "outro" || (inHead && (isBbar(src) || src >= NB - 8));
+        if (withStr) {
+          var third = place(null, (rootPc + (iv[1] != null ? iv[1] : 4)) % 12, 52), top = place(null, (rootPc + (iv[3] != null ? iv[3] : (iv[2] != null ? iv[2] : 7))) % 12, 57);
+          if (Math.abs(top - third) < 3) top += 12;
+          var sv = final ? 62 : S.kind === "outro" ? 44 : 50;
+          str.push({ t: at0, d: len * 0.99, p: third, v: sv }); str.push({ t: at0, d: len * 0.99, p: top, v: sv - 4 });
+          if (final) str.push({ t: at0, d: len * 0.99, p: place(null, rootPc, 45), v: sv - 8 });
+        }
+        acc += len;
+      });
+    }
+    /* 旋律 */
+    var inRange = theme.filter(function (n) { return n.bar >= S.from && n.bar < S.from + nb; });
+    var off = t0 - S.from * beats;
+    if (inHead || S.kind === "outro") {
+      inRange.forEach(function (n, z) {
+        var v = 76 + 12 * arc(n.bar, n.t % beats) + (isBbar(n.bar) ? 5 : 0) + (final ? 5 : 0) - (S.kind === "outro" ? 14 : 0) + (n.t % beats === 0 ? 4 : 0);
+        mel.push({ t: off + n.t, d: n.d * 0.97, p: n.p, v: vel(v) });
+      });
+      /* 木管の合いの手：テーマが長く伸びる所に、上の音域で和音の音を順に */
+      if (inHead) inRange.forEach(function (n) {
+        if (n.d < 2.4) return;
+        var bar = bars[n.bar], c = bar[bar.length - 1], rootPc = (tonic + c.deg) % 12, iv = QUAL[c.q].iv;
+        var up = iv.slice(0, 4).map(function (x) { return place(null, (rootPc + x) % 12, 72); }).sort(function (a, b) { return a - b; });
+        var start = off + n.t + 1, j, cnt = Math.min(3, Math.floor((n.d - 1) / 0.5));
+        for (j = 0; j < cnt; j++) fl.push({ t: start + j * 0.5, d: j === cnt - 1 ? Math.max(0.5, n.d - 1 - j * 0.5) : 0.5, p: up[j % up.length], v: vel(50 + j * 3 + (final ? 8 : 0)) });
+      });
+      if (final) inRange.forEach(function (n) {            /* 最後のテーマの B：木管が1オクターブ上で重ねる */
+        if (isBbar(n.bar)) fl.push({ t: off + n.t, d: n.d * 0.95, p: n.p + 12, v: vel(56 + 8 * arc(n.bar, n.t % beats)) });
+      });
+      if (inHead) nHead++;
+    } else if (S.kind === "solo") {
+      var oboe = nSo % 2 === 1; nSo++;
+      inRange.forEach(function (n, z) {
+        var p = n.p + 12, v = 66 + 14 * arc(n.bar, n.t % beats), bar = bars[n.bar], c = bar[0], Sx = afPcs(c, tonic, minor);
+        var nx = inRange[z + 1], out = [];
+        if (n.d >= 1 && n.d <= 2 && R2.chance(0.6)) {       /* 変奏：長めの音を、上下の音を通る8分に */
+          var step = function (from, dir) { var q = from + dir; while (Sx.scale.indexOf(((q % 12) + 12) % 12) < 0) q += dir; return q; };
+          var toward = nx && nx.p + 12 < p ? -1 : 1, a = step(p, -toward), cnt = Math.round(n.d / 0.5), j;
+          var seq = [p, step(p, toward), p, a];
+          for (j = 0; j < cnt; j++) out.push({ t: off + n.t + j * 0.5, d: 0.48, p: seq[j % 4], v: vel(v - (j % 2) * 6) });
+        } else out.push({ t: off + n.t, d: n.d * 0.97, p: p, v: vel(v) });
+        out.forEach(function (x) { if (oboe) x.p -= 12, x.p < 60 && (x.p += 12); wind.push(x); });
+      });
+    }
+  });
+  /* 終わり：最後の音と和音を伸ばす */
+  var end = at;
+  [mel, pf, bs, str].forEach(function (a) { var mx = 0; a.forEach(function (n) { if (n.t > mx) mx = n.t; }); a.forEach(function (n) { if (n.t >= mx - 0.3) n.d = Math.max(n.d, end + 2 - n.t); }); });
+  var totalBeats = end + 3;
+  function srt(a) { return a.sort(function (x, y) { return x.t - y.t || x.p - y.p; }); }
+  function dyn(a) {                               /* 管と弦は CC1 が強さ（BBCSO などは 0 だと無音） */
+    var ex = [];
+    if (!a.length) return ex;
+    secs.forEach(function (S) {
+      var v = { intro: 60, head: 78, solo: 82, outro: 62 }[S.kind] || 76, k, n = Math.max(1, Math.round(S.beats / 8));
+      for (k = 0; k < n; k++) { var a0 = S.at + k * S.beats / n, len = S.beats / n; ex.push({ t: a0, cc: 1, val: v - 8 }); ex.push({ t: a0 + len * 0.3, cc: 1, val: v }); ex.push({ t: a0 + len * 0.65, cc: 1, val: v + 7 }); }
+    });
+    return ex;
+  }
+  var stems = [
+    { id: "mel", name: "Theme guitar", jp: "ギター（テーマ）", prog: 24, ch: 0, notes: srt(mel), extra: [] },
+    { id: "solo", name: "Woodwind variation", jp: "木管の変奏（フルート・オーボエ）", prog: 73, ch: 1, notes: srt(wind), extra: dyn(wind) },
+    { id: "fl", name: "Flute", jp: "フルート（合いの手）", prog: 73, ch: 4, notes: srt(fl), extra: dyn(fl) },
+    { id: "comp", name: "Piano", jp: "ピアノ", prog: 0, ch: 2, notes: srt(pf), extra: [] },
+    { id: "cello", name: "Strings", jp: "弦（ストリングス）", prog: 48, ch: 5, notes: srt(str), extra: dyn(str) },
+    { id: "bass", name: "Bass", jp: "ベース", prog: 32, ch: 3, notes: srt(bs), extra: [] }
+  ].filter(function (s) { return s.notes.length; });
+  var TITLES = { an_summer32: ["夏雲の丘", "風見の道", "麦わら帽子の午後", "青い坂道", "入道雲の約束"], an_flight32: ["雲の上の郵便屋", "翼の朝", "風をつかまえて", "空色の自転車", "渡り鳥の地図"],
+    an_waltz32: ["風の町のワルツ", "時計塔の下で", "煉瓦道の花屋", "古い地図のワルツ", "屋根裏の舞踏会"], an_rain24: ["雨上がりの帰り道", "窓辺のしずく", "灯りのともる頃", "遠い汽笛", "水たまりの空"] };
+  var KN = (flats ? ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"] : ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"])[tonic];
+  var tl = TITLES[opt.form] || TITLES.an_summer32, title = tl[R.i(tl.length)] + " (" + KN + (minor ? "m" : "") + ")";
+  var sheetChords = chords.map(function (c) { var o = { at: c.at, bar: c.bar, root: c.root, q: c.q, b: c.b }; if (c.slash != null) { o.slash = c.slash; o.bass = c.bass; } return o; });
+  var explain = [
+    "【日本のアニメ映画風】郷愁のある進行（下がっていく低音、サブドミナント・マイナー、V7sus4）の上で、歌いやすい旋律をその場で作る。参考の曲は写していない。",
+    "【旋律】2小節の動機を置き、1段下げて繰り返し、もう一度戻る。A は毎回同じ旋律で、終わりの2小節だけ変わる。ギターの12フレットまでで弾ける音域（A3〜E5）。",
+    "【構成】前奏（ピアノ）→ テーマ（ギター）→ 木管の変奏 " + nSolo + " 回" + (outhead ? " → テーマ（弦と木管が加わる）" : "") + " → 後奏。",
+    "【伴奏】" + (form.comp === "waltz" ? "3拍子：低音は1拍目、ピアノは2・3拍目。" : form.comp === "rain" ? "ピアノは和音を分けて鳴らし、拍ごとに上の音を置く。静か。" : "ピアノの8分の分散和音。") + "弦は1回目のテーマの中ほどから入る。"
+  ];
+  return {
+    opt: opt, form: { label: form.label, ts: form.ts.slice(), bars: NB, minor: minor, sec: form.sec },
+    sty: STYLES.animefilm, chords: chords, flats: flats, sections: secs,
+    sheet: { notes: theme.map(function (n) { return { t: n.t, dn: n.d, p: n.p }; }), chords: sheetChords, bars: NB, beats: beats, groups: null, ts: form.ts.slice(), tonic: tonic, minor: minor, flats: flats },
+    order: secs.map(function (s) { return s.kind; }), beats: beats, barsPerChorus: NB, totalBeats: totalBeats, stems: stems, title: title,
+    chordText: chordTextOf(chords.map(function (c) { return { at: c.at, root: c.root, q: c.q, bass: c.bass }; }), beats, NB, flats), explain: explain, optIn: optIn
+  };
+}
 
 function generateMain(opt) {
   if (FORMS[opt.form] && FORMS[opt.form].gen === "yamtrem") return generateYamTrem(opt);
@@ -28805,6 +29087,7 @@ function generateMain(opt) {
   if (FORMS[opt.form] && FORMS[opt.form].gen === "jazzdj") return generateJazzDJ(opt);
   if (FORMS[opt.form] && FORMS[opt.form].gen === "dance") return generateDance(opt);
   if (FORMS[opt.form] && FORMS[opt.form].gen === "folk") return generateFolk(opt);
+  if (FORMS[opt.form] && FORMS[opt.form].gen === "animefilm") return generateAnimeFilm(opt);
   if (opt.style === "contemporary") return generateContemporary(opt);
   if (opt.style === "indian") return generateIndian(opt);
   if (opt.expr == null) opt.expr = true;
@@ -31332,6 +31615,7 @@ function xmlHarmony(ch, flats) {
   s += "<harmony><root><root-step>" + sp[0] + "</root-step>" +
     (sp[1] ? "<root-alter>" + sp[1] + "</root-alter>" : "") + "</root>";
   s += '<kind text="' + xmlEsc(QUAL[ch.q].sym) + '">' + kd[0] + "</kind>";
+  if (ch.slash != null) { var sb = (flats ? SPELL_FLAT : SPELL_SHARP)[((ch.slash % 12) + 12) % 12]; s += "<bass><bass-step>" + sb[0] + "</bass-step>" + (sb[1] ? "<bass-alter>" + sb[1] + "</bass-alter>" : "") + "</bass>"; }
   for (i = 0; i < kd[1].length; i++) {
     var d = kd[1][i];
     s += "<degree><degree-value>" + d[1] + "</degree-value><degree-alter>" + d[2] +
@@ -31555,7 +31839,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 697;
+var BUILD_NO = 699;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
@@ -31873,7 +32157,7 @@ function parseChordText(text) {
 function chordTextOf(ch, beats, bars, flats) {
   var by = [], i;
   for (i = 0; i < bars; i++) by.push([]);
-  ch.forEach(function (c) { var b = Math.min(bars - 1, Math.floor(c.at / beats + 1e-6)); by[b].push(chordSym(c, flats) + ((c.bass != null && c.bass !== c.root) ? "/" + pcName(c.bass, flats) : "")); });
+  ch.forEach(function (c) { var b = Math.min(bars - 1, Math.floor(c.at / beats + 1e-6)); by[b].push(chordSym(c, flats) + ((c.slash == null && c.bass != null && c.bass !== c.root) ? "/" + pcName(c.bass, flats) : "")); });
   var lines = [], cur = [];
   for (i = 0; i < bars; i++) {
     cur.push(by[i].length ? by[i].join(" ") : "%");
@@ -33753,6 +34037,7 @@ var KW_RULES = [
   [/ヨーデル|yodel|アルプス|alps|チロル/i, { style: "folkworld", mode: "major", mchar: "leap" }, 9, "アルプス（ヨーデル：跳ねる旋律）"],
   [/印象派|impressionis|ドビュッシー|debussy|ラヴェル|ravel|サティ|satie/i, { style: "pianosolo", mchar: "flow", reharm: 80, emotion: "calm" }, 10, "印象派（ピアノ：流れる旋律・豊かな和声）"],
   [/ノクターン|夜想曲|nocturne|ショパン|chopin/i, { style: "pianosolo", emotion: "senti", mchar: "sing" }, 11, "ノクターン・ショパン風（ピアノ・ソロ）"],
+  [/アニメ映画|アニメ風|郷愁の旋律/i, { style: "animefilm" }, 12, "日本のアニメ映画風"],
   [/ファンタジー映画|おとぎ話|プリンセス|舞踏会|妖精/i, { style: "fantasy" }, 12, "ファンタジー映画風"],
   [/ロマン派|romantic\s*(?:era|period)|チャイコフスキー|ブラームス|ラフマニノフ/i, { style: "orchestra", emotion: "senti", arc: "wave" }, 9, "ロマン派（オーケストラ・感傷的）"],
   [/ルネサンス|renaissance|リュート|lute/i, { style: "classical", voice: "dowland" }, 10, "ルネサンス（リュートの曲：ダウランド風）"],

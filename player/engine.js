@@ -212,6 +212,7 @@ function instrOf(prog) {
   return "pluck";
 }
 var TONE = {
+  animefilm: { bank: "nylon", lp: [1500, 5200], nasal: 0, pick: 0.07, body: 0.18, det: 0, rel: 1.4, lvl: 1.2, lead: "pluck", comp: "keys", keysKind: "piano", film: 1 },
   gypsy:    { bank: "steel",    lp: [1900, 6400], nasal: 1450, pick: 0.17, body: 0.09, det: 0,  rel: 0.95, lead: "pluck", comp: "pluck" },
   swing:    { bank: "steel",    lp: [1150, 3200], nasal: 0,    pick: 0.05, body: 0.20, det: 0,  rel: 1.15, lead: "pluck", comp: "pluck" , pad: 0.15 },
   bebop:    { bank: "steel",    lp: [1400, 4200], nasal: 0,    pick: 0.08, body: 0.15, det: 0,  rel: 1.0, lead: "blown", comp: "keys" , pad: 0.11 },
@@ -1747,6 +1748,10 @@ Engine.prototype.voice = function (kind, p, when, dur, vel, g, gd, ao, vw, fl, a
   if (TT.ind) {
     var indM = (this.song && this.song.indian) ? this.song.indian.mode : "";
     if (kind === "harp" || (kind === "mel" && indM !== "shakti")) { this.sitarVoice(kind, p, when, dur, vel, out, g, gd, ao); return; }
+  }
+  if (TT.film) {                                                                       /* アニメ映画風：木管と弦 */
+    if (kind === "solo" || kind === "fl") { this.orchVoice("fl", p, when, dur, vel, out, "flute"); return; }
+    if (kind === "cello") { this.orchVoice("cello", p, when, dur, vel, out, "strings"); return; }
   }
   if (TT.orch) {
     var sInst = this.song && this.song.opt ? this.song.opt.epicSolo : null;

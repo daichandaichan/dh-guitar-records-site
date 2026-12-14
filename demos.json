@@ -1,5 +1,108 @@
 [
  {
+  "id": "2026-12-15_animefilm_an_summer32",
+  "date": "2026-12-15",
+  "style": "animefilm",
+  "styleShort": "日本のアニメ映画風",
+  "styleLabel": "日本のアニメ映画風（郷愁の旋律：ギターのテーマ・ピアノ・弦・木管）",
+  "form": "an_summer32",
+  "formLabel": "アニメ映画風：夏の丘（長調・4/4・ゆったり、32小節 AABA）",
+  "title": "夏雲の丘 (G)",
+  "key": "G",
+  "tempo": 88,
+  "tempoGenerated": 88,
+  "bars": 105,
+  "seed": 2025,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Theme guitar",
+    "prog": 24
+   },
+   {
+    "id": "solo",
+    "name": "Woodwind variation",
+    "prog": 73
+   },
+   {
+    "id": "fl",
+    "name": "Flute",
+    "prog": 73
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 0
+   },
+   {
+    "id": "cello",
+    "name": "Strings",
+    "prog": 48
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 32
+   }
+  ],
+  "chordsOneChorus": [
+   "G",
+   "D/F#",
+   "Em7",
+   "G/D",
+   "Cmaj7",
+   "G/B",
+   "Am7",
+   "D7sus4",
+   "D7",
+   "G",
+   "D/F#",
+   "Em7",
+   "G/D",
+   "Cmaj7",
+   "G/B",
+   "Am7",
+   "D7",
+   "G",
+   "Cmaj7",
+   "D7",
+   "Bm7",
+   "Em7",
+   "Am7",
+   "Cm6",
+   "G/D",
+   "D7sus4",
+   "D7",
+   "G",
+   "D/F#",
+   "Em7",
+   "G/D",
+   "Cmaj7",
+   "G/B",
+   "Am7",
+   "D7",
+   "G"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-15_animefilm_an_summer32/2026-12-15_animefilm_an_summer32_midi-set.zip",
+   "midi": "demos/2026-12-15_animefilm_an_summer32/2026-12-15_animefilm_an_summer32_all.mid",
+   "info": "demos/2026-12-15_animefilm_an_summer32/info.md",
+   "song": "demos/2026-12-15_animefilm_an_summer32/song.json"
+  },
+  "playable": {
+   "Theme guitar": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  }
+ },
+ {
   "id": "2026-12-14_contemporary_bija-mandala",
   "date": "2026-12-14",
   "style": "contemporary",
