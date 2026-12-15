@@ -1,5 +1,29 @@
 [
  {
+  "id": "2026-12-15_contemporary_sheltie-sunlight",
+  "date": "2026-12-15",
+  "style": "contemporary",
+  "styleShort": "現代音楽",
+  "styleLabel": "現代音楽（線で描く作曲 × ラーガ・ヤマン × 管弦楽）",
+  "form": "ct_graphic",
+  "formLabel": "映像作品（写真の毛並みを線で描く：クセナキス風 × ラーガ・ヤマン）",
+  "title": "Sheltie Sunlight — 陽だまりの毛並み",
+  "key": "D",
+  "tempo": 112,
+  "tempoGenerated": 112,
+  "seed": 11,
+  "rights": "© 2026 D・H Guitar Records. Original composition and visuals. Line-drawing composition inspired by Xenakis' ideas × Raga Yaman.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-15_contemporary_sheltie-sunlight/info.md"
+  },
+  "audio": "demos/2026-12-15_contemporary_sheltie-sunlight/2026-12-15_contemporary_sheltie-sunlight.mp3",
+  "video": "demos/2026-12-15_contemporary_sheltie-sunlight/2026-12-15_contemporary_sheltie-sunlight.mp4",
+  "videoKind": "graphic-score",
+  "cover": "covers/2026-12-15_contemporary_sheltie-sunlight.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-15_animefilm_an_summer32",
   "date": "2026-12-15",
   "style": "animefilm",
