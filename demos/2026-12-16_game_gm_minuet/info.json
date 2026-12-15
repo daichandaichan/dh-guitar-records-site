@@ -1,0 +1,100 @@
+{
+  "id": "2026-12-16_game_gm_minuet",
+  "date": "2026-12-16",
+  "style": "game",
+  "styleShort": "ゲーム音楽",
+  "styleLabel": "ゲーム音楽（RPG風：ドラクエ風の序曲・お城・フィールド、FF風のプレリュード・バトル・感動）",
+  "form": "gm_minuet",
+  "formLabel": "お城のメヌエット（ドラクエ風：チェンバロと弦・3拍子・終止のトリル）",
+  "title": "Blues à Django (Db)",
+  "key": "C#",
+  "tempo": 130,
+  "tempoGenerated": 130,
+  "bars": 140,
+  "seed": 20261216,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Strings (theme)",
+      "prog": 48
+    },
+    {
+      "id": "solo",
+      "name": "Solo oboe",
+      "prog": 68
+    },
+    {
+      "id": "comp",
+      "name": "Harpsichord",
+      "prog": 6
+    },
+    {
+      "id": "bass",
+      "name": "Cello",
+      "prog": 42
+    },
+    {
+      "id": "drums",
+      "name": "Cymbals",
+      "prog": 0
+    },
+    {
+      "id": "horn",
+      "name": "French Horn",
+      "prog": 60
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "prog": 46
+    },
+    {
+      "id": "timp",
+      "name": "Timpani",
+      "prog": 47
+    }
+  ],
+  "chordsOneChorus": [
+    "C#",
+    "F9",
+    "A#m",
+    "D#7",
+    "D#m7",
+    "D9",
+    "F#m6",
+    "G#7",
+    "C#",
+    "F7b9",
+    "A#m",
+    "D#7alt",
+    "D#m7",
+    "G#7",
+    "G#13",
+    "C#",
+    "A#m7",
+    "F7",
+    "A#m7",
+    "D#7b9",
+    "D#m7",
+    "G#7alt",
+    "F#maj7",
+    "G#7sus4",
+    "C#",
+    "B7",
+    "A#m9",
+    "D#7",
+    "D#m7",
+    "G#7",
+    "F#maj7",
+    "C#6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-16_game_gm_minuet/2026-12-16_game_gm_minuet_midi-set.zip",
+    "midi": "demos/2026-12-16_game_gm_minuet/2026-12-16_game_gm_minuet_all.mid",
+    "info": "demos/2026-12-16_game_gm_minuet/info.md"
+  },
+  "audio": "demos/2026-12-16_game_gm_minuet/2026-12-16_game_gm_minuet.mp3"
+}
