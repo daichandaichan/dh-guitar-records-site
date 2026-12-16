@@ -22,7 +22,113 @@
   "scorePages": [
    "scores/2026-12-17_modern_triangle_flamenco-1.png"
   ],
-  "showFrom": "2026-12-17T00:00:00+09:00"
+  "showFrom": "2026-12-17T00:00:00+09:00",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-17_dq_gm_minuet",
+  "date": "2026-12-17",
+  "style": "dq",
+  "styleShort": "ドラクエ風",
+  "styleLabel": "ドラクエ風（序曲・お城のメヌエット・フィールド・村・ダンジョン・ジングル：行進曲調、木管と弦、金管のファンファーレ）",
+  "form": "gm_minuet",
+  "formLabel": "お城のメヌエット（ドラクエ風：チェンバロと弦・3拍子・終止のトリル）",
+  "title": "Manouche du Nord (Ab)",
+  "key": "Ab",
+  "tempo": 118,
+  "tempoGenerated": 118,
+  "bars": 140,
+  "seed": 20261217,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Strings (theme)",
+    "prog": 73
+   },
+   {
+    "id": "solo",
+    "name": "Solo oboe",
+    "prog": 68
+   },
+   {
+    "id": "comp",
+    "name": "Harpsichord",
+    "prog": 6
+   },
+   {
+    "id": "bass",
+    "name": "Cello",
+    "prog": 42
+   },
+   {
+    "id": "drums",
+    "name": "Cymbals",
+    "prog": 0
+   },
+   {
+    "id": "horn",
+    "name": "French Horn",
+    "prog": 60
+   },
+   {
+    "id": "harp",
+    "name": "Harp",
+    "prog": 46
+   },
+   {
+    "id": "timp",
+    "name": "Timpani",
+    "prog": 47
+   }
+  ],
+  "chordsOneChorus": [
+   "G#",
+   "Fm7",
+   "A#m7",
+   "D#7",
+   "G#",
+   "C#maj7",
+   "A#m7",
+   "D#7sus4",
+   "G#",
+   "Fm",
+   "A#m7",
+   "D#7",
+   "G#",
+   "C#maj7",
+   "E",
+   "G#",
+   "Fm7",
+   "C7b9",
+   "Fm",
+   "A#13",
+   "A#m7",
+   "A9",
+   "C#maj7",
+   "D#7sus4",
+   "G#",
+   "Fm",
+   "A#m7",
+   "A7",
+   "G#",
+   "C#maj7",
+   "C#maj7",
+   "G#6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-17_dq_gm_minuet/2026-12-17_dq_gm_minuet_midi-set.zip",
+   "midi": "demos/2026-12-17_dq_gm_minuet/2026-12-17_dq_gm_minuet_all.mid",
+   "info": "demos/2026-12-17_dq_gm_minuet/info.md"
+  },
+  "audio": "demos/2026-12-17_dq_gm_minuet/2026-12-17_dq_gm_minuet.mp3",
+  "scorePages": [
+   "scores/2026-12-17_dq_gm_minuet-1.png"
+  ],
+  "cover": "covers/2026-12-17_dq_gm_minuet.jpg",
+  "coverKind": "generated"
  },
  {
   "id": "2026-12-16_game_gm_minuet",
