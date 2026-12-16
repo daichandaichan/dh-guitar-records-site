@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-17_modern_triangle_flamenco",
+ "date": "2026-12-17",
+ "style": "modern",
+ "styleShort": "モダン／フュージョン",
+ "styleLabel": "モダン／フュージョン（幾何学の形で組んだ変拍子）",
+ "form": "triangle",
+ "formLabel": "ピアノのテーマとアドリブ／12/8・7/8・4/4の3つの曲種（五線譜動画）",
+ "title": "Triangle Flamenco",
+ "key": "E",
+ "tempo": 144,
+ "bars": 210,
+ "stems": [],
+ "chordsOneChorus": [],
+ "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with own software.",
+ "status": "demo",
+ "audio": "demos/2026-12-17_modern_triangle_flamenco/2026-12-17_modern_triangle_flamenco.mp3",
+ "video": "demos/2026-12-17_modern_triangle_flamenco/2026-12-17_modern_triangle_flamenco.mp4",
+ "videoKind": "score",
+ "cover": "covers/2026-12-17_modern_triangle_flamenco.jpg",
+ "scorePages": [
+  "scores/2026-12-17_modern_triangle_flamenco-1.png"
+ ],
+ "showFrom": "2026-12-17T00:00:00+09:00"
+}
