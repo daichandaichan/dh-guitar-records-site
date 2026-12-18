@@ -1,5 +1,237 @@
 [
  {
+  "id": "2026-12-19_epic_heart-unveiled",
+  "date": "2026-12-19",
+  "style": "epic",
+  "styleShort": "エピック（叙情）",
+  "styleLabel": "エピック（叙情：ピアノから弦とオーケストラへ広がる）",
+  "form": "epic_lyric",
+  "formLabel": "叙情（ピアノから弦へ・add9 と sus4・王道進行・チェロの対旋律）・約3分15秒",
+  "title": "Heart Unveiled (D)",
+  "key": "D",
+  "tempo": 80,
+  "tempoGenerated": 80,
+  "bars": 32,
+  "seed": 3,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Violin",
+    "prog": 40
+   },
+   {
+    "id": "solo",
+    "name": "Piano",
+    "prog": 0
+   },
+   {
+    "id": "comp",
+    "name": "Viola",
+    "prog": 41
+   },
+   {
+    "id": "cello",
+    "name": "Cello",
+    "prog": 42
+   },
+   {
+    "id": "bass",
+    "name": "Contrabass",
+    "prog": 43
+   },
+   {
+    "id": "harp",
+    "name": "Harp",
+    "prog": 46
+   },
+   {
+    "id": "timp",
+    "name": "Timpani",
+    "prog": 47
+   },
+   {
+    "id": "fl",
+    "name": "Flute",
+    "prog": 73
+   },
+   {
+    "id": "ob",
+    "name": "Oboe",
+    "prog": 68
+   },
+   {
+    "id": "cl",
+    "name": "Clarinet",
+    "prog": 71
+   },
+   {
+    "id": "bsn",
+    "name": "Bassoon",
+    "prog": 70
+   },
+   {
+    "id": "horn",
+    "name": "Horn",
+    "prog": 60
+   },
+   {
+    "id": "tpt",
+    "name": "Trumpet",
+    "prog": 56
+   },
+   {
+    "id": "trb",
+    "name": "Trombone",
+    "prog": 57
+   },
+   {
+    "id": "tuba",
+    "name": "Tuba",
+    "prog": 58
+   }
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-19_epic_heart-unveiled/2026-12-19_epic_heart-unveiled_midi-set.zip",
+   "midi": "demos/2026-12-19_epic_heart-unveiled/2026-12-19_epic_heart-unveiled_all.mid",
+   "info": "demos/2026-12-19_epic_heart-unveiled/info.md"
+  },
+  "audio": "demos/2026-12-19_epic_heart-unveiled/2026-12-19_epic_heart-unveiled.mp3",
+  "scorePages": [
+   "scores/2026-12-19_epic_heart-unveiled-1.png"
+  ],
+  "cover": "covers/2026-12-19_epic_heart-unveiled.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-19_neo_neoharm16",
+  "date": "2026-12-19",
+  "style": "neo",
+  "styleShort": "ネオクラシカル",
+  "styleLabel": "ネオクラシカル（ハーモニック・マイナー）",
+  "form": "neoharm16",
+  "formLabel": "ハーモニック・マイナー 16小節（i–♭VI–♭VII–V）",
+  "title": "Rue Sans Fin (Em)",
+  "key": "Em",
+  "tempo": 176,
+  "tempoGenerated": 176,
+  "bars": 126,
+  "seed": 20261219,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 30
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 30
+   },
+   {
+    "id": "comp",
+    "name": "Rhythm Gtr (power)",
+    "prog": 29
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   },
+   {
+    "id": "gtr3",
+    "name": "Guitar 3 (riff double / harmony)",
+    "prog": 30
+   },
+   {
+    "id": "gtr2",
+    "name": "Guitar 2 (twin harmony)",
+    "prog": 30
+   },
+   {
+    "id": "org",
+    "name": "Organ sustain (chords)",
+    "prog": 19
+   }
+  ],
+  "chordsOneChorus": [
+   "Em",
+   "Em7",
+   "C",
+   "D",
+   "Em",
+   "C",
+   "B(b9)",
+   "B(b9)",
+   "Em",
+   "Am",
+   "C",
+   "G",
+   "F#m7b5",
+   "B7b9",
+   "Em",
+   "B(b9)"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-19_neo_neoharm16/2026-12-19_neo_neoharm16_midi-set.zip",
+   "midi": "demos/2026-12-19_neo_neoharm16/2026-12-19_neo_neoharm16_all.mid",
+   "info": "demos/2026-12-19_neo_neoharm16/info.md"
+  },
+  "playable": {
+   "Melody": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Solo": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 3
+   },
+   "Rhythm Gtr (power)": {
+    "tuning": "7B",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Guitar 3 (riff double / harmony)": {
+    "tuning": "7B",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Guitar 2 (twin harmony)": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-19_neo_neoharm16/2026-12-19_neo_neoharm16.mp3",
+  "scorePages": [
+   "scores/2026-12-19_neo_neoharm16-1.png"
+  ],
+  "cover": "covers/2026-12-19_neo_neoharm16.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-18_contemporary_ct_free",
   "date": "2026-12-18",
   "style": "contemporary",
@@ -69,6 +301,72 @@
    "scores/2026-12-18_contemporary_ct_free-1.png"
   ],
   "cover": "covers/2026-12-18_contemporary_ct_free.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-18_metal_starlight-massacre",
+  "date": "2026-12-18",
+  "style": "metal",
+  "styleShort": "プログレ・メタル",
+  "styleLabel": "童謡 × ジャズ × デスメタル（プログレ構成）",
+  "form": "douyou_blast_prog",
+  "formLabel": "ジャズ→ブラスト→ポリリズム→拡大バラード→入れ替え→最終メタル・約4分8秒",
+  "title": "Starlight Massacre (C/Em)",
+  "key": "C/Em",
+  "tempo": 140,
+  "tempoGenerated": 140,
+  "bars": 143,
+  "seed": 20261219,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Clean guitar",
+    "prog": 26
+   },
+   {
+    "id": "solo",
+    "name": "Lead guitar",
+    "prog": 29
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 0
+   },
+   {
+    "id": "gtr2",
+    "name": "Rhythm guitar L",
+    "prog": 30
+   },
+   {
+    "id": "gtr3",
+    "name": "Rhythm guitar R",
+    "prog": 30
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-18_metal_starlight-massacre/2026-12-18_metal_starlight-massacre_midi-set.zip",
+   "midi": "demos/2026-12-18_metal_starlight-massacre/2026-12-18_metal_starlight-massacre_all.mid",
+   "info": "demos/2026-12-18_metal_starlight-massacre/info.md"
+  },
+  "audio": "demos/2026-12-18_metal_starlight-massacre/2026-12-18_metal_starlight-massacre.mp3",
+  "scorePages": [
+   "scores/2026-12-18_metal_starlight-massacre-1.png"
+  ],
+  "cover": "covers/2026-12-18_metal_starlight-massacre.jpg",
   "coverKind": "generated"
  },
  {
@@ -13409,106 +13707,5 @@
   "scorePages": [
    "scores/2026-10-10_epic_blues-bleue-gm-1.png"
   ]
- },
- {
-  "id": "2026-12-20_epic_heart-unveiled",
-  "date": "2026-12-20",
-  "style": "epic",
-  "styleShort": "エピック（叙情）",
-  "styleLabel": "エピック（叙情：ピアノから弦とオーケストラへ広がる）",
-  "form": "epic_lyric",
-  "formLabel": "叙情（ピアノから弦へ・add9 と sus4・王道進行・チェロの対旋律）・約3分15秒",
-  "title": "Heart Unveiled (D)",
-  "key": "D",
-  "tempo": 80,
-  "tempoGenerated": 80,
-  "bars": 32,
-  "seed": 3,
-  "gen": 251,
-  "stems": [
-   {
-    "id": "mel",
-    "name": "Violin",
-    "prog": 40
-   },
-   {
-    "id": "solo",
-    "name": "Piano",
-    "prog": 0
-   },
-   {
-    "id": "comp",
-    "name": "Viola",
-    "prog": 41
-   },
-   {
-    "id": "cello",
-    "name": "Cello",
-    "prog": 42
-   },
-   {
-    "id": "bass",
-    "name": "Contrabass",
-    "prog": 43
-   },
-   {
-    "id": "harp",
-    "name": "Harp",
-    "prog": 46
-   },
-   {
-    "id": "timp",
-    "name": "Timpani",
-    "prog": 47
-   },
-   {
-    "id": "fl",
-    "name": "Flute",
-    "prog": 73
-   },
-   {
-    "id": "ob",
-    "name": "Oboe",
-    "prog": 68
-   },
-   {
-    "id": "cl",
-    "name": "Clarinet",
-    "prog": 71
-   },
-   {
-    "id": "bsn",
-    "name": "Bassoon",
-    "prog": 70
-   },
-   {
-    "id": "horn",
-    "name": "Horn",
-    "prog": 60
-   },
-   {
-    "id": "tpt",
-    "name": "Trumpet",
-    "prog": 56
-   },
-   {
-    "id": "trb",
-    "name": "Trombone",
-    "prog": 57
-   },
-   {
-    "id": "tuba",
-    "name": "Tuba",
-    "prog": 58
-   }
-  ],
-  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
-  "status": "demo",
-  "files": {
-   "zip": "demos/2026-12-20_epic_heart-unveiled/2026-12-20_epic_heart-unveiled_midi-set.zip",
-   "midi": "demos/2026-12-20_epic_heart-unveiled/2026-12-20_epic_heart-unveiled_all.mid",
-   "info": "demos/2026-12-20_epic_heart-unveiled/info.md"
-  },
-  "audio": "demos/2026-12-20_epic_heart-unveiled/2026-12-20_epic_heart-unveiled.mp3"
  }
 ]
