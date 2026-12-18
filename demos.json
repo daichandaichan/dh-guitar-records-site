@@ -13409,5 +13409,106 @@
   "scorePages": [
    "scores/2026-10-10_epic_blues-bleue-gm-1.png"
   ]
+ },
+ {
+  "id": "2026-12-20_epic_heart-unveiled",
+  "date": "2026-12-20",
+  "style": "epic",
+  "styleShort": "エピック（叙情）",
+  "styleLabel": "エピック（叙情：ピアノから弦とオーケストラへ広がる）",
+  "form": "epic_lyric",
+  "formLabel": "叙情（ピアノから弦へ・add9 と sus4・王道進行・チェロの対旋律）・約3分15秒",
+  "title": "Heart Unveiled (D)",
+  "key": "D",
+  "tempo": 80,
+  "tempoGenerated": 80,
+  "bars": 32,
+  "seed": 3,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Violin",
+    "prog": 40
+   },
+   {
+    "id": "solo",
+    "name": "Piano",
+    "prog": 0
+   },
+   {
+    "id": "comp",
+    "name": "Viola",
+    "prog": 41
+   },
+   {
+    "id": "cello",
+    "name": "Cello",
+    "prog": 42
+   },
+   {
+    "id": "bass",
+    "name": "Contrabass",
+    "prog": 43
+   },
+   {
+    "id": "harp",
+    "name": "Harp",
+    "prog": 46
+   },
+   {
+    "id": "timp",
+    "name": "Timpani",
+    "prog": 47
+   },
+   {
+    "id": "fl",
+    "name": "Flute",
+    "prog": 73
+   },
+   {
+    "id": "ob",
+    "name": "Oboe",
+    "prog": 68
+   },
+   {
+    "id": "cl",
+    "name": "Clarinet",
+    "prog": 71
+   },
+   {
+    "id": "bsn",
+    "name": "Bassoon",
+    "prog": 70
+   },
+   {
+    "id": "horn",
+    "name": "Horn",
+    "prog": 60
+   },
+   {
+    "id": "tpt",
+    "name": "Trumpet",
+    "prog": 56
+   },
+   {
+    "id": "trb",
+    "name": "Trombone",
+    "prog": 57
+   },
+   {
+    "id": "tuba",
+    "name": "Tuba",
+    "prog": 58
+   }
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-20_epic_heart-unveiled/2026-12-20_epic_heart-unveiled_midi-set.zip",
+   "midi": "demos/2026-12-20_epic_heart-unveiled/2026-12-20_epic_heart-unveiled_all.mid",
+   "info": "demos/2026-12-20_epic_heart-unveiled/info.md"
+  },
+  "audio": "demos/2026-12-20_epic_heart-unveiled/2026-12-20_epic_heart-unveiled.mp3"
  }
 ]
