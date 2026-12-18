@@ -13707,5 +13707,65 @@
   "scorePages": [
    "scores/2026-10-10_epic_blues-bleue-gm-1.png"
   ]
+ },
+ {
+  "id": "2026-12-19_dj_dusk-boogie-am",
+  "date": "2026-12-19",
+  "style": "dj",
+  "styleShort": "DJ（ニュー・ディスコ）",
+  "styleLabel": "DJ系（ジャズ・ブギー：ローズ＋カッティング＋ベース）",
+  "form": "dusk_boogie",
+  "formLabel": "導入→グルーヴ→フック→ブレイク→山（ギターのアドリブ）→フック→終わり・約3分38秒",
+  "title": "Dusk Boogie (Am)",
+  "key": "Am",
+  "tempo": 116,
+  "tempoGenerated": 116,
+  "bars": 104,
+  "seed": 20261219,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Clean guitar",
+    "prog": 26
+   },
+   {
+    "id": "solo",
+    "name": "Lead guitar",
+    "prog": 26
+   },
+   {
+    "id": "comp",
+    "name": "Rhodes",
+    "prog": 4
+   },
+   {
+    "id": "gtr2",
+    "name": "Cutting guitar",
+    "prog": 26
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am_midi-set.zip",
+   "midi": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am_all.mid",
+   "info": "demos/2026-12-19_dj_dusk-boogie-am/info.md"
+  },
+  "audio": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am.mp3",
+  "scorePages": [
+   "scores/2026-12-19_dj_dusk-boogie-am-1.png"
+  ],
+  "coverKind": "generated"
  }
 ]
