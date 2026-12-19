@@ -10,7 +10,7 @@
   "key": "Cm",
   "tempo": 124,
   "tempoGenerated": 124,
-  "bars": 136,
+  "bars": 200,
   "seed": 27459,
   "gen": 171,
   "stems": [
@@ -92,14 +92,14 @@
       "fing": 0,
       "span": 0,
       "str": 0,
-      "jump": 4
+      "jump": 3
     },
     "Guitar lead": {
       "tuning": "std",
       "fing": 0,
       "span": 0,
       "str": 0,
-      "jump": 1
+      "jump": 0
     },
     "Cutting guitar": {
       "tuning": "std",
