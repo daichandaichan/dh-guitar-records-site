@@ -1,103 +1,5 @@
 [
  {
-  "id": "2026-12-20_bebop_auto32",
-  "date": "2026-12-20",
-  "style": "bebop",
-  "styleShort": "ビバップ",
-  "styleLabel": "ビバップ（速め・8分主体）",
-  "form": "auto32",
-  "formLabel": "AABA 32小節（毎回ちがう進行）",
-  "title": "Étoile de Paris (Eb)",
-  "key": "Eb",
-  "tempo": 240,
-  "tempoGenerated": 240,
-  "bars": 276,
-  "seed": 20261220,
-  "gen": 251,
-  "stems": [
-   {
-    "id": "mel",
-    "name": "Melody",
-    "prog": 0
-   },
-   {
-    "id": "solo",
-    "name": "Solo",
-    "prog": 0
-   },
-   {
-    "id": "comp",
-    "name": "Piano",
-    "prog": 0
-   },
-   {
-    "id": "bass",
-    "name": "Bass",
-    "prog": 32
-   },
-   {
-    "id": "drums",
-    "name": "Drums",
-    "prog": 0
-   }
-  ],
-  "chordsOneChorus": [
-   "G#maj7",
-   "G#m6",
-   "Cm7",
-   "F9",
-   "Gm7",
-   "C9",
-   "A#7b9",
-   "D#6/9",
-   "G#maj7",
-   "G#m6",
-   "Cm7",
-   "F9",
-   "Gm9",
-   "F#9",
-   "A#7b9",
-   "D#6/9",
-   "G9",
-   "Cm7",
-   "Fm7",
-   "A#7",
-   "D#maj7",
-   "C7b9",
-   "Fm7",
-   "E9",
-   "Cm9",
-   "F9",
-   "G#m7",
-   "C#7",
-   "D#maj7",
-   "G#maj7",
-   "G#m6",
-   "G9",
-   "Cm7",
-   "F13",
-   "Gm7",
-   "Gm7",
-   "C7b9",
-   "Fm7",
-   "A#7b9",
-   "D#6/9"
-  ],
-  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
-  "status": "demo",
-  "files": {
-   "zip": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32_midi-set.zip",
-   "midi": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32_all.mid",
-   "info": "demos/2026-12-20_bebop_auto32/info.md"
-  },
-  "audio": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32.mp3",
-  "scorePages": [
-   "scores/2026-12-20_bebop_auto32-1.png"
-  ],
-  "cover": "covers/2026-12-20_bebop_auto32.jpg",
-  "coverKind": "generated"
- },
- {
   "id": "2026-12-20_fu_corea_modal16",
   "date": "2026-12-20",
   "style": "fu_corea",
@@ -303,6 +205,104 @@
    "scores/2026-12-20_djent_djentclean32-2.png"
   ],
   "cover": "covers/2026-12-20_djent_djentclean32.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-20_bebop_auto32",
+  "date": "2026-12-20",
+  "style": "bebop",
+  "styleShort": "ビバップ",
+  "styleLabel": "ビバップ（速め・8分主体）",
+  "form": "auto32",
+  "formLabel": "AABA 32小節（毎回ちがう進行）",
+  "title": "Étoile de Paris (Eb)",
+  "key": "Eb",
+  "tempo": 240,
+  "tempoGenerated": 240,
+  "bars": 276,
+  "seed": 20261220,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 0
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 0
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 0
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 32
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "G#maj7",
+   "G#m6",
+   "Cm7",
+   "F9",
+   "Gm7",
+   "C9",
+   "A#7b9",
+   "D#6/9",
+   "G#maj7",
+   "G#m6",
+   "Cm7",
+   "F9",
+   "Gm9",
+   "F#9",
+   "A#7b9",
+   "D#6/9",
+   "G9",
+   "Cm7",
+   "Fm7",
+   "A#7",
+   "D#maj7",
+   "C7b9",
+   "Fm7",
+   "E9",
+   "Cm9",
+   "F9",
+   "G#m7",
+   "C#7",
+   "D#maj7",
+   "G#maj7",
+   "G#m6",
+   "G9",
+   "Cm7",
+   "F13",
+   "Gm7",
+   "Gm7",
+   "C7b9",
+   "Fm7",
+   "A#7b9",
+   "D#6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32_midi-set.zip",
+   "midi": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32_all.mid",
+   "info": "demos/2026-12-20_bebop_auto32/info.md"
+  },
+  "audio": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32.mp3",
+  "scorePages": [
+   "scores/2026-12-20_bebop_auto32-1.png"
+  ],
+  "cover": "covers/2026-12-20_bebop_auto32.jpg",
   "coverKind": "generated"
  },
  {

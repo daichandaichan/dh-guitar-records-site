@@ -26275,17 +26275,18 @@ function generateMulti(opt) {
   LEN = winOf(S[0], "head", 0).beats;
   var sections = [], pos = 0;
   var addSec = function (src, kind, bars, inten) { sections.push(Object.assign({}, src, { kind: kind, at: pos * 4, beats: bars * 4, bar0: pos, inten: inten, tr: 0, pivot: src.pivot || null })); };
+  var AP = 0.85;
   var seg = function (lead, kind, k, off, len, n0, ids, rot) {
     var a = winOf(S[lead], kind, k).at + off; ids.forEach(function (id) { take(G[lead], nts(S[lead], id), a, a + len, n0); });
     var c = (lead + 1 + rot) % N, ar = (lead + N - 1 - rot % (N - 1 || 1) + N) % N; if (ar === lead || ar === c) ar = [0, 1, 2].slice(0, N).filter(function (x) { return x !== lead && x !== c; })[0];
-    var ac = winOf(S[c], kind, k).at + off; take(G[c], nts(S[c], "comp"), ac, ac + len, n0, { lo: 40, hi: 72, vs: 0.7 }); if (ar != null) mvArp(G[ar], S[0], V[ar], off, len, n0, 0.8);
+    var ac = winOf(S[c], kind, k).at + off; take(G[c], nts(S[c], "comp"), ac, ac + len, n0, { lo: 40, hi: 72, vs: 0.7 * AP }); if (ar != null) mvArp(G[ar], S[0], V[ar], off, len, n0, 0.8 * AP);
   };
   var it = winOf(S[0], "intro", 0); take(G[0], nts(S[0], "mel"), it.at, it.at + it.beats, 0); mvArp(G[1 % N], S[0], V[1 % N], 0, it.beats, 0, 0.8);
   if (N > 2) { var i2 = winOf(S[2], "intro", 0); take(G[2], nts(S[2], "comp"), i2.at, i2.at + it.beats, 0, { lo: 40, hi: 72, vs: 0.7 }); }
   addSec(it, "intro", it.beats / 4, 0.3); pos += it.beats / 4;
-  for (var i = 0; i < N; i++) { seg(i, "head", 0, 0, LEN, pos * 4, ["mel"], 0); addSec(winOf(S[i], "head", 0), "head", LEN / 4, 0.5 + i * 0.05); pos += LEN / 4; }
-  for (var r = 0; r < R; r++) for (var j = 0; j < N; j++) { seg(j, "solo", r, 0, LEN, pos * 4, ["solo"], r % 2); addSec(winOf(S[j], "solo", r), "solo", LEN / 4, 0.7 + r * 0.05); pos += LEN / 4; }
-  for (var t = 0; t < T; t++) { var q = LEN / 4; for (var b4 = 0; b4 < 4; b4++) seg((t + b4) % N, "solo", R + t, b4 * q, q, pos * 4 + b4 * q, ["solo"], b4 % 2); addSec(winOf(S[0], "solo", R + t), "solo", LEN / 4, 0.9); pos += LEN / 4; }
+  for (var i = 0; i < N; i++) { AP = 0.85 + i * 0.05; seg(i, "head", 0, 0, LEN, pos * 4, ["mel"], 0); addSec(winOf(S[i], "head", 0), "head", LEN / 4, 0.5 + i * 0.05); pos += LEN / 4; }
+  for (var r = 0; r < R; r++) for (var j = 0; j < N; j++) { AP = 1.0 + r * 0.12 + j * 0.04; seg(j, "solo", r, 0, LEN, pos * 4, ["solo"], r % 2); addSec(winOf(S[j], "solo", r), "solo", LEN / 4, 0.7 + r * 0.05); pos += LEN / 4; }
+  for (var t = 0; t < T; t++) { AP = 1.25 + t * 0.1; var q = LEN / 4; for (var b4 = 0; b4 < 4; b4++) seg((t + b4) % N, "solo", R + t, b4 * q, q, pos * 4 + b4 * q, ["solo"], b4 % 2); addSec(winOf(S[0], "solo", R + t), "solo", LEN / 4, 0.9); pos += LEN / 4; }
   var hh = secs(S[0], "head").slice(-1)[0], m = nts(S[0], "mel");
   take(G[0], m, hh.at, hh.at + LEN, pos * 4); if (N > 1) take(G[1], m, hh.at, hh.at + LEN, pos * 4, { dt: 0.012, vs: 0.92 }); if (N > 2) take(G[2], m, hh.at, hh.at + LEN, pos * 4, { tr: -12, lo: 40, hi: 72, vs: 0.85, dt: 0.02 });
   addSec(hh, "head", LEN / 4, 0.95); pos += LEN / 4;
@@ -31914,7 +31915,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 700;
+var BUILD_NO = 702;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
