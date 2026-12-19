@@ -1,0 +1,82 @@
+{
+  "id": "2026-12-20_fu_corea_modal16",
+  "date": "2026-12-20",
+  "style": "fu_corea",
+  "styleShort": "スーパー・ギター・トリオ",
+  "styleLabel": "スーパー・ギター・トリオ（3人の語法：マクラフリン × パコ × ディ・メオラ）",
+  "form": "modal16",
+  "formLabel": "前奏 → テーマ（3人が各16小節）→ アドリブ（16小節交代×3まわし）→ 4小節交代 → ラストテーマ（そろえる）→ 結び（ギター3本、コードとアルペジオの伴奏つき）・約6分半",
+  "title": "Trois Chemins (Am)",
+  "key": "Am",
+  "tempo": 152,
+  "tempoGenerated": 152,
+  "bars": 253,
+  "seed": 20261223,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Guitar 1",
+      "prog": 25
+    },
+    {
+      "id": "solo",
+      "name": "Guitar 2",
+      "prog": 24
+    },
+    {
+      "id": "gtr3",
+      "name": "Guitar 3",
+      "prog": 24
+    }
+  ],
+  "chordsOneChorus": [
+    "AmMaj7",
+    "Am7",
+    "Am11",
+    "Am9",
+    "Dm9",
+    "Dm7",
+    "Am7",
+    "Am9",
+    "Gmaj7(#11)",
+    "Gmaj7(#11)",
+    "Am9",
+    "Am9",
+    "E7sus4",
+    "A#9",
+    "Am7",
+    "Am9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-20_fu_corea_modal16/2026-12-20_fu_corea_modal16_midi-set.zip",
+    "midi": "demos/2026-12-20_fu_corea_modal16/2026-12-20_fu_corea_modal16_all.mid",
+    "info": "demos/2026-12-20_fu_corea_modal16/info.md"
+  },
+  "playable": {
+    "Guitar 1": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Guitar 2": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    },
+    "Guitar 3": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    }
+  },
+  "audio": "demos/2026-12-20_fu_corea_modal16/2026-12-20_fu_corea_modal16.mp3"
+}
