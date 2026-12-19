@@ -10,7 +10,7 @@
   "key": "Cm",
   "tempo": 124,
   "tempoGenerated": 124,
-  "bars": 132,
+  "bars": 136,
   "seed": 27459,
   "gen": 171,
   "stems": [
@@ -52,14 +52,6 @@
     "G#maj7(#11)",
     "D#maj7(#11)",
     "D#maj7(#11)",
-    "A#13",
-    "A#13",
-    "Cm9",
-    "Cm9",
-    "G#maj7(#11)",
-    "G#maj7(#11)",
-    "D#maj7(#11)",
-    "D#maj7(#11)",
     "E13",
     "E13",
     "Fm11",
@@ -77,7 +69,15 @@
     "D#maj7(#11)",
     "D#maj7(#11)",
     "A#7b9",
-    "A#7b9"
+    "A#7b9",
+    "Cm9",
+    "Cm9",
+    "G#maj7(#11)",
+    "G#maj7(#11)",
+    "D#maj7(#11)",
+    "D#maj7(#11)",
+    "A#13",
+    "A#13"
   ],
   "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 171). MIDI draft — to be arranged in Cubase.",
   "status": "demo",
@@ -92,7 +92,7 @@
       "fing": 0,
       "span": 0,
       "str": 0,
-      "jump": 6
+      "jump": 4
     },
     "Guitar lead": {
       "tuning": "std",
