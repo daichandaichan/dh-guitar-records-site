@@ -187,6 +187,125 @@
   "videoKind": "score"
  },
  {
+  "id": "2026-12-20_djent_djentclean32",
+  "date": "2026-12-20",
+  "style": "djent",
+  "styleShort": "DJ・クラブ",
+  "styleLabel": "DJ・ナイトクラブ（ローズのスタブ × カッティング・ギター × ベースの16分グルーヴ）",
+  "form": "djentclean32",
+  "formLabel": "導入 → グルーヴ → テーマ → ブレイク → 溜め → アドリブ → テーマ → 終わり（ジェント・クリーンの曲の DJ 版・♩116）・約4分50秒",
+  "title": "Nuit d'Automne (Cm) Club Mix",
+  "key": "Cm",
+  "tempo": 116,
+  "tempoGenerated": 116,
+  "bars": 140,
+  "seed": 27459,
+  "gen": 171,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Guitar clean",
+    "prog": 26
+   },
+   {
+    "id": "solo",
+    "name": "Guitar lead",
+    "prog": 26
+   },
+   {
+    "id": "comp",
+    "name": "Rhodes",
+    "prog": 4
+   },
+   {
+    "id": "gtr2",
+    "name": "Cutting guitar",
+    "prog": 26
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Cm9",
+   "Cm9",
+   "G#maj7(#11)",
+   "G#maj7(#11)",
+   "D#maj7(#11)",
+   "D#maj7(#11)",
+   "A#13",
+   "A#13",
+   "Cm9",
+   "Cm9",
+   "G#maj7(#11)",
+   "G#maj7(#11)",
+   "D#maj7(#11)",
+   "D#maj7(#11)",
+   "E13",
+   "E13",
+   "Fm11",
+   "Fm11",
+   "G7alt",
+   "G7alt",
+   "Cm9",
+   "Cm9",
+   "Dm7b5",
+   "C#9",
+   "Cm9",
+   "Cm9",
+   "G#maj7(#11)",
+   "G#maj7(#11)",
+   "D#maj7(#11)",
+   "D#maj7(#11)",
+   "A#7b9",
+   "A#7b9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 171). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-20_djent_djentclean32/2026-12-20_djent_djentclean32_midi-set.zip",
+   "midi": "demos/2026-12-20_djent_djentclean32/2026-12-20_djent_djentclean32_all.mid",
+   "info": "demos/2026-12-20_djent_djentclean32/info.md"
+  },
+  "playable": {
+   "Guitar clean": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 8
+   },
+   "Guitar lead": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 2
+   },
+   "Cutting guitar": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-20_djent_djentclean32/2026-12-20_djent_djentclean32.mp3",
+  "scorePages": [
+   "scores/2026-12-20_djent_djentclean32-1.png",
+   "scores/2026-12-20_djent_djentclean32-2.png"
+  ],
+  "cover": "covers/2026-12-20_djent_djentclean32.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-19_epic_heart-unveiled",
   "date": "2026-12-19",
   "style": "epic",
