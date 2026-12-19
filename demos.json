@@ -1,5 +1,98 @@
 [
  {
+  "id": "2026-12-20_bebop_auto32",
+  "date": "2026-12-20",
+  "style": "bebop",
+  "styleShort": "ビバップ",
+  "styleLabel": "ビバップ（速め・8分主体）",
+  "form": "auto32",
+  "formLabel": "AABA 32小節（毎回ちがう進行）",
+  "title": "Étoile de Paris (Eb)",
+  "key": "Eb",
+  "tempo": 240,
+  "tempoGenerated": 240,
+  "bars": 276,
+  "seed": 20261220,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 0
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 0
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 0
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 32
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "G#maj7",
+   "G#m6",
+   "Cm7",
+   "F9",
+   "Gm7",
+   "C9",
+   "A#7b9",
+   "D#6/9",
+   "G#maj7",
+   "G#m6",
+   "Cm7",
+   "F9",
+   "Gm9",
+   "F#9",
+   "A#7b9",
+   "D#6/9",
+   "G9",
+   "Cm7",
+   "Fm7",
+   "A#7",
+   "D#maj7",
+   "C7b9",
+   "Fm7",
+   "E9",
+   "Cm9",
+   "F9",
+   "G#m7",
+   "C#7",
+   "D#maj7",
+   "G#maj7",
+   "G#m6",
+   "G9",
+   "Cm7",
+   "F13",
+   "Gm7",
+   "Gm7",
+   "C7b9",
+   "Fm7",
+   "A#7b9",
+   "D#6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32_midi-set.zip",
+   "midi": "demos/2026-12-20_bebop_auto32/2026-12-20_bebop_auto32_all.mid",
+   "info": "demos/2026-12-20_bebop_auto32/info.md",
+   "song": "demos/2026-12-20_bebop_auto32/song.json"
+  }
+ },
+ {
   "id": "2026-12-19_epic_heart-unveiled",
   "date": "2026-12-19",
   "style": "epic",
@@ -229,6 +322,66 @@
    "scores/2026-12-19_neo_neoharm16-1.png"
   ],
   "cover": "covers/2026-12-19_neo_neoharm16.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-19_dj_dusk-boogie-am",
+  "date": "2026-12-19",
+  "style": "dj",
+  "styleShort": "DJ（ニュー・ディスコ）",
+  "styleLabel": "DJ系（ジャズ・ブギー：ローズ＋カッティング＋ベース）",
+  "form": "dusk_boogie",
+  "formLabel": "導入→グルーヴ→フック→ブレイク→山（ギターのアドリブ）→フック→終わり・約3分38秒",
+  "title": "Dusk Boogie (Am)",
+  "key": "Am",
+  "tempo": 116,
+  "tempoGenerated": 116,
+  "bars": 104,
+  "seed": 20261219,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Clean guitar",
+    "prog": 26
+   },
+   {
+    "id": "solo",
+    "name": "Lead guitar",
+    "prog": 26
+   },
+   {
+    "id": "comp",
+    "name": "Rhodes",
+    "prog": 4
+   },
+   {
+    "id": "gtr2",
+    "name": "Cutting guitar",
+    "prog": 26
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am_midi-set.zip",
+   "midi": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am_all.mid",
+   "info": "demos/2026-12-19_dj_dusk-boogie-am/info.md"
+  },
+  "audio": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am.mp3",
+  "scorePages": [
+   "scores/2026-12-19_dj_dusk-boogie-am-1.png"
+  ],
   "coverKind": "generated"
  },
  {
@@ -13707,65 +13860,5 @@
   "scorePages": [
    "scores/2026-10-10_epic_blues-bleue-gm-1.png"
   ]
- },
- {
-  "id": "2026-12-19_dj_dusk-boogie-am",
-  "date": "2026-12-19",
-  "style": "dj",
-  "styleShort": "DJ（ニュー・ディスコ）",
-  "styleLabel": "DJ系（ジャズ・ブギー：ローズ＋カッティング＋ベース）",
-  "form": "dusk_boogie",
-  "formLabel": "導入→グルーヴ→フック→ブレイク→山（ギターのアドリブ）→フック→終わり・約3分38秒",
-  "title": "Dusk Boogie (Am)",
-  "key": "Am",
-  "tempo": 116,
-  "tempoGenerated": 116,
-  "bars": 104,
-  "seed": 20261219,
-  "gen": 251,
-  "stems": [
-   {
-    "id": "mel",
-    "name": "Clean guitar",
-    "prog": 26
-   },
-   {
-    "id": "solo",
-    "name": "Lead guitar",
-    "prog": 26
-   },
-   {
-    "id": "comp",
-    "name": "Rhodes",
-    "prog": 4
-   },
-   {
-    "id": "gtr2",
-    "name": "Cutting guitar",
-    "prog": 26
-   },
-   {
-    "id": "bass",
-    "name": "Bass",
-    "prog": 33
-   },
-   {
-    "id": "drums",
-    "name": "Drums",
-    "prog": 0
-   }
-  ],
-  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software). MIDI draft — to be arranged in Cubase.",
-  "status": "demo",
-  "files": {
-   "zip": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am_midi-set.zip",
-   "midi": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am_all.mid",
-   "info": "demos/2026-12-19_dj_dusk-boogie-am/info.md"
-  },
-  "audio": "demos/2026-12-19_dj_dusk-boogie-am/2026-12-19_dj_dusk-boogie-am.mp3",
-  "scorePages": [
-   "scores/2026-12-19_dj_dusk-boogie-am-1.png"
-  ],
-  "coverKind": "generated"
  }
 ]

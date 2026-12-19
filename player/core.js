@@ -26225,7 +26225,82 @@ function monkWholeApply(song, opt) {
   st.notes.sort(function (x, y) { return x.t - y.t || x.p - y.p; });
   song.monkWhole = done; return n;
 }
+/* ===== 複数の語法（奏者ごとに語法を持つ）2026-12-19 =====
+   opt.voices = ["mclaughlin","paco","dimeola"]（2〜3人）。同じ形式・seed・和音で語法だけ違う曲を人数ぶん作り、区間ごとに奏者の素材を切り貼りする。
+   流れ：前奏 → テーマ（各自1コーラス）→ アドリブ（交代で mvRounds まわし）→ 4小節交代 mvTrades コーラス → ラストテーマ（そろえる）→ 終わり
+   伴奏：主役以外の2人が「コード（その人の語法のコンピング）」と「アルペジオ（その人の語法の癖）」。まわしごとに役割を入れ替える。 */
+function mvTones(q) { var m = /^m(?!aj)|min|dim/.test(q), sus = /sus/.test(q), dim = /dim/.test(q), t3 = sus ? 5 : (m ? 3 : 4), f5 = dim ? 6 : (/aug|#5/.test(q) ? 8 : 7), s7 = /maj/.test(q) ? 11 : (/6/.test(q) || dim ? 9 : 10); return [0, t3, f5, s7, 14]; }
+/* アルペジオの癖（小節ごとに型を変え、4小節で息をつぐ）：
+   mclaughlin＝低音ペダル(主音)＋上で動く8分（シャクティ風）。4小節めの終わりは休む
+   paco＝親指の低音＋3本指の16分(ピカード)の小節／裏拍のラスゲアードの小節／下降の走句の小節を回す
+   dimeola＝3+3+2 のアクセントで上がって下がる速い16分。小節ごとに1段ずらし、4小節めの終わりは休む */
+function mvHash(a, b) { var h = Math.imul((a * 73856093) ^ (b * 19349663), 2654435761) >>> 0; return (h % 1000) / 1000; }
+function mvArp(dst, S0, voice, off, len, n0, vs) {
+  var step = voice === "mclaughlin" ? 0.5 : 0.25;
+  var fold = function (p, lo) { while (p > 76) p -= 12; while (p < (lo || 45)) p += 12; return p; };
+  S0.chords.forEach(function (c) {
+    var a = Math.max(c.at, off), b = Math.min(c.at + c.b, off + len); if (b - a < 0.4) return;
+    var ct = mvTones(c.q), base = 40 + (((c.root - 40) % 12) + 12) % 12, e = ct.map(function (x) { return base + x; }).concat(ct.map(function (x) { return base + 12 + x; }));
+    var put = function (t, d, p, v, lo) { dst.notes.push({ t: t - off + n0 + (mvHash(Math.round(t * 8), p) - 0.5) * 0.02, d: d, p: fold(p, lo), v: Math.max(30, Math.round(v * vs)) }); };
+    for (var t = a; t < b - 0.01; t += step) {
+      var bi = Math.floor((t - off) / 4), pb = bi % 4, sw = 0.9 + 0.1 * (pb / 3), bt = (t - off) - bi * 4, k = Math.round(bt / step), j = Math.round(t * 8);
+      if (voice === "mclaughlin") {
+        if (pb === 3 && k >= 6) continue;
+        if (k % 2 === 0) put(t, 1.6, base, (k % 4 === 0 ? 80 : 66) * sw, 40);
+        else put(t, 0.9, e[[2, 4, 3, 5, 4, 3, 1, 4][(((k - 1) >> 1) + bi) % 8]] + (bi % 2 ? 0 : 0), 66 * sw);
+      } else if (voice === "paco") {
+        var kind = pb === 2 ? 1 : (pb === 3 ? 2 : 0);
+        if (kind === 0) { var q = k % 4; if (q === 0) put(t, 0.9, base, 80 * sw, 40); else put(t, 0.4, e[[0, 7, 6, 8][q]] , 62 * sw); }
+        else if (kind === 1) { var sp = [0, 1.5, 2, 3.5]; if (sp.indexOf(bt) >= 0 && Math.abs(bt - k * step) < 0.01) ct.slice(0, 4).forEach(function (x, m) { put(t + m * 0.03, 0.45, base + (m === 0 ? 0 : 12) + x, (bt === 0 ? 84 : 70) * sw, m === 0 ? 40 : 45); }); }
+        else { if (bt < 2) { if (k === 0) put(t, 3.5, base, 74 * sw, 40); } else { var kk = Math.round((bt - 2) / step); put(t, 0.3, e[[9, 8, 7, 6, 5, 4, 3, 2][kk % 8]], (kk % 4 === 0 ? 78 : 62) * sw); } }
+      } else {
+        if (pb === 3 && k >= 12) continue;
+        var g = k % 8, seq = [0, 2, 4, 5, 7, 5, 4, 2][g], sh = bi % 2;
+        put(t, 0.3, (g % 2 === 0 && g > 0 ? e[seq] : e[seq]) + 0, ((g === 0 || g === 3 || g === 6) ? 80 : 62) * sw);
+      }
+    }
+  });
+}
+function generateMulti(opt) {
+  var V = opt.voices.slice(0, 3), N = V.length, R = opt.mvRounds || 3, T = opt.mvTrades == null ? 2 : opt.mvTrades, LEN = 0;
+  var S = V.map(function (v) { var o = JSON.parse(JSON.stringify(opt)); delete o.voices; o.voice = v; o.solos = R + T; o.useDrums = false; return generate(o); });
+  var secs = function (s, k) { return s.sections.filter(function (x) { return x.kind === k; }); };
+  var nts = function (s, id) { var st = s.stems.filter(function (x) { return x.id === id; })[0]; return st ? st.notes : []; };
+  var fold = function (p, lo, hi) { while (p > hi) p -= 12; while (p < lo) p += 12; return p; };
+  var mk = function (id, name, jp, prog, ch) { return { id: id, name: name, jp: jp, prog: prog, ch: ch, notes: [], extra: [] }; };
+  var JP = { mclaughlin: "マクラフリン", paco: "パコ・デ・ルシア", dimeola: "アル・ディ・メオラ" };
+  var G = V.map(function (v, i) { return mk(["mel", "solo", "gtr3"][i], "Guitar " + (i + 1), "ギター" + (i + 1) + "（" + (JP[v] || v) + "）", /paco|dimeola|django|flamenco|classic/.test(v) ? 24 : 25, i); });
+  var take = function (dst, notes, a, b, n0, o) { o = o || {}; var lo = o.lo || 47, hi = o.hi || 79; notes.forEach(function (n) { if (n.t < a - 1e-6 || n.t >= b - 1e-6) return; dst.notes.push({ t: n.t - a + n0 + (o.dt || 0), d: Math.max(0.05, Math.min(n.d, b - n.t)), p: fold(n.p + (o.tr || 0), lo, hi), v: Math.max(20, Math.min(118, Math.round(n.v * (o.vs || 1)))) }); }); };
+  var winOf = function (s, kind, k) { var x = secs(s, kind)[k]; if (!x) throw new Error("区間が足りない：" + kind + " " + k); return x; };
+  LEN = winOf(S[0], "head", 0).beats;
+  var sections = [], pos = 0;
+  var addSec = function (src, kind, bars, inten) { sections.push(Object.assign({}, src, { kind: kind, at: pos * 4, beats: bars * 4, bar0: pos, inten: inten, tr: 0, pivot: src.pivot || null })); };
+  var seg = function (lead, kind, k, off, len, n0, ids, rot) {
+    var a = winOf(S[lead], kind, k).at + off; ids.forEach(function (id) { take(G[lead], nts(S[lead], id), a, a + len, n0); });
+    var c = (lead + 1 + rot) % N, ar = (lead + N - 1 - rot % (N - 1 || 1) + N) % N; if (ar === lead || ar === c) ar = [0, 1, 2].slice(0, N).filter(function (x) { return x !== lead && x !== c; })[0];
+    var ac = winOf(S[c], kind, k).at + off; take(G[c], nts(S[c], "comp"), ac, ac + len, n0, { lo: 40, hi: 72, vs: 0.7 }); if (ar != null) mvArp(G[ar], S[0], V[ar], off, len, n0, 0.8);
+  };
+  var it = winOf(S[0], "intro", 0); take(G[0], nts(S[0], "mel"), it.at, it.at + it.beats, 0); mvArp(G[1 % N], S[0], V[1 % N], 0, it.beats, 0, 0.8);
+  if (N > 2) { var i2 = winOf(S[2], "intro", 0); take(G[2], nts(S[2], "comp"), i2.at, i2.at + it.beats, 0, { lo: 40, hi: 72, vs: 0.7 }); }
+  addSec(it, "intro", it.beats / 4, 0.3); pos += it.beats / 4;
+  for (var i = 0; i < N; i++) { seg(i, "head", 0, 0, LEN, pos * 4, ["mel"], 0); addSec(winOf(S[i], "head", 0), "head", LEN / 4, 0.5 + i * 0.05); pos += LEN / 4; }
+  for (var r = 0; r < R; r++) for (var j = 0; j < N; j++) { seg(j, "solo", r, 0, LEN, pos * 4, ["solo"], r % 2); addSec(winOf(S[j], "solo", r), "solo", LEN / 4, 0.7 + r * 0.05); pos += LEN / 4; }
+  for (var t = 0; t < T; t++) { var q = LEN / 4; for (var b4 = 0; b4 < 4; b4++) seg((t + b4) % N, "solo", R + t, b4 * q, q, pos * 4 + b4 * q, ["solo"], b4 % 2); addSec(winOf(S[0], "solo", R + t), "solo", LEN / 4, 0.9); pos += LEN / 4; }
+  var hh = secs(S[0], "head").slice(-1)[0], m = nts(S[0], "mel");
+  take(G[0], m, hh.at, hh.at + LEN, pos * 4); if (N > 1) take(G[1], m, hh.at, hh.at + LEN, pos * 4, { dt: 0.012, vs: 0.92 }); if (N > 2) take(G[2], m, hh.at, hh.at + LEN, pos * 4, { tr: -12, lo: 40, hi: 72, vs: 0.85, dt: 0.02 });
+  addSec(hh, "head", LEN / 4, 0.95); pos += LEN / 4;
+  var tg = secs(S[0], "tag"), ta = tg[0].at, tb = tg[tg.length - 1].at + tg[tg.length - 1].beats, t2 = secs(S[1 % N], "tag")[0].at;
+  ["mel", "solo"].forEach(function (id) { take(G[0], nts(S[0], id), ta, tb, pos * 4); }); if (N > 1) take(G[1], nts(S[1], "comp"), t2, t2 + (tb - ta), pos * 4, { lo: 40, hi: 72, vs: 0.7 });
+  if (N > 2) mvArp(G[2], S[0], V[2], 0, Math.min(tb - ta, 16), pos * 4, 0.7);
+  tg.forEach(function (x) { sections.push(Object.assign({}, x, { at: pos * 4 + (x.at - ta), bar0: pos + (x.at - ta) / 4 })); }); pos += (tb - ta) / 4;
+  G.forEach(function (s) { s.notes.sort(function (x, y) { return x.t - y.t || x.p - y.p; }); });
+  var song = S[0]; song.stems = G; song.sections = sections; song.totalBeats = pos * 4; song.beats = 4; song.barsPerChorus = LEN / 4; delete song.chordsAbs;
+  song.opt.voices = V; song.opt.voice = V[0]; song.voiceNames = V;
+  if (typeof song.title === "string") song.title = song.title.replace(/\s*$/, "");
+  return song;
+}
 function generate(opt) {
+  if (opt && opt.voices && opt.voices.length >= 2 && !PERSONA && VAR_DEPTH === 0) return generateMulti(opt);
   var top = !PERSONA && VAR_DEPTH === 0;
   if (top) flamPersonality(opt);
   if (top) personaInit(opt);
@@ -31839,7 +31914,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 699;
+var BUILD_NO = 700;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
