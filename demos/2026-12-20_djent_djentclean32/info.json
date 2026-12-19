@@ -3,14 +3,14 @@
   "date": "2026-12-20",
   "style": "djent",
   "styleShort": "DJ・クラブ",
-  "styleLabel": "DJ・ナイトクラブ（ローズのスタブ × カッティング・ギター × ベースの16分グルーヴ）",
+  "styleLabel": "DJ・ハウス（オフビートのベース × ローズのスタブ × カッティング・ギター）",
   "form": "djentclean32",
-  "formLabel": "導入 → グルーヴ → テーマ → ブレイク → 溜め → アドリブ → テーマ → 終わり（ジェント・クリーンの曲の DJ 版・♩116）・約4分50秒",
+  "formLabel": "導入 → 溜め → ドロップ（テーマを間引いて）→ ブレイク → 溜め → ドロップ（テーマ全部）→ アドリブ → 終わり（ジェント・クリーンの曲の DJ 版 第2案・♩124・テーマは ToneX JCM）・約4分20秒",
   "title": "Nuit d'Automne (Cm) Club Mix",
   "key": "Cm",
-  "tempo": 116,
-  "tempoGenerated": 116,
-  "bars": 140,
+  "tempo": 124,
+  "tempoGenerated": 124,
+  "bars": 132,
   "seed": 27459,
   "gen": 171,
   "stems": [
@@ -92,14 +92,14 @@
       "fing": 0,
       "span": 0,
       "str": 0,
-      "jump": 8
+      "jump": 6
     },
     "Guitar lead": {
       "tuning": "std",
       "fing": 0,
       "span": 0,
       "str": 0,
-      "jump": 2
+      "jump": 1
     },
     "Cutting guitar": {
       "tuning": "std",
