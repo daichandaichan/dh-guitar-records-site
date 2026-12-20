@@ -86,7 +86,112 @@
     "jump": 1
    }
   },
-  "audio": "demos/2026-12-21_cgsolo_auto32m/2026-12-21_cgsolo_auto32m.mp3"
+  "audio": "demos/2026-12-21_cgsolo_auto32m/2026-12-21_cgsolo_auto32m.mp3",
+  "scorePages": [
+   "scores/2026-12-21_cgsolo_auto32m-1.png"
+  ],
+  "cover": "covers/2026-12-21_cgsolo_auto32m.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-21_djent_djent32",
+  "date": "2026-12-21",
+  "style": "djent",
+  "styleShort": "ジェント／テクニカル・メタル（展開型）",
+  "styleLabel": "ジェント／テクニカル・メタル × 展開の型（別のリフ・クリーン・ポリリズム・ハーフタイム・テンポアップ・転調で構成。ToneX JCM）",
+  "form": "djent32",
+  "formLabel": "導入 → リフA → リフB → ソロ → 別のリフ（ハーフタイム）→ ソロ → ショート → 転調・テンポアップして戻る → 終わり・約6分47秒",
+  "title": "Cendres et Éclairs (Em)",
+  "key": "Em",
+  "tempo": 120,
+  "tempoGenerated": 120,
+  "bars": 203,
+  "seed": 20261224,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 30
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 30
+   },
+   {
+    "id": "comp",
+    "name": "Rhythm Gtr (djent)",
+    "prog": 30
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Em9",
+   "Cmaj7(#11)",
+   "Gmaj7(#11)",
+   "Am7",
+   "D7",
+   "Em9",
+   "Cmaj7(#11)",
+   "Gmaj7(#11)",
+   "Am7",
+   "D7",
+   "EmMaj7",
+   "Cmaj7(#11)",
+   "Gmaj7(#11)",
+   "D13",
+   "Am11",
+   "B7alt",
+   "Em9",
+   "F#m7b5",
+   "B7alt"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-21_djent_djent32/2026-12-21_djent_djent32_midi-set.zip",
+   "midi": "demos/2026-12-21_djent_djent32/2026-12-21_djent_djent32_all.mid",
+   "info": "demos/2026-12-21_djent_djent32/info.md"
+  },
+  "playable": {
+   "Melody": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 13
+   },
+   "Solo": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Rhythm Gtr (djent)": {
+    "tuning": "8dropE",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 1
+   }
+  },
+  "audio": "demos/2026-12-21_djent_djent32/2026-12-21_djent_djent32.mp3",
+  "scorePages": [
+   "scores/2026-12-21_djent_djent32-1.png"
+  ],
+  "cover": "covers/2026-12-21_djent_djent32.jpg",
+  "coverKind": "generated"
  },
  {
   "id": "2026-12-20_bebop_auto32",
