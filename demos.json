@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-21_indian_prayer-yaman",
+  "date": "2026-12-21",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "宵の祈り（ラーガ：ヤマン）：文殊菩薩の真言 → 光明真言 → 南無大師遍照金剛・約10分",
+  "title": "Evening Prayer in Yaman",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 3,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-21_indian_prayer-yaman/info.md"
+  },
+  "audio": "demos/2026-12-21_indian_prayer-yaman/prayer.mp3",
+  "cover": "covers/2026-12-21_indian_prayer-yaman.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-21_cgsolo_auto32m",
   "date": "2026-12-21",
   "style": "cgsolo",
