@@ -6029,7 +6029,7 @@ var VOICE_PROFILE = {
   gilbert:    { reg: 4,  span: 1.0, dens: 1.40, leg: 0.74, stac: 0.60, ahead: -0.006, rest: 0.5, phr: [4, 6, 8], slide: 0.05, vib: 0.9, land: "root", sc: "neo", start: [0, 0, 0.5], rep: 0.24, bend: 1.0, nps: 14 },
   romeo:      { reg: 4,  span: 1.30, dens: 1.25, leg: 0.80, stac: 0.66, ahead: -0.006, rest: 0.6, phr: [4, 6, 8], slide: 0.10, vib: 1.2, land: "root", sc: "hmin", start: [0, 0, 0.5], rep: 0.10, bend: 1.1, nps: 14 },
   blackmore:  { reg: 3,  span: 1.30, dens: 1.00, leg: 0.80, stac: 0.62, ahead: -0.006, rest: 1.4, phr: [4, 6, 8], slide: 0.14, vib: 1.1, land: "root", sc: "hmin", start: [0, 0.5], rep: 0.24, bend: 1.4, nps: 10 },
-  iommi:      { reg: 2,  span: 1.10, dens: 0.85, leg: 0.72, stac: 0.60, ahead: -0.008, rest: 1.0, phr: [2, 4, 4], slide: 0.30, vib: 1.8, land: "root", sc: "blues", start: [0, 0], rep: 0.20, bend: 1.7, nps: 8 },
+  iommi:      { reg: 2,  span: 1.10, dens: 0.85, leg: 0.72, stac: 0.60, ahead: -0.008, rest: 1.0, phr: [2, 4, 4], slide: 0.30, vib: 1.8, land: "root", sc: "blues", start: [0, 0], rep: 0.08, bend: 1.7, nps: 8 },
   murray:     { reg: 3,  span: 1.30, dens: 1.05, leg: 0.85, stac: 0.60, ahead: -0.004, rest: 0.8, phr: [4, 6, 8], slide: 0.08, vib: 1.0, land: "root", sc: "hmin", start: [0, 0, 0.5], rep: 0.30, bend: 0.9, nps: 11 },
   hendrix:    { reg: 3,  span: 1.20, dens: 1.15, leg: 0.78, stac: 0.55, ahead: -0.010, rest: 0.85, phr: [2, 4, 4], slide: 0.38, vib: 1.7, land: "root", sc: "blues", start: [0, -0.5, 0], rep: 0.26, bend: 2.0, nps: 11 },
   zappa:      { reg: 3,  span: 1.35, dens: 1.05, leg: 0.88, stac: 0.62, ahead: -0.006, rest: 0.7, phr: [4, 6, 8], slide: 0.10, vib: 0.5, land: "root", sc: "hmin", start: [0, 0.5], rep: 0.15, bend: 1.1, nps: 11 },
@@ -15217,6 +15217,15 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
       } else if (v === "wonder") {
         /* 解析（ワンダー16曲）：鍵盤とベースのシンコペ。旋律は広く跳び、和音の音を軸に歌う */
         mode = rng.wpick([["chordmel", 3], ["penta", 3], ["lick", 2], ["blue", last === "blue" ? 0 : 2], ["hold", 2], ["riff", last === "riff" ? 0.5 : 2]]);
+      } else if (v === "clapton") {
+        /* 解析（midis101 クラプトン48曲）：同音12%・半音7%・全音22%・3度23%・4〜5度22%・6度以上14%・休み25%・音価0.57拍（長め）。ブルース・ペンタの歌う句、跳躍あり、長い音とビブラート */
+        mode = rng.wpick([["blue", last === "blue" ? 1 : 5], ["penta", 4], ["hold", last === "hold" ? 0 : 3], ["lick", 3], ["legato", last === "legato" ? 0 : 1.5], ["riff", last === "riff" ? 0.5 : 1.5], ["lmwide", last === "lmwide" ? 0 : 1]]);
+      } else if (v === "santana") {
+        /* 解析（midis101 サンタナ28曲）：全音32%・半音14.5%・3度19%・4〜5度9%・6度以上3%・休み47%・音価0.31拍。順次中心の歌う句と大きな間、ドリア／ペンタ */
+        mode = rng.wpick([["schsing", last === "schsing" ? 2 : 7], ["penta", 3], ["hold", last === "hold" ? 0 : 3], ["blue", last === "blue" ? 1 : 2], ["lick", 1.5], ["chordmel", 1.5]]);
+      } else if (v === "knopfler") {
+        /* 解析（midis101 ダイアー・ストレイツ10曲）：同音34%・全音30%・半音3%・3度16%・4〜5度14%・6度以上3.5%・休み53%・音価0.29拍。指弾きの短い句、間が多い */
+        mode = rng.wpick([["sparse", 4], ["chordmel", 3], ["hold", last === "hold" ? 0 : 2], ["penta", 2], ["lick", 1.5], ["riff", last === "riff" ? 0 : 1]]);
       } else if (v === "mj") {
         /* 解析（midis101 の MJ 9曲・メロディ／ボーカルのトラック）：同音の反復約35%・半音7%・全音24%・3度20%・4〜5度8%・6度以上3%・休み約50%・音価の中央0.25拍（16分の短いフック）。短い句を同じ音で繰り返し、間（休み）を多く取る */
         mode = rng.wpick([["riff", last === "riff" ? 2 : 6], ["chordmel", 2.5], ["penta", 2.5], ["hold", last === "hold" ? 0 : 2], ["blue", 1.5], ["lick", 1.5]]);
@@ -26404,7 +26413,7 @@ function generateMulti(opt) {
   var fold = function (p, lo, hi) { while (p > hi) p -= 12; while (p < lo) p += 12; return p; };
   var mk = function (id, name, jp, prog, ch) { return { id: id, name: name, jp: jp, prog: prog, ch: ch, notes: [], extra: [] }; };
   var JP = { mclaughlin: "マクラフリン", paco: "パコ・デ・ルシア", dimeola: "アル・ディ・メオラ" };
-  var G = V.map(function (v, i) { return mk(["mel", "solo", "gtr3"][i], "Guitar " + (i + 1), "ギター" + (i + 1) + "（" + (JP[v] || v) + "）", /paco|dimeola|django|flamenco|classic/.test(v) ? 24 : 25, i); });
+  var G = V.map(function (v, i) { return mk(["mel", "solo", "gtr3"][i], "Guitar " + (i + 1), "ギター" + (i + 1) + "（" + (JP[v] || ensVoiceName(v)) + "）", /paco|dimeola|django|flamenco|classic/.test(v) ? 24 : 25, i); });
   var take = function (dst, notes, a, b, n0, o) { o = o || {}; var lo = o.lo || 47, hi = o.hi || 79; notes.forEach(function (n) { if (n.t < a - 1e-6 || n.t >= b - 1e-6) return; dst.notes.push({ t: n.t - a + n0 + (o.dt || 0), d: Math.max(0.05, Math.min(n.d, b - n.t)), p: fold(n.p + (o.tr || 0), lo, hi), v: Math.max(20, Math.min(118, Math.round(n.v * (o.vs || 1)))) }); }); };
   var winOf = function (s, kind, k) { var x = secs(s, kind)[k]; if (!x) throw new Error("区間が足りない：" + kind + " " + k); return x; };
   LEN = winOf(S[0], "head", 0).beats;
@@ -26706,7 +26715,7 @@ function generateEnsemble(opt) {
   for (k0 = 0; k0 < TR; k0++) plan.push(hasDr ? "trade:" + TB : "solo");
   var nSolo = soloOrder.length;
   var S = P.map(function (p) {
-    var o = JSON.parse(JSON.stringify(opt)); delete o.ensemble; delete o.voices;
+    var o = JSON.parse(JSON.stringify(opt)); delete o._shaped; delete o.ensemble; delete o.voices;
     o.voice = p.voice; o.leadInst = p.inst; o.arrange = true; o.chorusPlan = plan; o.solos = plan.length; o.outhead = true; o.useDrums = hasDr;
     return generate(o);
   });
@@ -26797,7 +26806,150 @@ function generateEnsemble(opt) {
   }
   return song;
 }
+/* ===== ベース・ドラムの語法（2026-12-22）：midis101・Lakh のバンド曲を集計した「16分の位置ごとの確率」と「根音からの音程の割合」（rhythm_voices.json）から、その場で作る。旋律・フレーズは写していない ===== */
+var BASS_VOICES = { walking: "ジャズのウォーキング", mjohnson: "マーク・ジョンソン風（4ビート）", peacock: "ゲイリー・ピーコック風（4ビート）", duvivier: "ジョージ・デュヴィヴィエ風（4ビート）", crosby: "イスラエル・クロスビー風（4ビート）", mraz: "ジョージ・ムラーツ風（4ビート）", mckibbon: "アル・マッキボン風（4ビート）", israels: "チャック・イスラエルズ風（4ビート）", betts: "キーター・ベッツ風（4ビート）", sharpe: "エイヴリー・シャープ風（4ビート）", lundgaard: "イェスパー・ルンゴー風（4ビート）", steely: "スティーリー・ダンのベース風", wonder: "スティーヴィー・ワンダーのベース風", rbrown: "レイ・ブラウン風（4ビート）", rcarter: "ロン・カーター風（4ビート）", pchambers: "ポール・チェンバース風（4ビート）", egomez: "エディ・ゴメス風（4ビート）", nhop: "ニールス・ペデルセン風（4ビート）", sjones: "サム・ジョーンズ風（4ビート）", harris: "スティーヴ・ハリス風（アイアン・メイデン）", geddy: "ゲディ・リー風（ラッシュ）", mccartney: "ポール・マッカートニー風（ビートルズ）", jpj: "ジョン・ポール・ジョーンズ風（ツェッペリン）", deacon: "ジョン・ディーコン風（クイーン）", valory: "ロス・ヴァロリー風（ジャーニー）", flea: "フリー風（レッチリ）", mking: "マーク・キング風（レベル42）", jamiro: "ジャミロクワイのベース風", verdine: "ヴァーダイン・ホワイト風（EW&F）", jaco: "ジャコ風（資料5曲と少なめ）", bedwards: "バーナード・エドワーズ風（シック）", squire: "クリス・スクワイア風（イエス）" };
+var KEY_VOICES = { elton: "エルトン・ジョン風", bjoel: "ビリー・ジョエル風" };
+var DRUM_VOICES = { jazz4: "ジャズの4ビート", labarbera: "ジョー・ラバーバラ風（4ビート）", morell: "マーティ・モレル風（4ビート）", fournier: "ヴァーネル・フルニエ風（4ビート）", nash: "ルイス・ナッシュ風（4ビート）", ataylor: "アート・テイラー風（4ビート）", briley: "ベン・ライリー風（4ビート）", elvin: "エルヴィン・ジョーンズ風（4ビート）", hayes: "ルイス・ヘイズ風（4ビート）", dejohnette: "ジャック・ディジョネット風（4ビート）", phillyjoe: "フィリー・ジョー・ジョーンズ風（4ビート）", blakey: "アート・ブレイキー風（4ビート）", jcobb: "ジミー・コブ風（4ビート）", roach: "マックス・ローチ風（4ビート）", thigpen: "エド・シグペン風（4ビート）", higgins: "ビリー・ヒギンズ風（4ビート）", motian: "ポール・モチアン風（4ビート）", bonham: "ジョン・ボーナム風（ツェッペリン）", peart: "ニール・パート風（ラッシュ）", porcaro: "ジェフ・ポーカロ風（TOTO）", ssmith: "スティーヴ・スミス風（ジャーニー）", copeland: "スチュワート・コープランド風（ポリス）", paice: "イアン・ペイス風（ディープ・パープル）", csmith: "チャド・スミス風（レッチリ）", collins: "フィル・コリンズ風（ジェネシス）", ewfd: "EW&F のドラム風", jamirod: "ジャミロクワイのドラム風", steelyd: "スティーリー・ダンのドラム風", wonderd: "スティーヴィー・ワンダーのドラム風" };
+var RV_DATA = {"bass":{"harris":{"songs":27,"bars":4932,"on":[0.873,0.032,0.746,0.251,0.864,0.021,0.905,0.254,0.64,0.028,0.888,0.238,0.838,0.052,0.848,0.193],"head":[0.768,0.011,0.04,0.016,0.024,0.02,0.001,0.024,0.01,0.023,0.057,0.007],"off":[0.677,0.011,0.074,0.028,0.019,0.035,0.001,0.04,0.03,0.027,0.05,0.007],"oct":0.021,"legato":0.96},"geddy":{"songs":46,"bars":4093,"on":[0.816,0.242,0.428,0.284,0.545,0.233,0.652,0.266,0.58,0.26,0.552,0.25,0.569,0.237,0.683,0.3],"head":[0.673,0.015,0.041,0.042,0.01,0.05,0.006,0.079,0.008,0.018,0.033,0.023],"off":[0.542,0.034,0.086,0.05,0.01,0.047,0.003,0.095,0.007,0.023,0.054,0.049],"oct":0.086,"legato":0.72},"mccartney":{"songs":117,"bars":8944,"on":[0.89,0.041,0.231,0.072,0.401,0.038,0.47,0.144,0.786,0.028,0.239,0.096,0.501,0.051,0.343,0.112],"head":[0.598,0.005,0.03,0.017,0.049,0.045,0.005,0.153,0.009,0.029,0.035,0.026],"off":[0.54,0.009,0.039,0.029,0.047,0.038,0.01,0.152,0.009,0.035,0.057,0.035],"oct":0.027,"legato":0.8},"jpj":{"songs":98,"bars":10761,"on":[0.715,0.119,0.505,0.193,0.542,0.151,0.506,0.206,0.54,0.17,0.565,0.201,0.562,0.219,0.532,0.161],"head":[0.651,0.012,0.034,0.034,0.031,0.038,0.007,0.08,0.005,0.037,0.057,0.013],"off":[0.538,0.012,0.043,0.025,0.045,0.06,0.014,0.104,0.01,0.043,0.081,0.023],"oct":0.058,"legato":0.84},"deacon":{"songs":143,"bars":13871,"on":[0.767,0.193,0.408,0.289,0.538,0.242,0.521,0.28,0.592,0.233,0.436,0.272,0.55,0.222,0.491,0.256],"head":[0.747,0.006,0.022,0.023,0.029,0.033,0.002,0.05,0.007,0.037,0.03,0.015],"off":[0.728,0.011,0.025,0.018,0.014,0.033,0.005,0.072,0.009,0.031,0.035,0.019],"oct":0.226,"legato":0.74},"valory":{"songs":11,"bars":1415,"on":[0.667,0.003,0.3,0.007,0.486,0.006,0.588,0.002,0.77,0.004,0.423,0.005,0.676,0.006,0.659,0.006],"head":[0.845,0.018,0.015,0.009,0.014,0.007,0.003,0.025,0.006,0.008,0.029,0.021],"off":[0.728,0.01,0.038,0.009,0.02,0.019,0.01,0.055,0.018,0.019,0.039,0.036],"oct":0.008,"legato":0.8},"flea":{"songs":236,"bars":21127,"on":[0.831,0.199,0.487,0.315,0.613,0.284,0.625,0.337,0.616,0.336,0.58,0.345,0.612,0.364,0.588,0.253],"head":[0.625,0.008,0.039,0.055,0.022,0.055,0.014,0.068,0.009,0.023,0.072,0.01],"off":[0.511,0.009,0.056,0.069,0.022,0.064,0.01,0.112,0.016,0.037,0.081,0.014],"oct":0.111,"legato":0.89},"mking":{"songs":40,"bars":4264,"on":[0.68,0.23,0.465,0.489,0.611,0.284,0.677,0.507,0.62,0.248,0.436,0.502,0.476,0.275,0.63,0.542],"head":[0.551,0.014,0.063,0.066,0.058,0.053,0.001,0.112,0.002,0.028,0.042,0.009],"off":[0.483,0.013,0.071,0.056,0.072,0.056,0.006,0.124,0.015,0.036,0.043,0.024],"oct":0.056,"legato":0.68},"jamiro":{"songs":52,"bars":4725,"on":[0.761,0.13,0.458,0.355,0.7,0.226,0.483,0.377,0.589,0.265,0.527,0.373,0.494,0.334,0.583,0.296],"head":[0.547,0.037,0.034,0.048,0.03,0.071,0.024,0.063,0.017,0.03,0.063,0.037],"off":[0.292,0.06,0.056,0.059,0.029,0.081,0.037,0.134,0.045,0.047,0.113,0.046],"oct":0.148,"legato":0.69},"verdine":{"songs":34,"bars":4064,"on":[0.335,0.491,0.208,0.457,0.21,0.438,0.196,0.634,0.355,0.377,0.231,0.642,0.275,0.339,0.176,0.418],"head":[0.476,0.02,0.049,0.083,0.021,0.115,0.004,0.081,0.021,0.016,0.091,0.023],"off":[0.397,0.084,0.049,0.09,0.022,0.091,0.009,0.081,0.022,0.024,0.114,0.018],"oct":0.211,"legato":0.72},"jaco":{"songs":17,"bars":1694,"on":[0.726,0.145,0.205,0.414,0.558,0.373,0.297,0.405,0.545,0.341,0.353,0.361,0.581,0.304,0.521,0.328],"head":[0.468,0.024,0.051,0.04,0.072,0.05,0.027,0.112,0.018,0.061,0.044,0.034],"off":[0.365,0.014,0.077,0.023,0.047,0.08,0.009,0.26,0.028,0.038,0.038,0.02],"oct":0.201,"legato":0.77},"bedwards":{"songs":23,"bars":2527,"on":[0.693,0.18,0.25,0.184,0.505,0.171,0.574,0.263,0.597,0.29,0.492,0.203,0.56,0.243,0.581,0.273],"head":[0.616,0.003,0.036,0.064,0.032,0.048,0.002,0.049,0.007,0.026,0.075,0.042],"off":[0.459,0.005,0.024,0.053,0.038,0.07,0.005,0.139,0.011,0.071,0.113,0.012],"oct":0.054,"legato":0.62},"squire":{"songs":37,"bars":4504,"on":[0.38,0.224,0.214,0.22,0.224,0.222,0.348,0.233,0.242,0.198,0.198,0.231,0.215,0.224,0.281,0.233],"head":[0.625,0.011,0.055,0.057,0.016,0.072,0.008,0.073,0.015,0.034,0.028,0.005],"off":[0.505,0.019,0.088,0.024,0.046,0.058,0.02,0.06,0.018,0.048,0.09,0.023],"oct":0.013,"legato":0.83},"steely":{"songs":72,"bars":9723,"on":[0.837,0.035,0.182,0.19,0.266,0.084,0.597,0.216,0.712,0.089,0.408,0.196,0.526,0.078,0.613,0.147],"head":[0.629,0.012,0.04,0.044,0.018,0.058,0.006,0.088,0.009,0.032,0.048,0.017],"off":[0.478,0.017,0.069,0.014,0.018,0.057,0.017,0.173,0.014,0.04,0.056,0.047],"oct":0.07,"legato":0.71},"wonder":{"songs":38,"bars":3896,"on":[0.667,0.335,0.184,0.321,0.362,0.27,0.428,0.334,0.611,0.316,0.289,0.326,0.483,0.315,0.398,0.298],"head":[0.519,0.009,0.057,0.04,0.018,0.088,0.004,0.149,0.004,0.027,0.071,0.015],"off":[0.447,0.016,0.054,0.052,0.039,0.069,0.016,0.138,0.013,0.045,0.069,0.042],"oct":0.095,"legato":0.69}},"drums":{"bonham":{"songs":106,"bars":11554,"hit":{"kick":[0.647,0.03,0.364,0.144,0.152,0.059,0.207,0.096,0.517,0.069,0.404,0.152,0.159,0.11,0.252,0.059],"snare":[0.166,0.031,0.122,0.053,0.63,0.028,0.131,0.089,0.179,0.066,0.147,0.088,0.593,0.049,0.165,0.078],"hat":[0.346,0.065,0.382,0.048,0.459,0.07,0.391,0.051,0.428,0.072,0.383,0.044,0.447,0.071,0.355,0.052],"ohat":[0.101,0.005,0.09,0.006,0.143,0.005,0.099,0.009,0.127,0.009,0.102,0.009,0.144,0.006,0.096,0.006],"ride":[0.138,0.005,0.073,0.005,0.154,0.006,0.084,0.015,0.148,0.014,0.075,0.012,0.144,0.006,0.084,0.005],"crash":[0.249,0.004,0.086,0.004,0.102,0.005,0.071,0.007,0.108,0.009,0.045,0.007,0.109,0.003,0.082,0.005],"tom":[0.066,0.005,0.05,0.006,0.026,0.005,0.037,0.007,0.073,0.013,0.071,0.02,0.065,0.032,0.085,0.025]},"vel":{"kick":104,"snare":103,"hat":105,"ohat":106,"ride":104,"crash":104,"tom":108}},"peart":{"songs":47,"bars":4561,"hit":{"kick":[0.728,0.087,0.204,0.111,0.386,0.053,0.187,0.073,0.596,0.076,0.214,0.166,0.394,0.072,0.227,0.058],"snare":[0.129,0.089,0.102,0.083,0.615,0.075,0.099,0.142,0.156,0.111,0.116,0.133,0.554,0.134,0.088,0.164],"hat":[0.531,0.156,0.372,0.107,0.454,0.175,0.36,0.113,0.518,0.231,0.355,0.107,0.458,0.181,0.291,0.1],"ohat":[0.019,0.015,0.198,0.014,0.058,0.015,0.197,0.016,0.01,0.034,0.193,0.015,0.114,0.015,0.257,0.042],"ride":[0.112,0.019,0.1,0.015,0.173,0.012,0.101,0.03,0.117,0.025,0.097,0.016,0.171,0.011,0.097,0.021],"crash":[0.073,0.004,0.006,0.004,0.01,0.007,0.009,0.005,0.007,0.007,0.026,0.012,0.007,0.009,0.037,0.003],"tom":[0.018,0.009,0.01,0.01,0.017,0.015,0.019,0.026,0.02,0.019,0.018,0.018,0.021,0.016,0.024,0.015]},"vel":{"kick":110,"snare":93,"hat":93,"ohat":100,"ride":101,"crash":100,"tom":96}},"porcaro":{"songs":36,"bars":3388,"hit":{"kick":[0.656,0.099,0.043,0.457,0.329,0.149,0.203,0.254,0.535,0.119,0.062,0.529,0.285,0.135,0.122,0.216],"snare":[0.016,0.096,0.047,0.079,0.341,0.068,0.062,0.094,0.029,0.114,0.064,0.058,0.382,0.023,0.08,0.138],"hat":[0.62,0.517,0.581,0.615,0.704,0.547,0.549,0.611,0.675,0.514,0.595,0.612,0.677,0.546,0.531,0.579],"ohat":[0.022,0.053,0.01,0.031,0.016,0.054,0.043,0.026,0.032,0.063,0.03,0.03,0.021,0.059,0.061,0.071],"ride":[0.191,0.005,0.024,0.025,0.189,0.009,0.021,0.024,0.187,0.018,0.022,0.03,0.192,0.012,0.029,0.025],"crash":[0.106,0.009,0.009,0.019,0.004,0.019,0.005,0.013,0.021,0.009,0.007,0.037,0.006,0.022,0.016,0.01],"tom":[0.017,0.012,0.013,0.053,0.192,0.02,0.058,0.02,0.052,0.032,0.026,0.051,0.23,0.021,0.021,0.028]},"vel":{"kick":111,"snare":109,"hat":77,"ohat":86,"ride":59,"crash":95,"tom":101}},"ssmith":{"songs":11,"bars":1403,"hit":{"kick":[0.75,0.001,0.1,0,0.068,0,0.295,0.006,0.836,0,0.181,0,0.074,0.001,0.421,0.006],"snare":[0.035,0,0.011,0,0.915,0,0.007,0,0.068,0.002,0.024,0.014,0.856,0.01,0.023,0.068],"hat":[0.641,0.252,0.654,0.265,0.682,0.251,0.658,0.252,0.672,0.261,0.649,0.256,0.657,0.239,0.596,0.239],"ohat":[0.125,0,0.056,0,0.104,0,0.058,0,0.11,0,0.056,0.001,0.105,0,0.097,0],"ride":[0.137,0.001,0.14,0.022,0.137,0.002,0.14,0.002,0.145,0.002,0.167,0.001,0.136,0.003,0.112,0.001],"crash":[0.175,0,0.006,0,0.015,0,0.005,0,0.009,0,0.006,0,0.016,0,0.086,0.001],"tom":[0.002,0,0.014,0,0.015,0,0.015,0,0.018,0,0.051,0.008,0.069,0.01,0.052,0.004]},"vel":{"kick":108,"snare":107,"hat":95,"ohat":93,"ride":93,"crash":106,"tom":114}},"copeland":{"songs":31,"bars":4238,"hit":{"kick":[0.176,0.191,0.081,0.254,0.226,0.059,0.134,0.261,0.159,0.141,0.074,0.253,0.201,0.065,0.107,0.261],"snare":[0.026,0.037,0.035,0.167,0.185,0.069,0.037,0.236,0.155,0.05,0.046,0.07,0.183,0.03,0.043,0.21],"hat":[0.336,0.404,0.242,0.514,0.363,0.419,0.223,0.447,0.36,0.338,0.238,0.496,0.334,0.409,0.176,0.47],"ohat":[0.015,0.035,0.015,0.015,0.013,0.017,0.052,0.051,0.015,0.101,0.019,0.021,0.037,0.016,0.095,0.044],"ride":[0.047,0.052,0.036,0.07,0.069,0.054,0.043,0.072,0.059,0.06,0.038,0.059,0.061,0.05,0.038,0.086],"crash":[0.022,0.003,0.008,0.002,0.02,0.009,0.016,0.031,0.005,0.018,0.015,0.021,0.027,0.005,0.034,0.015],"tom":[0.047,0.013,0.005,0.012,0.023,0.007,0.017,0.016,0.046,0.011,0.016,0.004,0.034,0.003,0.026,0.009]},"vel":{"kick":95,"snare":100,"hat":67,"ohat":69,"ride":75,"crash":87,"tom":90}},"paice":{"songs":33,"bars":5494,"hit":{"kick":[0.632,0.037,0.261,0.09,0.217,0.049,0.296,0.14,0.47,0.06,0.31,0.107,0.226,0.045,0.258,0.088],"snare":[0.177,0.059,0.167,0.084,0.591,0.061,0.161,0.104,0.281,0.068,0.143,0.1,0.556,0.063,0.215,0.1],"hat":[0.225,0.128,0.161,0.154,0.266,0.126,0.155,0.151,0.268,0.118,0.149,0.143,0.252,0.125,0.146,0.137],"ohat":[0.122,0.005,0.028,0.013,0.104,0.008,0.025,0.013,0.14,0.014,0.044,0.019,0.095,0.005,0.029,0.014],"ride":[0.236,0.01,0.085,0.014,0.237,0.01,0.131,0.011,0.263,0.01,0.095,0.014,0.238,0.01,0.125,0.01],"crash":[0.212,0.004,0.012,0.007,0.024,0.004,0.039,0.005,0.039,0.003,0.006,0.006,0.028,0.004,0.035,0.014],"tom":[0.089,0.03,0.07,0.031,0.095,0.036,0.074,0.029,0.098,0.025,0.067,0.038,0.127,0.051,0.127,0.065]},"vel":{"kick":110,"snare":98,"hat":96,"ohat":99,"ride":100,"crash":106,"tom":105}},"csmith":{"songs":190,"bars":17550,"hit":{"kick":[0.805,0.027,0.226,0.138,0.09,0.034,0.259,0.08,0.52,0.042,0.396,0.136,0.098,0.067,0.178,0.035],"snare":[0.138,0.027,0.063,0.051,0.764,0.081,0.1,0.148,0.183,0.152,0.077,0.05,0.733,0.082,0.132,0.165],"hat":[0.523,0.049,0.469,0.117,0.586,0.047,0.464,0.119,0.528,0.057,0.471,0.108,0.551,0.048,0.427,0.104],"ohat":[0.136,0.008,0.121,0.006,0.163,0.006,0.124,0.008,0.191,0.01,0.134,0.006,0.181,0.01,0.146,0.019],"ride":[0.088,0,0.094,0,0.105,0,0.096,0.001,0.108,0.003,0.097,0.003,0.096,0.001,0.089,0.003],"crash":[0.216,0.008,0.044,0.004,0.062,0.002,0.048,0.002,0.062,0.009,0.045,0.003,0.06,0.005,0.05,0.004],"tom":[0.034,0.004,0.016,0.013,0.02,0.003,0.017,0.007,0.018,0.012,0.036,0.02,0.033,0.012,0.032,0.022]},"vel":{"kick":100,"snare":91,"hat":96,"ohat":96,"ride":105,"crash":93,"tom":90}},"collins":{"songs":214,"bars":26203,"hit":{"kick":[0.659,0.112,0.138,0.173,0.179,0.117,0.256,0.06,0.443,0.085,0.177,0.207,0.164,0.133,0.225,0.065],"snare":[0.044,0.022,0.071,0.066,0.476,0.027,0.086,0.11,0.149,0.048,0.092,0.032,0.459,0.036,0.102,0.12],"hat":[0.408,0.148,0.411,0.195,0.41,0.141,0.415,0.175,0.424,0.172,0.4,0.194,0.399,0.163,0.397,0.193],"ohat":[0.085,0.053,0.039,0.032,0.049,0.034,0.047,0.03,0.055,0.033,0.045,0.031,0.083,0.036,0.059,0.033],"ride":[0.093,0.026,0.058,0.034,0.093,0.028,0.068,0.033,0.1,0.026,0.059,0.028,0.093,0.023,0.066,0.033],"crash":[0.109,0.002,0.011,0.004,0.032,0.002,0.018,0.008,0.044,0.003,0.014,0.025,0.036,0.005,0.016,0.009],"tom":[0.051,0.017,0.056,0.027,0.063,0.02,0.068,0.037,0.062,0.027,0.076,0.027,0.077,0.049,0.062,0.049]},"vel":{"kick":95,"snare":100,"hat":80,"ohat":80,"ride":91,"crash":89,"tom":88}},"ewfd":{"songs":35,"bars":4185,"hit":{"kick":[0.287,0.394,0.109,0.513,0.035,0.208,0.099,0.307,0.218,0.136,0.063,0.543,0.076,0.204,0.046,0.096],"snare":[0.031,0.126,0.007,0.031,0.236,0.027,0.027,0.508,0.108,0.173,0.03,0.016,0.221,0.016,0.03,0.519],"hat":[0.303,0.698,0.26,0.703,0.309,0.695,0.244,0.692,0.311,0.649,0.238,0.703,0.312,0.698,0.223,0.658],"ohat":[0.001,0.004,0.001,0.021,0.001,0.015,0.003,0.022,0.002,0.038,0.003,0.02,0.002,0.007,0.016,0.041],"ride":[0.045,0.02,0.033,0.046,0.037,0.019,0.034,0.046,0.039,0.024,0.034,0.045,0.043,0.02,0.038,0.041],"crash":[0.031,0,0,0.002,0.002,0.021,0.001,0.005,0.004,0.005,0.001,0.043,0.002,0.002,0.002,0.005],"tom":[0.021,0.004,0.003,0.017,0.006,0.027,0.007,0.015,0.008,0.005,0.008,0.083,0.011,0.009,0.003,0.006]},"vel":{"kick":100,"snare":104,"hat":69,"ohat":70,"ride":62,"crash":90,"tom":86}},"jamirod":{"songs":54,"bars":5180,"hit":{"kick":[0.769,0.068,0.264,0.125,0.439,0.078,0.105,0.12,0.69,0.131,0.267,0.152,0.432,0.128,0.111,0.072],"snare":[0.118,0.064,0.021,0.029,0.722,0.036,0.071,0.108,0.102,0.198,0.067,0.054,0.686,0.042,0.101,0.154],"hat":[0.791,0.342,0.781,0.37,0.822,0.362,0.756,0.459,0.778,0.357,0.748,0.401,0.781,0.384,0.745,0.442],"ohat":[0.019,0.019,0.107,0.021,0.01,0.007,0.085,0.005,0.012,0.015,0.165,0.014,0.013,0.025,0.11,0.016],"ride":[0.032,0.024,0.003,0.002,0.029,0.024,0.002,0.002,0.029,0.024,0.002,0.003,0.029,0.03,0.005,0.005],"crash":[0.068,0,0.005,0,0.001,0.003,0,0.001,0.008,0.001,0.003,0.002,0.012,0.004,0.001,0.003],"tom":[0.003,0.001,0.103,0.003,0.001,0.003,0.002,0.055,0.002,0.002,0.018,0.003,0.012,0.007,0.007,0.006]},"vel":{"kick":103,"snare":98,"hat":87,"ohat":84,"ride":81,"crash":95,"tom":76}},"steelyd":{"songs":71,"bars":9897,"hit":{"kick":[0.812,0.004,0.04,0.135,0.047,0.021,0.236,0.153,0.565,0.006,0.355,0.127,0.035,0.028,0.305,0.144],"snare":[0.036,0.026,0.037,0.012,0.746,0.028,0.056,0.031,0.077,0.084,0.065,0.045,0.728,0.04,0.064,0.03],"hat":[0.66,0.065,0.335,0.178,0.66,0.103,0.321,0.193,0.688,0.076,0.333,0.198,0.655,0.066,0.312,0.181],"ohat":[0.024,0.007,0.017,0.033,0.032,0.001,0.017,0.05,0.03,0.001,0.025,0.007,0.032,0.002,0.035,0.016],"ride":[0.2,0.052,0.068,0.069,0.195,0.057,0.068,0.099,0.219,0.056,0.071,0.076,0.193,0.022,0.067,0.065],"crash":[0.126,0.007,0.003,0.003,0.009,0.002,0.013,0.003,0.012,0.002,0.005,0.004,0.004,0.002,0.022,0.007],"tom":[0.006,0.002,0.005,0.002,0.009,0.001,0.009,0.004,0.018,0.004,0.043,0.018,0.046,0.011,0.032,0.008]},"vel":{"kick":108,"snare":109,"hat":83,"ohat":84,"ride":87,"crash":97,"tom":103}},"wonderd":{"songs":50,"bars":5133,"hit":{"kick":[0.585,0.168,0.1,0.221,0.135,0.2,0.334,0.144,0.551,0.139,0.179,0.227,0.108,0.192,0.231,0.192],"snare":[0.083,0.11,0.028,0.038,0.568,0.021,0.028,0.197,0.081,0.124,0.086,0.052,0.562,0.055,0.054,0.202],"hat":[0.622,0.381,0.501,0.371,0.654,0.366,0.56,0.441,0.657,0.39,0.478,0.411,0.653,0.407,0.51,0.438],"ohat":[0.034,0.043,0.072,0.018,0.018,0.01,0.011,0.024,0.018,0.027,0.027,0.025,0.012,0.009,0.034,0.022],"ride":[0.047,0.047,0.056,0.041,0.055,0.045,0.048,0.042,0.052,0.038,0.056,0.037,0.048,0.047,0.047,0.047],"crash":[0.069,0.001,0.002,0.013,0.011,0.033,0.006,0.003,0.004,0.002,0.003,0.019,0.009,0.004,0.008,0.004],"tom":[0.004,0.007,0.008,0.008,0.004,0.001,0.006,0.008,0.011,0.011,0.023,0.007,0.029,0.026,0.046,0.021]},"vel":{"kick":104,"snare":106,"hat":82,"ohat":89,"ride":88,"crash":93,"tom":101}}},"keys":{"elton":{"songs":123,"bars":12330,"chord":[0.555,0.09,0.185,0.121,0.244,0.095,0.291,0.13,0.347,0.085,0.238,0.198,0.285,0.097,0.241,0.096],"low":[0.343,0.058,0.087,0.078,0.146,0.045,0.121,0.083,0.224,0.055,0.105,0.133,0.168,0.04,0.122,0.079],"size":3.16},"bjoel":{"songs":116,"bars":12025,"chord":[0.554,0.03,0.155,0.057,0.365,0.039,0.258,0.048,0.379,0.033,0.182,0.055,0.36,0.037,0.197,0.059],"low":[0.408,0.017,0.117,0.036,0.18,0.023,0.169,0.024,0.265,0.02,0.134,0.033,0.207,0.026,0.144,0.031],"size":3.13}},"jtd":{"bass":{"Ray Brown":{"songs":138,"perBeat":1.123,"skip":0.179,"swing":0.68,"lay":0.0},"Eddie Gomez":{"songs":133,"perBeat":1.081,"skip":0.217,"swing":0.655,"lay":0.0},"Marc Johnson":{"songs":70,"perBeat":0.944,"skip":0.169,"swing":0.645,"lay":0.014},"Gary Peacock":{"songs":64,"perBeat":1.059,"skip":0.178,"swing":0.667,"lay":0.0},"George Duvivier":{"songs":50,"perBeat":1.095,"skip":0.108,"swing":0.683,"lay":0.0},"Sam Jones":{"songs":50,"perBeat":1.11,"skip":0.174,"swing":0.699,"lay":0.0},"Israel Crosby":{"songs":46,"perBeat":1.022,"skip":0.144,"swing":0.692,"lay":0.0},"George Mraz":{"songs":43,"perBeat":1.143,"skip":0.217,"swing":0.681,"lay":0.0},"Paul Chambers":{"songs":36,"perBeat":1.062,"skip":0.101,"swing":0.706,"lay":0.0},"Al McKibbon":{"songs":36,"perBeat":0.99,"skip":0.04,"swing":0.647,"lay":0.0},"Chuck Israels":{"songs":32,"perBeat":1.017,"skip":0.125,"swing":0.63,"lay":0.0},"Ron Carter":{"songs":28,"perBeat":1.189,"skip":0.233,"swing":0.687,"lay":0.0},"Keter Betts":{"songs":24,"perBeat":1.04,"skip":0.144,"swing":0.685,"lay":0.0},"Niels-Henning Ørsted Pedersen":{"songs":23,"perBeat":1.255,"skip":0.271,"swing":0.706,"lay":0.031},"Avery Sharpe":{"songs":22,"perBeat":1.26,"skip":0.357,"swing":0.663,"lay":0.0},"Jesper Lundgaard":{"songs":21,"perBeat":1.049,"skip":0.138,"swing":0.693,"lay":0.0},"Ray Drummond":{"songs":19,"perBeat":1.163,"skip":0.208,"swing":0.697,"lay":0.022},"David Williams":{"songs":19,"perBeat":1.27,"skip":0.342,"swing":0.69,"lay":0.0},"Jamil Nasser":{"songs":18,"perBeat":1.017,"skip":0.164,"swing":0.66,"lay":0.0},"Peter Ind":{"songs":18,"perBeat":0.92,"skip":0.044,"swing":0.687,"lay":0.0},"Scott LaFaro":{"songs":17,"perBeat":1.018,"skip":0.109,"swing":0.66,"lay":0.0},"Dwayne Dolphin":{"songs":17,"perBeat":1.187,"skip":0.242,"swing":0.714,"lay":0.0},"Charlie Haden":{"songs":16,"perBeat":0.99,"skip":0.141,"swing":0.643,"lay":0.021},"Peter Washington":{"songs":16,"perBeat":1.125,"skip":0.181,"swing":0.678,"lay":0.036},"Niels-Henning Orsted Pedersen":{"songs":16,"perBeat":1.013,"skip":0.107,"swing":0.65,"lay":0.0},"Teddy Kotick":{"songs":15,"perBeat":1.017,"skip":0.089,"swing":0.656,"lay":0.0}},"drums":{"Ed Thigpen":{"songs":104,"perBeat":1.431,"skip":0.448,"swing":0.69,"lay":0.0},"Jack DeJohnette":{"songs":84,"perBeat":1.72,"skip":0.648,"swing":0.667,"lay":0.0},"Joe LaBarbera":{"songs":70,"perBeat":1.244,"skip":0.392,"swing":0.615,"lay":0.0},"Marty Morell":{"songs":65,"perBeat":1.649,"skip":0.621,"swing":0.655,"lay":0.0},"Paul Motian":{"songs":53,"perBeat":1.406,"skip":0.434,"swing":0.667,"lay":0.0},"Art Blakey":{"songs":49,"perBeat":1.459,"skip":0.482,"swing":0.656,"lay":0.0},"Jimmy Cobb":{"songs":49,"perBeat":1.436,"skip":0.464,"swing":0.679,"lay":0.0},"Vernell Fournier":{"songs":42,"perBeat":1.372,"skip":0.372,"swing":0.692,"lay":0.0},"Philly Joe Jones":{"songs":41,"perBeat":1.51,"skip":0.551,"swing":0.654,"lay":0.0},"Lewis Nash":{"songs":37,"perBeat":1.624,"skip":0.601,"swing":0.655,"lay":0.0},"Art Taylor":{"songs":36,"perBeat":1.559,"skip":0.539,"swing":0.655,"lay":-0.021},"Max Roach":{"songs":34,"perBeat":1.469,"skip":0.502,"swing":0.587,"lay":0.0},"Ben Riley":{"songs":26,"perBeat":1.666,"skip":0.643,"swing":0.672,"lay":0.0},"Billy Higgins":{"songs":25,"perBeat":1.791,"skip":0.711,"swing":0.633,"lay":0.0},"Elvin Jones":{"songs":23,"perBeat":1.721,"skip":0.641,"swing":0.64,"lay":0.0},"Louis Hayes":{"songs":22,"perBeat":1.642,"skip":0.608,"swing":0.645,"lay":0.0},"Larry Bunker":{"songs":19,"perBeat":1.711,"skip":0.672,"swing":0.655,"lay":0.0},"Al Foster":{"songs":18,"perBeat":1.64,"skip":0.572,"swing":0.642,"lay":0.0},"Idris Muhammad":{"songs":18,"perBeat":1.666,"skip":0.638,"swing":0.694,"lay":0.0},"Cecil Brooks III":{"songs":17,"perBeat":1.819,"skip":0.711,"swing":0.697,"lay":0.0},"Jackie Williams":{"songs":16,"perBeat":1.478,"skip":0.462,"swing":0.65,"lay":0.0},"Roy Haynes":{"songs":15,"perBeat":1.594,"skip":0.584,"swing":0.565,"lay":0.0},"Bobby Durham":{"songs":15,"perBeat":1.715,"skip":0.667,"swing":0.679,"lay":0.0}}}};
+var RV_JTD = {"bass": {"rbrown": "Ray Brown", "rcarter": "Ron Carter", "pchambers": "Paul Chambers", "egomez": "Eddie Gomez", "nhop": "Niels-Henning Ørsted Pedersen", "sjones": "Sam Jones", "mjohnson": "Marc Johnson", "peacock": "Gary Peacock", "duvivier": "George Duvivier", "crosby": "Israel Crosby", "mraz": "George Mraz", "mckibbon": "Al McKibbon", "israels": "Chuck Israels", "betts": "Keter Betts", "sharpe": "Avery Sharpe", "lundgaard": "Jesper Lundgaard"}, "drums": {"dejohnette": "Jack DeJohnette", "phillyjoe": "Philly Joe Jones", "blakey": "Art Blakey", "jcobb": "Jimmy Cobb", "roach": "Max Roach", "thigpen": "Ed Thigpen", "higgins": "Billy Higgins", "motian": "Paul Motian", "labarbera": "Joe LaBarbera", "morell": "Marty Morell", "fournier": "Vernell Fournier", "nash": "Lewis Nash", "ataylor": "Art Taylor", "briley": "Ben Riley", "elvin": "Elvin Jones", "hayes": "Louis Hayes"}};   /* Jazz Trio Database の奏者名（打点の密度・ハネの位置・前後だけを使う） */
+function rhythmVoices(song, opt) {
+  var bv = BASS_VOICES[opt.bassVoice] ? opt.bassVoice : null, dv = DRUM_VOICES[opt.drumVoice] ? opt.drumVoice : null, note = [];
+  var kv = KEY_VOICES[opt.keyVoice] ? opt.keyVoice : null;
+  if (!bv && !dv && !kv) return song;
+  song.opt.bassVoice = bv || undefined; song.opt.drumVoice = dv || undefined; song.opt.keyVoice = kv || undefined;
+  if (song.beats !== 4) { if (song.explain && song.explain.push) song.explain.push("【ベース・ドラムの語法】4拍子ではないので、曲種のままです。"); return song; }
+  var seed = (opt.seed | 0) || 1, h = function (a, b) { return mvHash(seed + a * 131, b + 7); };
+  var tempo = opt.tempo || 120, abs = absChords(song), total = song.totalBeats, nBar = Math.ceil(total / 4);
+  var chordOf = function (t) { var c = null, i; for (i = 0; i < abs.length; i++) { if (abs[i].t <= t + 0.01) c = abs[i]; else break; } return c || abs[0] || { root: (opt.tonic || 0), q: "" }; };
+  var secOf = function (t) { var k = 0, i; for (i = 0; i < (song.sections || []).length; i++) if (song.sections[i].at <= t + 0.01) k = i; return k; };
+  var had = function (st) { var m = {}; st.notes.forEach(function (n) { m[Math.floor((n.t + 0.12) / 4)] = 1; }); return m; };
+  var tones = function (q) { var s = String(q || ""), m = /^(m(?!aj)|min|-|dim|o|ø)/.test(s), dim = /^(dim|o|ø)|b5/.test(s), maj7 = /maj|M7|Δ/.test(s); return { third: m ? 3 : 4, fifth: dim ? 6 : 7, sev: maj7 ? 11 : (/^(dim|o)7/.test(s) ? 9 : 10) }; };
+  var rootLo = function (pc) { var p = 36 + (pc % 12); return p > 42 ? p - 12 : p; };
+  var pick = function (w, r) { var s = 0, i; for (i = 0; i < w.length; i++) s += w[i]; r *= s; for (i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0) return i; } return 0; };
+  var top = function (p, n, salt) { return p.map(function (x, i) { return [x * (0.6 + 0.8 * h(salt, i)), i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, n).map(function (x) { return x[1]; }).sort(function (a, b) { return a - b; }); };
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+  song.stems.forEach(function (st) {
+    var out = [], use, b, i;
+    if (bv && st.id === "bass") {
+      use = had(st); var D = bv === "walking" || RV_JTD.bass[bv] ? null : RV_DATA.bass[bv], F = RV_JTD.bass[bv] ? RV_DATA.jtd.bass[RV_JTD.bass[bv]] : { skip: 0, swing: 0.66, lay: 0 };
+      for (b = 0; b < nBar; b++) {
+        if (!use[b]) continue;
+        var t0 = b * 4, sc = secOf(t0), vari = b % 4 === 3 ? 1000 + b : sc;
+        if (!D) {                                                           /* ウォーキング：1拍目は根音、2・3拍目はコードの音、4拍目は次の根音へ半音で */
+          for (i = 0; i < 4; i++) {
+            var c = chordOf(t0 + i), T = tones(c.q), r = rootLo(c.root), nx = rootLo(chordOf(t0 + 4).root), p = i === 0 ? r : r + [2, T.third, T.fifth, T.sev - 12, 12][Math.floor(h(b, i) * 5)];
+            if (i === 3) p = nx + (h(b, 9) < 0.5 ? 1 : -1);
+            var sk = h(b * 7 + i, 13) < F.skip;                             /* はねた音を足す割合と位置は奏者ごと */
+            out.push({ t: t0 + i + F.lay, d: sk ? F.swing - 0.04 : 0.92, p: Math.max(28, Math.min(55, p)), v: i % 2 ? 84 : 94 });
+            if (sk) out.push({ t: t0 + i + F.swing + F.lay, d: 0.96 - F.swing, p: Math.max(28, Math.min(55, p)), v: 62 });
+          }
+          continue;
+        }
+        var n = Math.max(2, Math.min(tempo > 170 ? 8 : 12, Math.round(sum(D.on)))), slots = top(D.on, n, vari);
+        if (tempo > 170) slots = slots.filter(function (s, k) { return s % 2 === 0 || k === 0; });
+        if (slots[0] !== 0) slots.unshift(0);
+        for (i = 0; i < slots.length; i++) {
+          var s0 = slots[i], at = t0 + s0 / 4, ch = chordOf(at), Q = tones(ch.q), head = s0 % 4 === 0;
+          var iv = s0 === 0 ? 0 : pick(head ? D.head : D.off, h(vari * 17 + s0, 3));
+          if (iv === 3 || iv === 4) iv = Q.third; else if (iv === 6 || iv === 7 || iv === 8) iv = Q.fifth; else if (iv === 10 || iv === 11) iv = Q.sev; else if (iv === 9) iv = head ? Q.fifth : 9; else if (iv === 1 || iv === 2 || iv === 5) iv = head ? 0 : (iv === 1 ? 2 : iv);
+          var pp = rootLo(ch.root) + iv; if (s0 && h(vari * 23 + s0, 5) < D.oct) pp += 12;
+          var gap = ((i + 1 < slots.length ? slots[i + 1] : 16) - s0) / 4;
+          out.push({ t: at, d: Math.max(0.12, Math.min(2, gap * D.legato)), p: Math.max(28, Math.min(55, pp)), v: head ? 98 : 84 });
+        }
+      }
+      st.notes = out; st.extra = []; st.jp = "ベース（" + BASS_VOICES[bv].replace(/（.*$/, "") + "）"; note.push("ベース＝" + BASS_VOICES[bv]);
+    } else if (kv && st.id === "comp") {                                  /* 鍵盤の伴奏：和音と低音を打つ位置は資料の割合、音はコードから */
+      use = had(st); var K = RV_DATA.keys[kv], prev = 64;
+      for (b = 0; b < nBar; b++) {
+        if (!use[b]) continue;
+        var k0 = b * 4, ks = secOf(k0), kvar = b % 4 === 3 ? 2000 + b : ks;
+        var cs = top(K.chord, Math.max(2, Math.min(tempo > 150 ? 6 : 10, Math.round(sum(K.chord)))), kvar + 300), ls = top(K.low, Math.max(1, Math.min(4, Math.round(sum(K.low)))), kvar + 400);
+        if (ls.indexOf(0) < 0) ls.unshift(0);
+        cs.forEach(function (s0, k) {
+          var ch = chordOf(k0 + s0 / 4), Q = tones(ch.q), pcs = [ch.root % 12, (ch.root + Q.third) % 12, (ch.root + Q.fifth) % 12];
+          if (/7|9|13/.test(String(ch.q || ""))) pcs.push((ch.root + Q.sev) % 12);
+          var ps = pcs.slice(0, Math.max(3, Math.round(K.size))).map(function (pc) { var p = 48 + pc; while (p < prev - 7) p += 12; while (p > prev + 6) p -= 12; return Math.max(52, Math.min(79, p)); });
+          var gap = ((k + 1 < cs.length ? cs[k + 1] : 16) - s0) / 4;
+          ps.forEach(function (p) { out.push({ t: k0 + s0 / 4, d: Math.max(0.2, Math.min(1.5, gap * 0.9)), p: p, v: s0 % 8 === 0 ? 84 : 70 }); });
+        });
+        ls.forEach(function (s0) { var ch = chordOf(k0 + s0 / 4), p = rootLo(ch.root) + 12; out.push({ t: k0 + s0 / 4, d: 0.7, p: s0 % 8 === 4 ? p + tones(ch.q).fifth - 12 : p, v: 76 }); });
+        prev = 64;
+      }
+      out.sort(function (x, y) { return x.t - y.t || x.p - y.p; });
+      st.notes = out; st.extra = []; st.prog = 0; st.name = "Piano"; st.jp = "ピアノ伴奏（" + KEY_VOICES[kv] + "）"; note.push("鍵盤の伴奏＝" + KEY_VOICES[kv]);
+    } else if (dv && st.id === "drums") {
+      use = had(st); var M = dv === "jazz4" || RV_JTD.drums[dv] ? null : RV_DATA.drums[dv], prevSec = -1, G = RV_JTD.drums[dv] ? RV_DATA.jtd.drums[RV_JTD.drums[dv]] : { perBeat: 1.45, swing: 0.667 }, sw = G.swing, busy = Math.max(0.05, (G.perBeat - 1.1) * 0.4);
+      var hit = function (t, p, v) { out.push({ t: t, d: 0.2, p: p, v: Math.max(30, Math.min(120, Math.round(v))) }); };
+      for (b = 0; b < nBar; b++) {
+        if (!use[b]) { prevSec = -1; continue; }
+        var a0 = b * 4, se = secOf(a0), first = se !== prevSec, fill = b % 8 === 7; prevSec = se;
+        if (first && b) hit(a0, 49, 100);
+        if (!M) {                                                           /* ジャズの4ビート：ライド、2・4拍のハイハット、軽いスネアの合いの手 */
+          [0, 1, 1 + sw, 2, 3, 3 + sw].forEach(function (x) { hit(a0 + x, 51, x === 1 || x === 3 ? 88 : 74); });
+          hit(a0 + 1, 44, 72); hit(a0 + 3, 44, 72);
+          for (i = 0; i < 4; i++) { if (h(b * 5 + i, 11) < busy) hit(a0 + i + sw, 38, 45 + 20 * h(b, i)); if (h(b * 3 + i, 19) < busy * 0.35) hit(a0 + i + sw, 36, 58); hit(a0 + i, 36, 34); }
+          if (fill) [3, 3 + 1 / 3, 3 + 2 / 3].forEach(function (x, k) { hit(a0 + x, k === 2 ? 45 : 38, 70 + 8 * k); });
+          continue;
+        }
+        var H = M.hit, V = M.vel, half = fill ? 8 : 16, solo = (song.sections[se] || {}).kind === "solo";
+        top(H.kick, Math.max(2, Math.round(sum(H.kick))), se).forEach(function (s) { if (s < half) hit(a0 + s / 4, 36, V.kick); });
+        var sn = top(H.snare, Math.max(2, Math.round(sum(H.snare))), se + 50); [4, 12].forEach(function (s) { if (sn.indexOf(s) < 0 && H.snare[s] > 0.3) sn.push(s); });
+        sn.forEach(function (s) { if (s < half) hit(a0 + s / 4, 38, V.snare * (s === 4 || s === 12 ? 1 : 0.7)); });
+        var step = sum(H.hat) >= 6.5 && tempo <= 135 ? 1 : 2, cym = solo && sum(H.ride) >= 1 ? 51 : 42;
+        for (i = 0; i < half; i += step) hit(a0 + i / 4, cym, (cym === 51 ? V.ride : V.hat) * (i % 4 === 0 ? 1 : (i % 2 === 0 ? 0.85 : 0.65)));
+        if (H.ohat[14] > 0.08 && b % 2 === 1 && !fill) hit(a0 + 3.5, 46, V.ohat);
+        if (fill) for (i = 8; i < 16; i += (tempo > 150 ? 2 : 1)) hit(a0 + i / 4, i < 12 ? 38 : (i < 14 ? 47 : 43), V.tom * (0.75 + 0.02 * i));
+      }
+      out.sort(function (x, y) { return x.t - y.t || x.p - y.p; });
+      st.notes = out; st.extra = []; st.jp = "ドラム（" + DRUM_VOICES[dv].replace(/（.*$/, "") + "）"; note.push("ドラム＝" + DRUM_VOICES[dv]);
+    }
+  });
+  if (song.explain && song.explain.push) song.explain.push(note.length ? "【ベース・ドラムの語法】" + note.join("／") + "（打ち込みMIDIや Jazz Trio Database を集計した傾向。本人の演奏の再現ではありません）。" : "【ベース・ドラムの語法】この曲種にはベース・ドラムのパートが無いので、使いません。");
+  return song;
+}
+/* 語法ごとの差をはっきりさせる（2026-12-22）：[1拍の音数, 休みの割合%, 句の音数, 音の長さ（拍）]。資料の値に合わせて、ソロの音を間引く／足す・句の切れ目に休みを入れる・つなぎ方を変える */
+var VOICE_SHAPE = {"shorter":[1.41,21.2,10.9,0.34],"brecker":[2.06,13.4,23.1,0.33],"dexter":[1.8,14.8,12.8,0.33],"getz":[1.79,14.5,15.2,0.32],"desmond":[1.1,17.3,12.0,0.46],"henderson":[1.69,17.9,15.6,0.33],"hawkins":[2.14,12.0,16.2,0.29],"lester":[1.3,12.3,15.9,0.44],"cannonball":[1.73,12.1,15.1,0.32],"brownie":[1.71,13.7,14.6,0.36],"chet":[1.3,14.0,16.1,0.43],"hubbard":[1.83,18.1,14.9,0.27],"dizzy":[1.63,17.3,20.2,0.34],"armstrong":[1.42,12.8,10.7,0.39],"wynton":[1.26,12.2,29.4,0.42],"jjjohnson":[1.35,20.2,13.9,0.37],"goodman":[1.25,8.5,19.5,0.46],"miltj":[2.15,4.4,24.1,0.34],"evans":[1.9,9.8,13.5,0.61],"peterson":[2.32,7.2,18.7,0.3],"budpowell":[1.75,17.8,9.5,0.39],"jarrett":[1.83,15.4,10.7,0.5],"jamal":[1.79,22.9,4.2,0.37],"flanagan":[1.82,12.7,10.9,0.42],"hankjones":[1.88,10.0,11.9,0.41],"barron":[2.29,8.5,17.8,0.37],"walton":[1.75,15.9,7.4,0.36],"kennydrew":[1.95,10.1,16.2,0.38],"mance":[2.39,9.1,20.5,0.39],"hawes":[1.93,12.9,10.0,0.3],"kelly":[1.85,12.4,10.2,0.32],"timmons":[1.9,12.1,13.0,0.4],"hicks":[2.23,5.1,18.8,0.53],"nichols":[1.4,27.5,5.1,0.39]};
+function shapeVoice(song, v, opt) {
+  var P = VOICE_SHAPE[v], seed = (opt.seed | 0) || 1, npb = P[0], rest = P[1], phr = P[2], len = P[3];
+  var f = Math.max(0.65, Math.min(1.4, Math.pow(npb / 1.65, 1.6))), gap = Math.max(0.4, Math.min(2.0, (rest - 4) / 7)), leg = Math.max(0.42, Math.min(1.0, len * npb * 1.15));
+  song.stems.forEach(function (st) {
+    if (st.id !== "solo" || !st.notes.length) return;
+    var U = [];                                                             /* 同時に鳴る音は1まとまり */
+    st.notes.slice().sort(function (a, b) { return a.t - b.t || b.p - a.p; }).forEach(function (n) { var u = U[U.length - 1]; if (u && n.t - u.t < 0.04) u.n.push(n); else U.push({ t: n.t, n: [n] }); });
+    var h = function (i, s) { return mvHash(seed + s, i + 3); };
+    var ORIG = U.slice();
+    if (f < 1) {                                                            /* 間引く：裏の細かい音から。拍の頭は残す */
+      var drop = Math.round(U.length * (1 - f)), rank = U.map(function (u, i) { var x = ((u.t % 1) + 1) % 1; return [(x < 0.05 || x > 0.95 ? 3 : (Math.abs(x - 0.5) < 0.2 ? 1 : 0)) + h(i, 1) * 1.5, i]; }).sort(function (a, b) { return a[0] - b[0]; }), gone = {};
+      rank.slice(0, drop).forEach(function (r) { gone[r[1]] = 1; }); U = U.filter(function (u, i) { return !gone[i]; });
+    } else if (f > 1) {                                                     /* 足す：間の空いた所へ、次の音へ半音で入る音 */
+      var add = Math.round(U.length * (f - 1)), wide = U.map(function (u, i) { return [i + 1 < U.length ? U[i + 1].t - u.t : 0, i]; }).filter(function (x) { return x[0] >= 0.45 && x[0] <= 2; }).sort(function (a, b) { return b[0] - a[0] || h(a[1], 2) - h(b[1], 2); }).slice(0, add), ins = [];
+      wide.forEach(function (x) { var i = x[1], u = U[i], nx = U[i + 1], m = Object.assign({}, nx.n[0]); m.t = u.t + x[0] / 2; m.d = x[0] / 2; m.p = nx.n[0].p + (nx.n[0].p > u.n[0].p ? -1 : 1); m.v = Math.max(30, (m.v || 80) - 10); ins.push({ t: m.t, n: [m] }); });
+      U = U.concat(ins).sort(function (a, b) { return a.t - b.t; });
+    }
+    var out = [], cnt = 0, until = -1, k = 0;                                /* 句の切れ目に休み */
+    U.forEach(function (u, i) {
+      if (u.t < until) return;
+      out.push(u); cnt++;
+      if (cnt >= Math.max(3, Math.round(phr * (0.7 + 0.6 * h(k, 5))))) { until = u.t + 0.5 + gap; cnt = 0; k++; }
+    });
+    for (var j = 0; j + 1 < out.length; j++) {                              /* 間が空きすぎないように：間の多い奏者の個性は残しつつ、3.5拍を超える所は元の音を戻す */
+      if (out[j + 1].t - out[j].t <= 3.5) continue;
+      var back = ORIG.filter(function (u) { return u.t >= out[j].t + 1.2 && u.t <= out[j + 1].t - 0.4; })[0];
+      if (back) out.splice(j + 1, 0, back);
+    }
+    var notes = [];
+    out.forEach(function (u, i) {
+      var io = i + 1 < out.length ? out[i + 1].t - u.t : 1;
+      u.n.forEach(function (n) { var m = Object.assign({}, n); m.d = io <= 2 ? Math.max(0.08, io * leg) : Math.max(0.1, Math.min(n.d, 1.5)); notes.push(m); });
+    });
+    st.notes = notes;
+  });
+  if (song.explain && song.explain.push) song.explain.push("【語法の特徴】音数・間・句の長さ・つなぎ方を、資料の傾向に合わせて整えました。");
+  return song;
+}
 function generate(opt) {
+  if (opt && VOICE_SHAPE[opt.voice] && !opt._shaped && !(opt.ensemble && opt.ensemble.players && opt.ensemble.players.length >= 2)) { var so = Object.assign({}, opt); so._shaped = 1; var sg = shapeVoice(generate(so), opt.voice, opt); if (sg.opt) delete sg.opt._shaped; return sg; }
+  if (opt && (opt.bassVoice || opt.drumVoice || opt.keyVoice)) { var ro = Object.assign({}, opt); delete ro.bassVoice; delete ro.drumVoice; delete ro.keyVoice; return rhythmVoices(generate(ro), opt); }
   if (opt && (opt.style === "latinodd" || opt.style === "brazilodd")) { var o3 = Object.assign({}, opt, { style: "odd" }); if (!o3.voice || o3.voice === "auto") o3.voice = opt.style === "latinodd" ? "corea" : "jobim"; return oddPercPost(generate(o3), opt, opt.style === "latinodd" ? "latin" : "brazil"); }
   if (opt && opt.style === "israeli") { var o2 = Object.assign({}, opt, { style: "odd" }); if (!o2.voice || o2.voice === "auto") o2.voice = "arabic"; return israeliPost(generate(o2), opt); }
   if (opt && opt.style === "oddmetal") { opt = Object.assign({}, opt, { style: "djent", oddMetal: true }); }
@@ -28607,13 +28759,20 @@ VOICE_PROFILE.parker = { reg: 2, span: 1.25, dens: 1.45, leg: 0.78, stac: 0.60, 
 VOICE_PROFILE.hancock = { reg: 1, span: 1.15, dens: 0.85, leg: 0.66, stac: 0.60, ahead: 0.000, rest: 1.6, phr: [2, 3, 4], slide: 0.04, vib: 0.2, land: "nine", sc: "modal", start: [0, 0.5, 0.75], rep: 0.22, bend: 0, nps: 9 };
 /* evh：和音の音 69%・3 度 21%・4〜5 度 14%・句 36 音（リフの反復）・平均の高さ 76 */
 VOICE_PROFILE.evh = { reg: 3, span: 1.30, dens: 1.20, leg: 0.70, stac: 0.60, ahead: -0.006, rest: 1.1, phr: [4, 6, 8], slide: 0.25, vib: 1.4, land: "root", sc: "blues", start: [0, 0.5], rep: 0.30, bend: 1.6, nps: 12 };
+VOICES.clapton = { label: "エリック・クラプトン風（ブルース・ロック：長いベンドとビブラート、ペンタの歌う句、跳躍）", nps: 8 };
+VOICES.santana = { label: "カルロス・サンタナ風（ラテン・ロック：伸びる単音、順次の歌う句、大きな間、ドリアとペンタ）", nps: 7 };
+VOICES.knopfler = { label: "マーク・ノップラー風（指弾きの短い句：間が多く、同音の反復と短い句、クリーンな歌）", nps: 8 };
+/* 2026-12-21 midis101 のバンド別集計（_band_profiles.json）に合わせた */
+VOICE_PROFILE.clapton = { reg: 2, span: 1.15, dens: 0.85, leg: 0.70, stac: 0.50, ahead: -0.008, rest: 1.1, phr: [2, 4, 4], slide: 0.20, vib: 1.8, land: "root", sc: "blues", start: [0, 0.5], rep: 0.0, bend: 1.9, nps: 8 };
+VOICE_PROFILE.santana = { reg: 2, span: 1.00, dens: 0.8, leg: 0.80, stac: 0.45, ahead: -0.006, rest: 2.7, phr: [2, 4, 4], slide: 0.25, vib: 1.6, land: "root", sc: "dorian", start: [0, 0.5, 1], rep: 0.04, bend: 1.2, nps: 7 };
+VOICE_PROFILE.knopfler = { reg: 2, span: 0.95, dens: 0.85, leg: 0.55, stac: 0.55, ahead: -0.004, rest: 3.0, phr: [2, 2, 4], slide: 0.08, vib: 0.7, land: "third", sc: "blues", start: [0, 0.5, 1], rep: 0.28, bend: 0.6, nps: 8 };
 /* mj：16 分の格子 1111 が 35%・1011 が 14%・同音 18%・和音の音 62%（短いフックを 16 分で繰り返す） */
 VOICE_PROFILE.mj = { reg: 1, span: 1.00, dens: 0.8, leg: 0.45, stac: 0.80, ahead: 0.000, rest: 2.2, phr: [2, 2, 4], slide: 0.12, vib: 0.6, land: "root", sc: "blues", start: [0.25, 0.5, 0], rep: 0.38, bend: 0.4, nps: 9 };
 (function () {
   function pool(st, arr) { VOICE_POOL[st] = (VOICE_POOL[st] || []).concat(arr); }
   pool("bebop", ["parker", "parker"]); pool("modern", ["hancock"]); pool("fu_funk", ["hancock", "hancock", "mj", "jbrown", "wonder"]);
-  pool("arena", ["evh"]); pool("rk_hard", ["evh", "evh", "page", "zakk"]);
-  if (typeof VOICE_GRP !== "undefined") { VOICE_GRP.parker = "jazz"; VOICE_GRP.hancock = "fus"; VOICE_GRP.evh = "rock"; VOICE_GRP.mj = "rock"; }
+  pool("arena", ["evh", "clapton", "santana", "knopfler"]); pool("rk_hard", ["evh", "evh", "page", "zakk"]);
+  if (typeof VOICE_GRP !== "undefined") { VOICE_GRP.parker = "jazz"; VOICE_GRP.hancock = "fus"; VOICE_GRP.evh = "rock"; VOICE_GRP.mj = "rock"; VOICE_GRP.clapton = "rock"; VOICE_GRP.santana = "rock"; VOICE_GRP.knopfler = "rock"; }
 })();
 /* ==== 語法の手（2026-12-01）：ジョン・スコフィールド／ハービー・ハンコック／マッコイ・タイナーの採譜の分析（拍ごとの音階・手の名前）を、アドリブの規則にした ====
    資料：Desktop\サウンドクリニック の 6 本（The Nag・Techno／One Finger Snap・Autumn Leaves・New York Minute／Hymn Song・The Greeting）。採譜の音そのものは写さず、「どの和音の上で、どの音階・どの形を、何拍使うか」だけを規則にする。
@@ -28625,6 +28784,78 @@ VOICE_PROFILE.mj = { reg: 1, span: 1.00, dens: 0.8, leg: 0.45, stac: 0.80, ahead
      全音上（E7(2) over D）・半音下（Fm7(4) over B）のずらしを少しだけ。
    ほかのジャズ〜フュージョンの曲種にも、少なめの割合で同じ手を混ぜる（スウィング系は「内側」の手だけ）。opt.lexVary === false で切れる。 */
 VOICES.jsco = { label: "ジョン・スコフィールド風（ブルースのトーナル・センター：拍ごとに音階を替える・コンデミ／アルタード／スパニッシュ・半音と短3度のずらし・sus4 の分散）", nps: 13 };
+/* ジャズ・ピアノの語法（2026-12-22）：Jazz Trio Database（MIT）の自動採譜から旋律線の傾向を集計（tools/analyze_jtd_piano.py→jtd_piano.json） */
+VOICES.evans = { label: "ビル・エヴァンス風（高めの音域・歌うレガート・半音を含む長い句）", nps: 11 };
+VOICE_PROFILE.evans = { reg: 3, span: 1.15, dens: 1.15, leg: 0.85, stac: 0.35, ahead: 0.004, rest: 0.7, phr: [6, 8, 8], slide: 0.0, vib: 0.0, land: "nine", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.07, bend: 0, nps: 11 };
+VOICES.peterson = { label: "オスカー・ピーターソン風（切れのよい速い8分・16分、休みの少ない長い句）", nps: 14 };
+VOICE_PROFILE.peterson = { reg: 2, span: 1.25, dens: 1.50, leg: 0.55, stac: 0.75, ahead: -0.008, rest: 0.3, phr: [8, 8, 8], slide: 0.03, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1], rep: 0.07, bend: 0, nps: 14 };
+VOICES.budpowell = { label: "バド・パウエル風（ビバップ：半音の多い単音の線、句の切れ目がはっきり）", nps: 12 };
+VOICE_PROFILE.budpowell = { reg: 2, span: 1.15, dens: 1.25, leg: 0.60, stac: 0.65, ahead: -0.006, rest: 1.2, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.07, bend: 0, nps: 12 };
+VOICES.jarrett = { label: "キース・ジャレット風（順次進行で歌う線、間をとる）", nps: 11 };
+VOICE_PROFILE.jarrett = { reg: 2, span: 1.00, dens: 1.15, leg: 0.75, stac: 0.45, ahead: 0.002, rest: 1.1, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0, 0.5, 1.5], rep: 0.08, bend: 0, nps: 11 };
+VOICES.jamal = { label: "アーマッド・ジャマル風（大きな間と短い句、高い音域）", nps: 9 };
+VOICE_PROFILE.jamal = { reg: 3, span: 1.30, dens: 1.00, leg: 0.55, stac: 0.60, ahead: 0.0, rest: 1.7, phr: [2, 3, 4], slide: 0.0, vib: 0.0, land: "root", sc: "bebop", start: [0, 0.5, 1], rep: 0.09, bend: 0, nps: 9 };
+if (typeof VOICE_GRP !== "undefined") { VOICE_GRP.evans = VOICE_GRP.peterson = VOICE_GRP.budpowell = VOICE_GRP.jarrett = VOICE_GRP.jamal = "jazz"; }
+/* ホーン等の語法（2026-12-22）：Weimar Jazz Database（ODbL・人手の採譜）から傾向を集計（tools/add_wjd_voices.py） */
+VOICES.shorter = { label: "ウェイン・ショーター風（サックス・音数は少なめ・よくつながる）", nps: 9 };
+VOICE_PROFILE.shorter = { reg: 2, span: 1.15, dens: 0.97, leg: 0.40, stac: 0.60, ahead: 0.0, rest: 0.5, phr: [4, 6, 8], slide: 0.04, vib: 0.3, land: "nine", sc: "modal", start: [0.5, 0, 1.5], rep: 0.05, bend: 0, nps: 9 };
+VOICES.brecker = { label: "マイケル・ブレッカー風（サックス・音数が多い・よくつながる）", nps: 14 };
+VOICE_PROFILE.brecker = { reg: 2, span: 1.15, dens: 1.42, leg: 0.55, stac: 0.45, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "nine", sc: "modal", start: [0.5, 0, 1.5], rep: 0.03, bend: 0, nps: 14 };
+VOICES.dexter = { label: "デクスター・ゴードン風（サックス・中くらいの音数・よくつながる）", nps: 12 };
+VOICE_PROFILE.dexter = { reg: 2, span: 1.15, dens: 1.25, leg: 0.48, stac: 0.52, ahead: 0.0, rest: 0.4, phr: [4, 6, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.06, bend: 0, nps: 12 };
+VOICES.getz = { label: "スタン・ゲッツ風（サックス・中くらいの音数・よくつながる）", nps: 12 };
+VOICE_PROFILE.getz = { reg: 2, span: 1.15, dens: 1.24, leg: 0.45, stac: 0.55, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.8, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.05, bend: 0, nps: 12 };
+VOICES.desmond = { label: "ポール・デスモンド風（サックス・音数は少なめ・よくつながる）", nps: 7 };
+VOICE_PROFILE.desmond = { reg: 2, span: 1.15, dens: 0.76, leg: 0.40, stac: 0.60, ahead: 0.0, rest: 0.4, phr: [4, 6, 8], slide: 0.04, vib: 0.3, land: "nine", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.09, bend: 0, nps: 7 };
+VOICES.henderson = { label: "ジョー・ヘンダーソン風（サックス・中くらいの音数・よくつながる）", nps: 11 };
+VOICE_PROFILE.henderson = { reg: 2, span: 1.15, dens: 1.17, leg: 0.45, stac: 0.55, ahead: 0.0, rest: 0.4, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "nine", sc: "modal", start: [0.5, 0, 1.5], rep: 0.03, bend: 0, nps: 11 };
+VOICES.hawkins = { label: "コールマン・ホーキンス風（サックス・音数が多い・よくつながる）", nps: 14 };
+VOICE_PROFILE.hawkins = { reg: 2, span: 1.15, dens: 1.48, leg: 0.49, stac: 0.51, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.8, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.02, bend: 0, nps: 14 };
+VOICES.lester = { label: "レスター・ヤング風（サックス・音数は少なめ・よくつながる）", nps: 9 };
+VOICE_PROFILE.lester = { reg: 2, span: 1.15, dens: 0.90, leg: 0.46, stac: 0.54, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.05, bend: 0, nps: 9 };
+VOICES.cannonball = { label: "キャノンボール・アダレイ風（サックス・中くらいの音数・よくつながる）", nps: 12 };
+VOICE_PROFILE.cannonball = { reg: 2, span: 1.15, dens: 1.20, leg: 0.44, stac: 0.56, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.04, bend: 0, nps: 12 };
+VOICES.brownie = { label: "クリフォード・ブラウン風（トランペット・中くらいの音数・よくつながる）", nps: 11 };
+VOICE_PROFILE.brownie = { reg: 2, span: 1.15, dens: 1.18, leg: 0.49, stac: 0.51, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.04, bend: 0, nps: 11 };
+VOICES.chet = { label: "チェット・ベイカー風（トランペット・音数は少なめ・よくつながる）", nps: 9 };
+VOICE_PROFILE.chet = { reg: 2, span: 1.15, dens: 0.90, leg: 0.45, stac: 0.55, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.8, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.05, bend: 0, nps: 9 };
+VOICES.hubbard = { label: "フレディ・ハバード風（トランペット・中くらいの音数・よくつながる）", nps: 12 };
+VOICE_PROFILE.hubbard = { reg: 2, span: 1.15, dens: 1.26, leg: 0.40, stac: 0.60, ahead: 0.0, rest: 0.4, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "nine", sc: "modal", start: [0.5, 0, 1.5], rep: 0.07, bend: 0, nps: 12 };
+VOICES.dizzy = { label: "ディジー・ガレスピー風（トランペット・中くらいの音数・よくつながる）", nps: 11 };
+VOICE_PROFILE.dizzy = { reg: 2, span: 1.15, dens: 1.12, leg: 0.44, stac: 0.56, ahead: 0.0, rest: 0.4, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.04, bend: 0, nps: 11 };
+VOICES.armstrong = { label: "ルイ・アームストロング風（トランペット・音数は少なめ・よくつながる）", nps: 9 };
+VOICE_PROFILE.armstrong = { reg: 2, span: 1.15, dens: 0.98, leg: 0.44, stac: 0.56, ahead: 0.0, rest: 0.3, phr: [4, 6, 8], slide: 0.04, vib: 0.8, land: "root", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.14, bend: 0, nps: 9 };
+VOICES.wynton = { label: "ウィントン・マルサリス風（トランペット・音数は少なめ・よくつながる）", nps: 8 };
+VOICE_PROFILE.wynton = { reg: 2, span: 1.15, dens: 0.87, leg: 0.43, stac: 0.57, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "nine", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.05, bend: 0, nps: 8 };
+VOICES.jjjohnson = { label: "J.J.ジョンソン風（トロンボーン・音数は少なめ・よくつながる）", nps: 9 };
+VOICE_PROFILE.jjjohnson = { reg: 2, span: 1.15, dens: 0.93, leg: 0.40, stac: 0.60, ahead: 0.0, rest: 0.5, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.09, bend: 0, nps: 9 };
+VOICES.goodman = { label: "ベニー・グッドマン風（クラリネット・音数は少なめ・よくつながる）", nps: 8 };
+VOICE_PROFILE.goodman = { reg: 2, span: 1.15, dens: 0.87, leg: 0.46, stac: 0.54, ahead: 0.0, rest: 0.2, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "root", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.04, bend: 0, nps: 8 };
+VOICES.miltj = { label: "ミルト・ジャクソン風（ヴィブラフォン・音数が多い・よくつながる）", nps: 14 };
+VOICE_PROFILE.miltj = { reg: 2, span: 1.15, dens: 1.49, leg: 0.59, stac: 0.41, ahead: 0.0, rest: 0.2, phr: [6, 8, 8], slide: 0.04, vib: 0.3, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.04, bend: 0, nps: 14 };
+VOICES.flanagan = { label: "トミー・フラナガン風（ピアノ・なめらか）", nps: 11 };
+VOICE_PROFILE.flanagan = { reg: 2, span: 1.15, dens: 1.19, leg: 0.58, stac: 0.42, ahead: 0.0, rest: 1.0, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.08, bend: 0, nps: 11 };
+VOICES.hankjones = { label: "ハンク・ジョーンズ風（ピアノ・なめらか）", nps: 11 };
+VOICE_PROFILE.hankjones = { reg: 2, span: 1.15, dens: 1.22, leg: 0.57, stac: 0.43, ahead: 0.0, rest: 0.6, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.09, bend: 0, nps: 11 };
+VOICES.barron = { label: "ケニー・バロン風（ピアノ・切れよく詰める）", nps: 13 };
+VOICE_PROFILE.barron = { reg: 2, span: 1.15, dens: 1.49, leg: 0.52, stac: 0.48, ahead: 0.0, rest: 0.4, phr: [6, 8, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.08, bend: 0, nps: 13 };
+VOICES.walton = { label: "シダー・ウォルトン風（ピアノ・間が多い）", nps: 10 };
+VOICE_PROFILE.walton = { reg: 2, span: 1.15, dens: 1.13, leg: 0.51, stac: 0.49, ahead: 0.0, rest: 1.4, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.10, bend: 0, nps: 10 };
+VOICES.kennydrew = { label: "ケニー・ドリュー風（ピアノ・切れよく詰める）", nps: 11 };
+VOICE_PROFILE.kennydrew = { reg: 2, span: 1.15, dens: 1.27, leg: 0.53, stac: 0.47, ahead: 0.0, rest: 0.6, phr: [6, 8, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.08, bend: 0, nps: 11 };
+VOICES.mance = { label: "ジュニア・マンス風（ピアノ・切れよく詰める）", nps: 14 };
+VOICE_PROFILE.mance = { reg: 3, span: 1.15, dens: 1.55, leg: 0.54, stac: 0.46, ahead: 0.0, rest: 0.4, phr: [6, 8, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.09, bend: 0, nps: 14 };
+VOICES.hawes = { label: "ハンプトン・ホーズ風（ピアノ・切れよく詰める）", nps: 11 };
+VOICE_PROFILE.hawes = { reg: 2, span: 1.15, dens: 1.25, leg: 0.42, stac: 0.58, ahead: 0.0, rest: 1.0, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.09, bend: 0, nps: 11 };
+VOICES.kelly = { label: "ウィントン・ケリー風（ピアノ・切れよく詰める）", nps: 11 };
+VOICE_PROFILE.kelly = { reg: 2, span: 1.15, dens: 1.20, leg: 0.45, stac: 0.55, ahead: 0.0, rest: 0.9, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.06, bend: 0, nps: 11 };
+VOICES.timmons = { label: "ボビー・ティモンズ風（ピアノ・なめらか）", nps: 11 };
+VOICE_PROFILE.timmons = { reg: 2, span: 1.15, dens: 1.24, leg: 0.55, stac: 0.45, ahead: 0.0, rest: 0.9, phr: [4, 6, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.06, bend: 0, nps: 11 };
+VOICES.hicks = { label: "ジョン・ヒックス風（ピアノ・なめらか）", nps: 13 };
+VOICE_PROFILE.hicks = { reg: 2, span: 1.15, dens: 1.45, leg: 0.74, stac: 0.26, ahead: 0.0, rest: 0.3, phr: [6, 8, 8], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.08, bend: 0, nps: 13 };
+VOICES.nichols = { label: "ハービー・ニコルズ風（ピアノ・間が多い）", nps: 9 };
+VOICE_PROFILE.nichols = { reg: 2, span: 1.15, dens: 1.00, leg: 0.54, stac: 0.46, ahead: 0.0, rest: 1.7, phr: [2, 3, 4], slide: 0.0, vib: 0.0, land: "third", sc: "bebop", start: [0.5, 0, 1.5], rep: 0.06, bend: 0, nps: 9 };
+if (typeof VOICE_GRP !== "undefined") { ["shorter", "brecker", "dexter", "getz", "desmond", "henderson", "hawkins", "lester", "cannonball", "brownie", "chet", "hubbard", "dizzy", "armstrong", "wynton", "jjjohnson", "goodman", "miltj", "flanagan", "hankjones", "barron", "walton", "kennydrew", "mance", "hawes", "kelly", "timmons", "hicks", "nichols"].forEach(function (k) { VOICE_GRP[k] = "jazz"; }); }
 VOICES.mccoy = { label: "マッコイ・タイナー風（モード：ペンタトニックの組み合わせ・4 度の浮遊感・スタッカートの 16 分を前ノリで・全音／半音のずらし）", nps: 14 };
 /* jsco：採譜は 16 分の連なり＋8va の高い走句、休みは短め、ブルースのしゃくり。音階はミクソ＋♭3（＝blues）を土台に、変化は lexApply で */
 VOICE_PROFILE.jsco = { reg: 2, span: 1.30, dens: 1.30, leg: 0.62, stac: 0.55, ahead: -0.004, rest: 0.8, phr: [4, 6, 8], slide: 0.15, vib: 0.8, land: "root", sc: "blues", start: [0.25, 0, 0.5], rep: 0.06, bend: 0.9, nps: 13 };
@@ -32418,9 +32649,9 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 715;
+var BUILD_NO = 727;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
-var GEN_NO = 251;
+var GEN_NO = 252;
 function r3(x) { return Math.round(x * 1000) / 1000; }
 function packSong(s) {
   /* 音符は MIDI 書き出しと同じ刻み（1拍＝PPQ）の整数で持つ＝読み込み後の書き出しが元と完全に同じ */
@@ -34258,6 +34489,8 @@ var KW_RULES = [
   [/テーマだけ|メロディだけ|旋律だけ|ソロなしで|シンプルな構成/i, { solos: 0 }, 5, "テーマだけ（ソロなし）"],
   [/アドリブ重視|インプロ|improv|ソロ回し|ジャムセッション|jam\b|セッション/i, { solos: 3 }, 5, "アドリブ重視（ソロ3コーラス）"],
   /* 奏者・楽器（追加） */
+  [/ビル・?エヴァンス|bill\s*evans/i, { voice: "evans", leadInst: "piano" }, 7, "語法：ビル・エヴァンス"],
+  [/オスカー・?ピーターソン|oscar\s*peterson/i, { voice: "peterson", leadInst: "piano" }, 7, "語法：オスカー・ピーターソン"],
   [/ビル・?エヴァンス|bill\s*evans|ハービー|herbie|ハンコック|メルドー|mehldau|ピアノ・?トリオ|piano\s*trio/i, { voice: "corea", leadInst: "piano" }, 6, "語法：ピアノ（エヴァンス・ハービー系）"],
   [/ジョージ・?ベンソン|george\s*benson|ケニー・?バレル|kenny\s*burrell/i, { voice: "wes" }, 5, "語法：ギター（ウェス系）"],
   [/エレキ|electric\s*guitar|アコギ|acoustic\s*guitar|フィンガーピッキング|fingerstyle/i, { leadInst: "guitar" }, 5, "テーマの楽器：ギター"],
@@ -35769,7 +36002,7 @@ function spliceHints(style, tempo, tonic, minor) {
 var API = { genreProfile: genreProfile, genreTempoPick: genreTempoPick, genreModePick: genreModePick, genreLeadPick: genreLeadPick, songDrumOnlyWins: songDrumOnlyWins, setDrumOnlyCC: setDrumOnlyCC, songVocalNotes: songVocalNotes, songLyricsLa: songLyricsLa, songLyricInfo: songLyricInfo, songLyricsApply: songLyricsApply, songLyricsAuto: songLyricsAuto, songLyricPrompt: songLyricPrompt, parseLyricReply: parseLyricReply, lyricFit: lyricFit, songMelody: songMelody, buildVocalXml: buildVocalXml, generateDance: generateDance, monkComp: monkComp, gtrFinger: gtrFinger, gtrHardCount: gtrHardCount, gtrChordFix: gtrChordFix,
   INTRO_TYPES: INTRO_TYPES, END_TYPES: END_TYPES, varietyApply: varietyApply, PAT_STOCK: PAT_STOCK, melodyMetrics: melodyMetrics, matchVoices: matchVoices, MEL_METRIC_KEYS: MEL_METRIC_KEYS, spliceParse: spliceParse, SPLICE_PICKS: SPLICE_PICKS, spliceHints: spliceHints, loopermanFor: loopermanFor, splicePicksFor: splicePicksFor, sitesFor: sitesFor, loopBpm: loopBpm, loopBarCandidates: loopBarCandidates, audioToMidi: audioToMidi, audioToChords: audioToChords, chordsToMidi: chordsToMidi, estimateTempo: estimateTempo, analyzeNotesAndChords: analyzeNotesAndChords, melodyToText: melodyToText, textToMelody: textToMelody, notesToMidi: notesToMidi, pickFormFromText: pickFormFromText, applySectionGains: applySectionGains, sectionGainsPreset: sectionGainsPreset, suggestNextChords: suggestNextChords, splitMora: splitMora, assignLyrics: assignLyrics, parseLeadSheetXML: parseLeadSheetXML, parseIReal: parseIReal, settingsFromIReal: settingsFromIReal, readSettingsFile: readSettingsFile, irealUnscramble: irealUnscramble, leadSheetChordText: leadSheetChordText, settingsFromMidi: settingsFromMidi, progFromText: progFromText, melodyFromText: melodyFromText, coercePromptReply: coercePromptReply, parsePrompt: parsePrompt, resolvePromptTempo: resolvePromptTempo, promptSchemaText: promptSchemaText, sanitizePromptSet: sanitizePromptSet, KW_RULES: KW_RULES, meterList: meterList, songBarLens: songBarLens, barAtBeat: barAtBeat, songMetersForEditor: songMetersForEditor, songUnit: songUnit, barStartOf: barStartOf, barLen: barLen, posToBar: posToBar, sourceAnalysis: sourceAnalysis,
   RNG: RNG, FORMS: FORMS, STYLES: STYLES, QUAL: QUAL, VOICES: VOICES, EMOTION: EMOTION, INSTR: INSTR, MCHAR: MCHAR, resolveAuto: resolveAuto,
-  routeList: routeList, routePick: routePick, neoRoutePick: neoRoutePick, NEO_ROUTES: NEO_ROUTES, autoFormsOf: autoFormsOf, BUILD: BUILD_NO, GEN: GEN_NO, packSong: packSong, unpackSong: unpackSong, codeOf: codeOf, optOfCode: optOfCode,
+  routeList: routeList, routePick: routePick, neoRoutePick: neoRoutePick, NEO_ROUTES: NEO_ROUTES, autoFormsOf: autoFormsOf, BASS_VOICES: BASS_VOICES, DRUM_VOICES: DRUM_VOICES, KEY_VOICES: KEY_VOICES, BUILD: BUILD_NO, GEN: GEN_NO, packSong: packSong, unpackSong: unpackSong, codeOf: codeOf, optOfCode: optOfCode,
   ampToneFor: ampToneFor, readMidi: readMidi, songFromMidi: songFromMidi, absChords: absChords, detectChords: detectChords,
   IN: { pickRaga: inPickRaga, pickTala: inPickTala, RAGAS: IN_RAGAS, TALAS: IN_TALAS, tempoOf: inTempoOf, SARGAM: IN_SARGAM, character: inCharacter, charKey: inCharKey, fit: inFit, talaFit: inTalaFit, THAAT: IN_THAAT, thaatOf: inThaatOf },
   CT: { COMPOSERS: CT_COMPOSERS, ROWS: CT_ROWS, PRESETS: CT_PRESETS, ALGOS: CT_ALGOS, TECHS: CT_TECHS, INSTS: CT_INSTS, INSTSETS: CT_INSTSETS, PLANS: CT_PLANS, primeForm: ctPrimeForm, intervalVector: ctIntervalVector,

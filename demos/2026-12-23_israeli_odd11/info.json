@@ -1,0 +1,89 @@
+{
+  "id": "2026-12-23_israeli_odd11",
+  "date": "2026-12-23",
+  "style": "israeli",
+  "styleShort": "イスラエル系ジャズ",
+  "styleLabel": "イスラエル系ジャズ（フリジア・ドミナントの11/8：ベースの持続低音、ホラの拍の割り方、ミズラヒの装飾音。クラシックギターが旋律、ピアノが伴奏）",
+  "form": "odd11",
+  "formLabel": "テーマ → アドリブ（5コーラス）→ テーマ（11/8・16小節の循環）・約5分50秒",
+  "title": "Chemin de Haïfa (Em)",
+  "key": "Em",
+  "tempo": 264,
+  "tempoGenerated": 264,
+  "bars": 140,
+  "seed": 20261229,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 26
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 26
+    },
+    {
+      "id": "comp",
+      "name": "Piano",
+      "prog": 4
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "Em9",
+    "Fmaj7",
+    "Em9",
+    "F13",
+    "Am9",
+    "Fmaj7",
+    "F#m7",
+    "B9",
+    "Em6",
+    "B7alt",
+    "Cmaj7",
+    "Am7",
+    "D9",
+    "Gmaj7",
+    "Cmaj7",
+    "Am9",
+    "Fmaj7(#11)",
+    "F#m7b5",
+    "B7b9",
+    "Em6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-23_israeli_odd11/2026-12-23_israeli_odd11_midi-set.zip",
+    "midi": "demos/2026-12-23_israeli_odd11/2026-12-23_israeli_odd11_all.mid",
+    "info": "demos/2026-12-23_israeli_odd11/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 2
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    }
+  },
+  "audio": "demos/2026-12-23_israeli_odd11/2026-12-23_israeli_odd11.mp3"
+}
