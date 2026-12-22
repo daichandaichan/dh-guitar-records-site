@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-22_israeli_odd9g",
+  "date": "2026-12-22",
+  "style": "israeli",
+  "styleShort": "イスラエル系ジャズ",
+  "styleLabel": "イスラエル系ジャズ（中東の旋法×変拍子のピアノ・トリオ：ベースの持続低音、ホラの拍の割り方、ミズラヒの装飾音）",
+  "form": "odd9g",
+  "formLabel": "テーマ → アドリブ（6コーラス）→ テーマ（9/8・16小節の循環）・約4分12秒",
+  "title": "Brise de Jaffa (Am)",
+  "key": "Am",
+  "tempo": 300,
+  "tempoGenerated": 300,
+  "bars": 140,
+  "seed": 20261226,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 0
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 0
+    },
+    {
+      "id": "comp",
+      "name": "Piano",
+      "prog": 4
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "Am7",
+    "A#maj7(#11)",
+    "Am7",
+    "A#maj7(#11)",
+    "Fmaj7",
+    "D9",
+    "Gm7",
+    "Gm7",
+    "A#maj7(#11)",
+    "Am7",
+    "A#maj7(#11)",
+    "Am7",
+    "A#maj7(#11)",
+    "Fmaj7",
+    "G9",
+    "Cmaj7",
+    "Fmaj7",
+    "A#maj7(#11)",
+    "Am6",
+    "A#maj7(#11)"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-22_israeli_odd9g/2026-12-22_israeli_odd9g_midi-set.zip",
+    "midi": "demos/2026-12-22_israeli_odd9g/2026-12-22_israeli_odd9g_all.mid",
+    "info": "demos/2026-12-22_israeli_odd9g/info.md"
+  },
+  "audio": "demos/2026-12-22_israeli_odd9g/2026-12-22_israeli_odd9g.mp3"
+}

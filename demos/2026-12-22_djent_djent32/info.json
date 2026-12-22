@@ -1,0 +1,100 @@
+{
+  "id": "2026-12-22_djent_djent32",
+  "date": "2026-12-22",
+  "style": "djent",
+  "styleShort": "変拍子メタル",
+  "styleLabel": "変拍子メタル（7/8・9/8・11/8 などの拍の割り方のリフ × ブリッジミュートと開放の切替。ToneX JCM）",
+  "form": "djent32",
+  "formLabel": "導入 → リフA（ミュート刻み）→ リフB（拍の割り方を替える）→ ソロ → ブレイク（ハーフタイム）→ ソロ → 転調して戻る（開放のリング）→ 終わり・約2分55秒",
+  "title": "Cercle Brisé (Dm)",
+  "key": "Dm",
+  "tempo": 288,
+  "tempoGenerated": 288,
+  "bars": 120,
+  "seed": 20261225,
+  "gen": 251,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 30
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 30
+    },
+    {
+      "id": "comp",
+      "name": "Rhythm Gtr (djent)",
+      "prog": 30
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "drums",
+      "prog": 30
+    }
+  ],
+  "chordsOneChorus": [
+    "Dm",
+    "D#m",
+    "Dm",
+    "G#m",
+    "Dm",
+    "Dm",
+    "Dm",
+    "D#m",
+    "Dm",
+    "Dm",
+    "Dm",
+    "D#m",
+    "Dm",
+    "Dm",
+    "Dm",
+    "D#m",
+    "Dm",
+    "Dm",
+    "Dm",
+    "D#m",
+    "Dm",
+    "Dm",
+    "Dm",
+    "D#m"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-22_djent_djent32/2026-12-22_djent_djent32_midi-set.zip",
+    "midi": "demos/2026-12-22_djent_djent32/2026-12-22_djent_djent32_all.mid",
+    "info": "demos/2026-12-22_djent_djent32/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "7B",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 6
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Rhythm Gtr (djent)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-22_djent_djent32/2026-12-22_djent_djent32.mp3"
+}

@@ -6023,19 +6023,20 @@ var VOICE_PROFILE = {
   mancuso:    { reg: 3,  span: 1.45, dens: 1.55, leg: 0.92, stac: 0.84, ahead: -0.004, rest: 0.5, phr: [4, 6, 8],    slide: 0.10, vib: 0.5, land: "nine",   sc: "diatonic",  start: [0, 0.5, 1], rep: 0.03, bend: 1.0 },
   vai:        { reg: 4,  span: 1.35, dens: 1.20, leg: 0.86, stac: 0.76, ahead: 0.004,  rest: 0.7, phr: [4, 6, 8],    slide: 0.38, vib: 1.7, land: "nine",   sc: "lydpenta",  start: [0, 0.5, 1.5], rep: 0.05, bend: 1.8 },
   zakk:       { reg: 2,  span: 1.10, dens: 1.10, leg: 0.70, stac: 0.65, ahead: -0.008, rest: 0.8, phr: [2, 4, 4],    slide: 0.25, vib: 1.6, land: "root",   sc: "blues",     start: [0, 0, 0.5], rep: 0.16, bend: 1.7 },
-  page:       { reg: 1,  span: 1.00, dens: 1.00, leg: 0.68, stac: 0.60, ahead: -0.010, rest: 0.85, phr: [2, 2, 4],   slide: 0.22, vib: 1.2, land: "root",   sc: "blues",     start: [0, -0.5, 0], rep: 0.20, bend: 1.9, nps: 10 },       /* レッド・ツェッペリン195曲：1小節の音数8.5・ベンド3.8%・スライド1.9%・ビブラート1.4%・ハンマリング3%・走句4.5回/曲 */
+  page:       { reg: 1,  span: 1.00, dens: 0.85, leg: 0.68, stac: 0.60, ahead: -0.010, rest: 1.5, phr: [2, 2, 4],   slide: 0.22, vib: 1.2, land: "root",   sc: "blues",     start: [0, -0.5, 0], rep: 0.28, bend: 1.9, nps: 10 },       /* レッド・ツェッペリン195曲：1小節の音数8.5・ベンド3.8%・スライド1.9%・ビブラート1.4%・ハンマリング3%・走句4.5回/曲 */
   becker:     { reg: 5,  span: 1.40, dens: 1.40, leg: 0.84, stac: 0.66, ahead: -0.006, rest: 0.5, phr: [4, 6, 8],    slide: 0.06, vib: 1.2, land: "root",   sc: "hmin",      start: [0, 0, 0.5], rep: 0.04, bend: 0.9 },
   impellitteri: { reg: 5, span: 1.50, dens: 1.30, leg: 0.80, stac: 0.64, ahead: -0.006, rest: 0.5, phr: [4, 6, 8], slide: 0.08, vib: 1.3, land: "root", sc: "neo", start: [0, 0, 0.5], rep: 0.20, bend: 1.2, nps: 13 },
   gilbert:    { reg: 4,  span: 1.0, dens: 1.40, leg: 0.74, stac: 0.60, ahead: -0.006, rest: 0.5, phr: [4, 6, 8], slide: 0.05, vib: 0.9, land: "root", sc: "neo", start: [0, 0, 0.5], rep: 0.24, bend: 1.0, nps: 14 },
   romeo:      { reg: 4,  span: 1.30, dens: 1.25, leg: 0.80, stac: 0.66, ahead: -0.006, rest: 0.6, phr: [4, 6, 8], slide: 0.10, vib: 1.2, land: "root", sc: "hmin", start: [0, 0, 0.5], rep: 0.10, bend: 1.1, nps: 14 },
-  blackmore:  { reg: 3,  span: 1.30, dens: 1.00, leg: 0.80, stac: 0.62, ahead: -0.006, rest: 0.8, phr: [4, 6, 8], slide: 0.14, vib: 1.1, land: "root", sc: "hmin", start: [0, 0.5], rep: 0.10, bend: 1.4, nps: 10 },
+  blackmore:  { reg: 3,  span: 1.30, dens: 1.00, leg: 0.80, stac: 0.62, ahead: -0.006, rest: 1.4, phr: [4, 6, 8], slide: 0.14, vib: 1.1, land: "root", sc: "hmin", start: [0, 0.5], rep: 0.24, bend: 1.4, nps: 10 },
   iommi:      { reg: 2,  span: 1.10, dens: 0.85, leg: 0.72, stac: 0.60, ahead: -0.008, rest: 1.0, phr: [2, 4, 4], slide: 0.30, vib: 1.8, land: "root", sc: "blues", start: [0, 0], rep: 0.20, bend: 1.7, nps: 8 },
-  murray:     { reg: 3,  span: 1.30, dens: 1.05, leg: 0.85, stac: 0.60, ahead: -0.004, rest: 0.7, phr: [4, 6, 8], slide: 0.08, vib: 1.0, land: "root", sc: "hmin", start: [0, 0, 0.5], rep: 0.12, bend: 0.9, nps: 11 },
-  hendrix:    { reg: 3,  span: 1.20, dens: 1.15, leg: 0.78, stac: 0.55, ahead: -0.010, rest: 0.7, phr: [2, 4, 4], slide: 0.38, vib: 1.7, land: "root", sc: "blues", start: [0, -0.5, 0], rep: 0.18, bend: 2.0, nps: 11 },
+  murray:     { reg: 3,  span: 1.30, dens: 1.05, leg: 0.85, stac: 0.60, ahead: -0.004, rest: 0.8, phr: [4, 6, 8], slide: 0.08, vib: 1.0, land: "root", sc: "hmin", start: [0, 0, 0.5], rep: 0.30, bend: 0.9, nps: 11 },
+  hendrix:    { reg: 3,  span: 1.20, dens: 1.15, leg: 0.78, stac: 0.55, ahead: -0.010, rest: 0.85, phr: [2, 4, 4], slide: 0.38, vib: 1.7, land: "root", sc: "blues", start: [0, -0.5, 0], rep: 0.26, bend: 2.0, nps: 11 },
   zappa:      { reg: 3,  span: 1.35, dens: 1.05, leg: 0.88, stac: 0.62, ahead: -0.006, rest: 0.7, phr: [4, 6, 8], slide: 0.10, vib: 0.5, land: "root", sc: "hmin", start: [0, 0.5], rep: 0.15, bend: 1.1, nps: 11 },
   vaughan:    { reg: 3,  span: 1.15, dens: 1.20, leg: 0.74, stac: 0.55, ahead: -0.010, rest: 0.6, phr: [2, 4, 4], slide: 0.26, vib: 1.5, land: "root", sc: "blues", start: [0, -0.5, 0], rep: 0.20, bend: 1.5, nps: 9 },
   wonder:     { reg: 2,  span: 1.40, dens: 0.95, leg: 0.62, stac: 0.60, ahead: 0.008, rest: 0.9, phr: [2, 2, 4], slide: 0.08, vib: 0.5, land: "nine", sc: "diatonic", start: [0.5, 0, 1], rep: 0.18, bend: 0.2, nps: 8 },
   jbrown:     { reg: 2,  span: 0.85, dens: 0.90, leg: 0.30, stac: 0.88, ahead: 0.000, rest: 1.2, phr: [2, 2, 2], slide: 0.05, vib: 0.3, land: "root", sc: "blues", start: [0, 0.5, 1], rep: 0.38, bend: 0.3, nps: 8 },
+  mj:         { reg: 3,  span: 0.9,  dens: 0.75, leg: 0.30, stac: 0.90, ahead: 0.000, rest: 1.9, phr: [2, 2, 4], slide: 0.10, vib: 0.5, land: "third", sc: "blues", start: [0, 0.5, 1], rep: 0.35, bend: 0.4, nps: 8 },        /* midis101 の MJ 9曲の解析：同音の反復・休み約50%・短い音価 */
   harrison:   { reg: 2,  span: 0.85, dens: 0.60, leg: 0.70, stac: 0.58, ahead: 0.000, rest: 1.6, phr: [2, 4, 4], slide: 0.08, vib: 0.5, land: "third", sc: "diatonic", start: [0, 1, 0.5], rep: 0.31, bend: 0.4, nps: 5 },
   beck:       { reg: 3,  span: 1.25, dens: 0.75, leg: 0.80, stac: 0.50, ahead: -0.004, rest: 1.1, phr: [2, 4, 4], slide: 0.45, vib: 1.5, land: "root", sc: "blues", start: [0, 0.5], rep: 0.10, bend: 1.9, nps: 8 },
   macalpine:  { reg: 5,  span: 0.95, dens: 1.30, leg: 0.86, stac: 0.70, ahead: -0.004, rest: 0.6, phr: [4, 6, 8], slide: 0.06, vib: 0.8, land: "third", sc: "neo", start: [0, 0.5], rep: 0.16, bend: 0.6, nps: 13 },
@@ -10808,6 +10809,124 @@ var TECH_RUNGRID = {
   romeo: [["s16", 35], ["t16", 25], ["e8", 22], ["t8", 18]]
 };
 
+/* ===== 語法の強化：ヴァイ／ベッカー／ルーミス（2026-12-21）=====
+   参考の演奏データが無い奏者なので、名手の特徴を規則にした（演奏の写しではない）。
+   ヴァイ：歌う長い音（しゃくり上げて、9度・5度・♯11に着く）／リディアン〜ミクソリディアンの5連符の広い跳躍レガート。
+   ベッカー：3音ずつ上がる模進（3拍子が4拍子の上でずれる）＋ネオクラシカルの細胞（ハーモニック・マイナー）＋走句。
+   ルーミス：半音の細胞を短3度・増4度ずつ動かす／5弦をまたぐ大きなスウィープ／広い音程を行き来する交互ピッキング。 */
+function vaiScale(ch) {
+  if (isDom(ch.q)) return [0, 2, 4, 5, 7, 9, 10];                                /* ミクソリディアン */
+  if (isMin(ch.q)) return [0, 2, 3, 5, 7, 9, 10];                                /* ドリアン */
+  return [0, 2, 4, 6, 7, 9, 11];                                                 /* リディアン */
+}
+function devVaiLydian(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var g = arpGrid(vaiScale(ch), ch.root, lo, hi), out = [], savedNps = CUR_NPS, k, b;
+  CUR_NPS = 14; var st = tStep(0.2); CUR_NPS = savedNps;
+  var per = Math.max(3, Math.min(5, Math.round(1 / st))), step = 1 / per;                /* 5連符（速い曲は4連・3連に粗くする） */
+  var pats = [[0, 2, 1, 4, 3], [0, 3, 1, 4, 2], [0, 4, 2, 5, 3], [0, 2, 4, 3, 1], [0, 3, 2, 5, 4], [0, 4, 1, 5, 2]];
+  var nb = Math.max(1, Math.min(Math.floor(beats - 0.9), 3)), ix = idxOf(g, cur), dir = goal >= cur ? 1 : -1, last = cur;
+  for (b = 0; b < nb; b++) {
+    var pat = rng.pick(pats), sg = (b % 2 === 0) ? 1 : -1;
+    for (k = 0; k < per; k++) {
+      var j = clampIdx(g, ix + pat[k] * sg);
+      out.push({ t: t0 + b + k * step, d: step * 1.04, p: g[j], v: (k === 0 ? 98 : 74) + rng.i(8) });
+      last = g[j];
+    }
+    ix = clampIdx(g, ix + dir * rng.pick([1, 2, 2]));
+    if (ix <= 2 || ix >= g.length - 3) dir = -dir;
+  }
+  var rel = [2, 7, isMin(ch.q) ? 3 : 4, isMin(ch.q) ? 10 : 6];                          /* 着地：9度・5度・3度・♭7または♯11（長く伸ばす歌う音） */
+  var land = inRange(nearest(rel, ch.root, last + rng.pick([-2, 2, 3])), lo, hi);
+  out.push({ t: t0 + nb, d: Math.max(0.5, beats - nb) * 0.95, p: land, v: 104 });
+  return { notes: out, cur: land };
+}
+function devVaiSing(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var out = [], minor = isMin(ch.q), rel = [2, 7, minor ? 3 : 4, minor ? 10 : 6];
+  var tgt = inRange(nearest(rel, ch.root, cur + rng.pick([5, 7, 9, 12])), lo, hi);
+  var g = arpGrid(vaiScale(ch), ch.root, lo, hi), t = 0, last;
+  out.push({ t: t0, d: 0.14, p: tgt - 2, v: 62 }); out.push({ t: t0 + 0.14, d: 0.14, p: tgt - 1, v: 70 });             /* しゃくり上げ（アームで下から入る） */
+  var len = Math.min(rng.pick([1.5, 2, 2.5]), Math.max(0.8, beats - 1.2));
+  out.push({ t: t0 + 0.28, d: len, p: tgt, v: 102 }); last = tgt; t = 0.28 + len;
+  if (beats - t >= 0.9) {                                                                                           /* 長い音のあとに、短い下降の句 */
+    var ix = idxOf(g, tgt), q = rng.pick([[-1, -2, -4], [-2, -3, -5], [-1, -3, -4, -6]]), i;
+    for (i = 0; i < q.length && t + i * 0.25 < beats - 0.3; i++) { var pp = g[clampIdx(g, ix + q[i])]; out.push({ t: t0 + t + i * 0.25, d: 0.25, p: pp, v: 78 + rng.i(8) }); last = pp; }
+  }
+  return { notes: out, cur: last };
+}
+function devSeq3(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var g = arpGrid(neoScale(ch), ch.root, lo, hi), out = [], step = tStep(0.25);
+  var n = Math.min(Math.floor((beats - 0.3) / step), 16), up = goal >= cur ? 1 : -1, base = idxOf(g, cur) - (up > 0 ? 0 : 2), i;
+  for (i = 0; i < n; i++) {
+    var grp = Math.floor(i / 3), pos = i % 3, ix = base + up * (grp + pos);
+    if (ix <= 1 || ix >= g.length - 2) { up = -up; base = clampIdx(g, ix) - up * (grp + pos); ix = clampIdx(g, base + up * (grp + pos)); }
+    out.push({ t: t0 + i * step, d: step * 1.0, p: g[clampIdx(g, ix)], v: (pos === 0 ? 100 : 76) + rng.i(6) });              /* 3音ずつの頭を強く（4つ割りの上で拍がずれる） */
+  }
+  var land = inRange(nearest(chordPcs(ch), ch.root, out.length ? out[out.length - 1].p : cur), lo, hi);
+  out.push({ t: t0 + n * step, d: Math.max(0.4, beats - n * step) * 0.9, p: land, v: 104 });
+  return { notes: out, cur: land };
+}
+function devLmChrom(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var out = [], step = tStep(rng.chance(0.5) ? 0.25 : 1 / 6), i;
+  var cell = rng.pick([[0, 1, 2, 1], [0, 1, 2, 3], [0, 2, 1, 3], [0, -1, -2, -1], [0, 3, 1, 2], [0, 1, 0, -1]]), sh = rng.pick([3, -3, 6, -1, 1, -5, 2]);
+  var n = Math.min(Math.floor((beats - 0.3) / step), 16), base = Math.max(lo + 4, Math.min(hi - 8, cur)), k = 0, rep = 0, last = cur;
+  for (i = 0; i < n; i++) {
+    var p = base + rep * sh + cell[k]; while (p > hi) p -= 12; while (p < lo) p += 12;
+    out.push({ t: t0 + i * step, d: step * 1.0, p: p, v: (k === 0 ? 100 : 76) + rng.i(6) }); last = p; k++;
+    if (k >= cell.length) { k = 0; rep++; }
+  }
+  var land = inRange(nearest(chordPcs(ch).concat([6]), ch.root, last), lo, hi);
+  out.push({ t: t0 + n * step, d: Math.max(0.4, beats - n * step) * 0.9, p: land, v: 104 });
+  return { notes: out, cur: land };
+}
+function devLmSweep(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var pcs = chordPcs(ch).slice(), out = [], savedNps = CUR_NPS, i;
+  if (ch.q === "dim7" || ch.q === "dim") pcs = [0, 3, 6, 9]; else if (isMin(ch.q)) pcs = [0, 3, 7, 10];
+  CUR_NPS = 15; var st = tStep(1 / 6); CUR_NPS = savedNps;
+  var g = arpGrid(pcs, ch.root, Math.max(lo, 48), Math.min(hi, 88)), n = Math.min(Math.floor((beats - 0.4) / st), 16);
+  var L = rng.pick([6, 7, 8, 9]), ix = clampIdx(g, idxOf(g, cur) - 3), dir = 1, last = cur;
+  if (ix + L >= g.length) ix = Math.max(0, g.length - 1 - L);
+  for (i = 0; i < n; i++) {
+    var j = clampIdx(g, ix);
+    out.push({ t: t0 + i * st, d: st * 1.02, p: g[j], v: ((i % L === 0) ? 100 : 76) + rng.i(6), sw: 1 }); last = g[j];
+    ix += dir; if (ix >= g.length - 1 || (dir > 0 && i >= L)) dir = -1; if (ix <= 0) dir = 1;
+  }
+  var land = inRange(nearest(chordPcs(ch), ch.root, last), lo, hi);
+  out.push({ t: t0 + n * st, d: Math.max(0.4, beats - n * st) * 0.9, p: land, v: 104 });
+  return { notes: out, cur: land };
+}
+function devLmWide(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var g = arpGrid(neoScale(ch), ch.root, lo, hi), out = [], step = tStep(0.25), i;
+  var n = Math.min(Math.floor((beats - 0.3) / step), 16), span = rng.pick([4, 5, 6]), ix = clampIdx(g, idxOf(g, cur) - 1), down = rng.chance(0.65) ? 1 : -1, last = cur;
+  for (i = 0; i < n; i++) {
+    var j = Math.floor(i / 2), a = ix - down * j, p = (i % 2 === 0) ? g[clampIdx(g, a)] : g[clampIdx(g, a + span)];
+    out.push({ t: t0 + i * step, d: step * 1.0, p: p, v: ((i % 4 === 0) ? 100 : (i % 2 === 0 ? 84 : 72)) + rng.i(6) }); last = p;
+  }
+  var land = inRange(nearest(chordPcs(ch), ch.root, last), lo, hi);
+  out.push({ t: t0 + n * step, d: Math.max(0.4, beats - n * step) * 0.9, p: land, v: 104 });
+  return { notes: out, cur: land };
+}
+TECH_CFG.becker = { cells: [[[0, 1, 2, 3], 12], [[0, -1, -2, -3], 8], [[0, 2, 1, 3], 5], [[0, 1, 2], 8], [[0, -2, -4], 4], [[0, 2, 4, 2], 4], [[0, 1, 2, 3, 2, 1], 4]], shifts: [[0, 40], [1, 18], [-1, 18], [2, 8], [-2, 8]], grid: [[0.25, 55], [1 / 6, 30], [0.5, 10], [1 / 3, 5]] };
+TECH_CFG.loomis = { cells: [[[0, 1, 2, 3], 10], [[0, -1, -2, -3], 8], [[0, 2, 1, 3], 6], [[0, 1, 0, -1], 5], [[0, 3, 1, 2], 4], [[0, 1, 2], 6]], shifts: [[0, 30], [3, 14], [-3, 14], [1, 8], [-1, 8], [6, 6]], grid: [[0.25, 45], [1 / 6, 40], [0.5, 10], [1 / 3, 5]] };
+TECH_RUNGRID.becker = [["s16", 50], ["t16", 30], ["e8", 12], ["t8", 8]];
+TECH_RUNGRID.loomis = [["s16", 45], ["t16", 40], ["e8", 10], ["t8", 5]];
+/* ニール・ショーン風の歌う旋律（2026-12-21）：Journey の MIDI 17曲（リード・ギター7本・約3000音）の音程の割合に合わせた。
+   同音19%・半音13%・全音35%・3度13%・4〜5度16%・6度以上3%・休み20%・1拍に約1.2音・音価の中央0.6拍。順次中心で、ドミナントはブルーノート(♭3)を混ぜて半音の経過をつくり、句の終わりは和音の音を長く伸ばす */
+function devSchonSing(t0, beats, ch, cur, goal, lo, hi, rng) {
+  var sc = isDom(ch.q) ? [0, 2, 3, 4, 5, 7, 9, 10] : (isMin(ch.q) ? [0, 2, 3, 5, 7, 9, 10] : [0, 2, 4, 5, 7, 9, 11]);
+  var g = arpGrid(sc, ch.root, lo, hi), out = [], t = 0, ix = idxOf(g, cur), dir = goal >= cur ? 1 : -1, last = cur;
+  while (t < beats - 1.0) {
+    var d = rng.pick([0.5, 0.5, 0.5, 0.25, 1, 0.75, 0.5]);
+    if (rng.chance(0.14)) { t += d; continue; }                                                   /* 休み */
+    var st = rng.wpick([[0, 19], [1, 54], [2, 12], [3, 12], [4, 3]]);
+    if (rng.chance(0.3)) dir = -dir; if (ix <= 1) dir = 1; else if (ix >= g.length - 2) dir = -1;
+    if (st > 0 && rng.chance(0.16)) { last = Math.max(lo, Math.min(hi, last + dir)); out.push({ t: t0 + t, d: Math.min(d, beats - t) * 0.95, p: last, v: 74 + rng.i(8) }); t += d; ix = idxOf(g, last); continue; }       /* 半音の経過 */
+    ix = clampIdx(g, ix + dir * st); last = g[ix];
+    out.push({ t: t0 + t, d: Math.min(d, beats - t) * 0.95, p: last, v: (Math.abs(t - Math.round(t)) < 0.01 ? 92 : 78) + rng.i(8) }); t += d;
+  }
+  var land = inRange(nearest(chordPcs(ch), ch.root, last), lo, hi), len = Math.max(0.5, beats - t);
+  out.push({ t: t0 + t, d: len * 0.95, p: land, v: 100 });
+  return { notes: out, cur: land };
+}
 function devTechCell(t0, beats, ch, cur, goal, lo, hi, rng, cfg) {
   var g = arpGrid(neoScale(ch), ch.root, lo, hi), out = [], i;
   var step = tStep(rng.wpick(cfg.grid)), cell = rng.wpick(cfg.cells), shift = rng.wpick(cfg.shifts);
@@ -15068,8 +15187,9 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
         mode = rng.wpick([["quartal", 3.5], ["grp3", 3.5], ["spanish", 3], ["cellshift", 3],
                           ["psuper", 2], ["bebop", 3], ["slip", 1.2]]);
       } else if (v === "vai") {
-        mode = rng.wpick([["tap", last === "tap" ? 0 : 2.5], ["lick", 4], ["blue", last === "blue" ? 1 : 3], ["seq4", last === "seq4" ? 0.5 : 3], ["sweep3", last === "sweep3" ? 0 : 2],
-                          ["penta", 3], ["legato", last === "legato" ? 1 : 3], ["hold", last === "hold" ? 0 : 2], ["riff", 1.2]]);
+        mode = rng.wpick([["tap", last === "tap" ? 0 : 2.5], ["lick", 3], ["blue", last === "blue" ? 1 : 2.5], ["seq4", last === "seq4" ? 0.5 : 2], ["sweep3", last === "sweep3" ? 0 : 1.5],
+                          ["penta", 2], ["legato", last === "legato" ? 1 : 3], ["hold", last === "hold" ? 0 : 1.5], ["riff", 1.2],
+                          ["vlyd", last === "vlyd" ? 1 : 5], ["vsing", last === "vsing" ? 0 : 5]]);       /* 強化：5連符の広い跳躍レガート／しゃくり上げて歌う長い音 */
       } else if (v === "zakk") {
         mode = rng.wpick([["penta", 5], ["blue", last === "blue" ? 1 : 4], ["riff", last === "riff" ? 1 : 3], ["lick", 3], ["hold", last === "hold" ? 0 : 2],
                           ["harm", last === "harm" ? 0 : 1.2], ["trill", last === "trill" ? 0 : 0.8]]);
@@ -15083,10 +15203,10 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
       } else if (v === "murray") {
         /* 解析（アイアン・メイデン484曲）：走句8.6回/曲（多い）・ハーモニック・マイナー内93%・ハンマリング5% */
         mode = rng.wpick([["legato", last === "legato" ? 1 : 4], ["seq4", last === "seq4" ? 0.5 : 3], ["mrun", last === "mrun" ? 1 : 3], ["penta", 2], ["riff", last === "riff" ? 0.5 : 2], ["pedal2", last === "pedal2" ? 0 : 2],
-                          ["trill", last === "trill" ? 0 : 1.5], ["hold", last === "hold" ? 0 : 1.5], ["tcell", last === "tcell" ? 0.5 : 2]]);
+                          ["trill", last === "trill" ? 0 : 1.5], ["hold", last === "hold" ? 0 : 1.5], ["tcell", last === "tcell" ? 0.5 : 2], ["arp", last === "arp" ? 0 : 3]]);   /* 4〜5度28%（メイデン28曲：ギャロップの分散和音） */
       } else if (v === "hendrix") {
         /* 解析（ジミ・ヘンドリックス42曲）：1小節の音数10.6・ベンド7.6%・ハンマリング8%・スライド4.3%・ビブラート3.5%。ブルース／ペンタが主 */
-        mode = rng.wpick([["blue", last === "blue" ? 1 : 5], ["penta", 4], ["riff", last === "riff" ? 1 : 3], ["lick", 3], ["legato", last === "legato" ? 0 : 2], ["hold", last === "hold" ? 0 : 2], ["harm", last === "harm" ? 0 : 1.5], ["trill", last === "trill" ? 0 : 1]]);
+        mode = rng.wpick([["blue", last === "blue" ? 1 : 5], ["penta", 4], ["riff", last === "riff" ? 1 : 3], ["lick", 3], ["legato", last === "legato" ? 0 : 2], ["hold", last === "hold" ? 0 : 2], ["harm", last === "harm" ? 0 : 1.5], ["trill", last === "trill" ? 0 : 1], ["lmwide", last === "lmwide" ? 0 : 1.6]]);   /* 6度以上の跳躍13%（midis101 ヘンドリックス15曲） */
       } else if (v === "zappa") {
         /* 解析（ザッパ37曲）：ハンマリング／プル12%（多い）・走句10.1回/曲（多い）・1小節の音数9.0・ビブラート0.4%（少ない）・ベンド3.1%。レガートの長い走句とモードの旋律 */
         mode = rng.wpick([["legato", last === "legato" ? 1 : 4], ["mrun", last === "mrun" ? 1 : 3], ["seq4", last === "seq4" ? 0.5 : 2], ["tcell", last === "tcell" ? 0.5 : 2], ["lick", 2], ["penta", 2], ["blue", 1.5],
@@ -15097,6 +15217,9 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
       } else if (v === "wonder") {
         /* 解析（ワンダー16曲）：鍵盤とベースのシンコペ。旋律は広く跳び、和音の音を軸に歌う */
         mode = rng.wpick([["chordmel", 3], ["penta", 3], ["lick", 2], ["blue", last === "blue" ? 0 : 2], ["hold", 2], ["riff", last === "riff" ? 0.5 : 2]]);
+      } else if (v === "mj") {
+        /* 解析（midis101 の MJ 9曲・メロディ／ボーカルのトラック）：同音の反復約35%・半音7%・全音24%・3度20%・4〜5度8%・6度以上3%・休み約50%・音価の中央0.25拍（16分の短いフック）。短い句を同じ音で繰り返し、間（休み）を多く取る */
+        mode = rng.wpick([["riff", last === "riff" ? 2 : 6], ["chordmel", 2.5], ["penta", 2.5], ["hold", last === "hold" ? 0 : 2], ["blue", 1.5], ["lick", 1.5]]);
       } else if (v === "jbrown") {
         /* 解析（ジェームス・ブラウン8曲）：16分の短い刻み(o-o-o-o--------o)、ワン・コードの反復、休符が多い */
         mode = rng.wpick([["riff", last === "riff" ? 2 : 5], ["penta", 3], ["blue", 2], ["hold", 2], ["lick", 1]]);
@@ -15112,7 +15235,12 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
         mode = rng.wpick([["riff", last === "riff" ? 1 : 5], ["blue", last === "blue" ? 1 : 4], ["penta", 4], ["lick", 3], ["legato", last === "legato" ? 0 : 1.5], ["harm", last === "harm" ? 0 : 0.8], ["trill", last === "trill" ? 0 : 0.5], ["hold", last === "hold" ? 0 : 1.5]]);
       } else if (v === "becker") {
         mode = rng.wpick([["tap", last === "tap" ? 0 : 3], ["sweep3", last === "sweep3" ? 1 : 5], ["sw3str", last === "sw3str" ? 3 : 9], ["seq4", last === "seq4" ? 1 : 5], ["pedal2", last === "pedal2" ? 0 : 3],
-                          ["dimchain", last === "dimchain" ? 0 : 2.5], ["legato", last === "legato" ? 1 : 2], ["trill", last === "trill" ? 0 : 1.5], ["bebop", 1], ["hold", last === "hold" ? 0 : 0.8]]);
+                          ["dimchain", last === "dimchain" ? 0 : 2.5], ["legato", last === "legato" ? 1 : 2], ["trill", last === "trill" ? 0 : 1.5], ["bebop", 1], ["hold", last === "hold" ? 0 : 0.8],
+                          ["seq3", last === "seq3" ? 1 : 5], ["tcell", last === "tcell" ? 2 : 5], ["mrun", last === "mrun" ? 2 : 6]]);       /* 強化：3音の模進・細胞・ハーモニック・マイナーの走句 */
+      } else if (v === "loomis") {
+        /* ルーミス（ネヴァーモア／アーチ・エネミー）：半音の細胞を短3度・増4度で動かす・5弦をまたぐスウィープ・広い音程の交互ピッキング・ディミニッシュ・タッピング */
+        mode = rng.wpick([["lmsw", last === "lmsw" ? 1 : 6], ["lmchrom", last === "lmchrom" ? 1 : 6], ["lmwide", last === "lmwide" ? 1 : 4], ["dimchain", last === "dimchain" ? 0 : 3], ["pedal2", last === "pedal2" ? 0 : 3],
+                          ["tap", last === "tap" ? 0 : 2], ["sweep3", last === "sweep3" ? 0 : 3], ["mrun", last === "mrun" ? 2 : 5], ["tcell", last === "tcell" ? 2 : 3], ["seq4", 2], ["trill", last === "trill" ? 0 : 1], ["hold", last === "hold" ? 0 : 2], ["blue", 0.8]]);
       } else if (v === "impellitteri") {
         /* 解析：走句16%・模進11%・アルペジオ5.6%・ペダル5.5%・反復7%。跳躍21%（3連の下降アルペジオの細胞が多い） */
         mode = rng.wpick([["mrun", last === "mrun" ? 8 : 24], ["tcell", last === "tcell" ? 12 : 40], ["sweep3", last === "sweep3" ? 1 : 10], ["sw3str", last === "sw3str" ? 6 : 18], ["pedal2", last === "pedal2" ? 0 : 6], ["seq4", 5],
@@ -15236,7 +15364,7 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
       } else if (v === "joeyd") {
         mode = rng.wpick([["bebop", 5], ["blue", 3.5], ["lick", 3], ["riff", 1.6], ["arp", 1], ["hold", last === "hold" ? 0 : 0.8]]);
       } else if (v === "schon") {
-        mode = rng.wpick([["blue", 5], ["lick", 4], ["hold", last === "hold" ? 0 : 3], ["riff", 2], ["arp", 1.5], ["bebop", 0.8]]);
+        mode = rng.wpick([["schsing", last === "schsing" ? 2 : 8], ["blue", 3], ["penta", last === "penta" ? 0.5 : 2], ["lick", 2], ["hold", last === "hold" ? 0 : 3], ["riff", 1.5], ["arp", 0.3]]);       /* 2026-12-21 Journey の MIDI 17曲（リード7本）の音程の割合に合わせた：順次中心・半音の経過・大きな跳躍は少なく */
       } else if (v === "dimeola") {
         mode = rng.wpick([["seq4", 4], ["picado", 4], ["mrun", last === "mrun" ? 1 : 4], ["sweep3", last === "sweep3" ? 0 : 2.5], ["penta", 2], ["riff", 2], ["pedal2", last === "pedal2" ? 0 : 1.5], ["bebop", 1.5]]);
       } else {
@@ -15341,6 +15469,13 @@ function genSolo(chs, form, sty, opt, rng, offsetBeats, sctx) {
       if (mode === "pquartal") { push(devPentaQuartal(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
       if (mode === "swchords") { push(devSweepChords(t0, beats, chs, cur, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
       if (mode === "sw3str") { push(devSweep3Str(t0, beats, chs, cur, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "schsing") { push(devSchonSing(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "vlyd") { push(devVaiLydian(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "vsing") { push(devVaiSing(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "seq3") { push(devSeq3(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "lmchrom") { push(devLmChrom(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "lmsw") { push(devLmSweep(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
+      if (mode === "lmwide") { push(devLmWide(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
       if (mode === "quartal") { push(devQuartalLine(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
       if (mode === "grp3") { push(devGroup3(t0, beats, ch, cur, goal, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
       if (mode === "spanish") { push(devSpanish(t0, beats, ch, opt.tonic, cur, lo, hi, rng)); prevBar = notes.slice(mark); continue; }
@@ -26508,10 +26643,165 @@ function oddPercPost(song, opt, kind) {
 }
 STYLES.latinodd = Object.assign({}, STYLES.odd, { label: "ラテン変拍子（クラーベ風の打ち・カンパーナ・トゥンバオ・グアヒーオ×7/8・9/8・11/8・13/8のピアノ・トリオ）", forms: ["odd7", "odd9", "odd11", "odd13", "odd9g", "odd11g", "odd13g", "odd9M", "odd11M"], voice: "corea", tempo: 150 });
 STYLES.brazilodd = Object.assign({}, STYLES.odd, { label: "ブラジル変拍子（スルド・16分のハット・サンバのベース・バチーダ風のコンピング×7/8・9/8・11/8・13/8のピアノ・トリオ）", forms: ["odd7", "odd9", "odd11", "odd13", "odd9g", "odd11g", "odd13g", "odd9M", "odd11M"], voice: "jobim", tempo: 144 });
+/* ===== 編成（デュオ〜クィンテット）：奏者ごとに「楽器＋語法」を持たせる（2026-12-21）=====
+   opt.ensemble = { players: [{ inst: "piano", voice: "corea" }, { inst: "guitar", voice: "metheny" }, ...]（2〜5人）,
+                    soloEach: 2（1人あたりのソロのコーラス数）, trades: 1（4バースのコーラス数）, tradeBars: 4（1回の小節数）,
+                    rhythm: "full"（ベース＋ドラム）| "bass"（ベースのみ）| "none"（なし＝デュオ）, order: [0,1,..]（ソロの順番。省略なら奏者の順）}
+   inst＝piano／guitar／sax／trumpet／clarinet／flute／trombone／oboe／horn、voice＝語法のID または "auto"（おまかせ：楽器ごとに曲ごと違う奏者を選ぶ）。
+   しくみ：同じ曲種・形式・seed・和音で、奏者の人数ぶん曲を作り（語法と楽器だけ違う）、区間ごとに、いま弾いている奏者の素材を切り貼りする。
+   ベース・ドラムは1人目の曲のもの。時間の並びは1人目の曲のまま（テーマ→ソロ→4バース→ラストテーマ→タグ）。伴奏（コンピング）は、そのとき弾いていないコード楽器（ピアノ／ギター）が担当。
+   4バース：ソリスト4小節→ドラム4小節→次のソリスト4小節→ドラム4小節…（ドラムなしのときは奏者どうしが4小節ずつ）。 */
+var ENS_JP = { piano: "ピアノ", guitar: "ギター", sax: "サックス", trumpet: "トランペット", clarinet: "クラリネット", flute: "フルート", trombone: "トロンボーン", oboe: "オーボエ", horn: "ホルン" };
+var ENS_POOL = {
+  piano: ["corea", "hancock", "mccoy", "stdswing"],
+  guitar: ["metheny", "pass", "wes", "martino", "jsco", "mclaughlin", "holdsworth", "burrell", "kessel", "christian"],
+  sax: ["parker", "trane", "rollins", "stdswing"], trumpet: ["miles", "parker", "stdswing"],
+  clarinet: ["stdswing", "parker"], flute: ["stdswing", "corea"], trombone: ["stdswing", "parker"], oboe: ["stdswing"], horn: ["stdswing", "miles"]
+};
+function ensJazzy(style) { return /^(swing|bebop|modern|fusion|fu_|ballad|bossa|brazil|latin|waltz|gypsy|soul|mcl_|odd|latinodd|brazilodd|organjazz)/.test(String(style || "")); }
+function ensVoiceName(v) {
+  if (!v || v === "auto") return "おまかせ";
+  var l = (VOICES[v] && VOICES[v].label) || v, m = /^(.*?)風/.exec(l);
+  return (m && m[1]) ? m[1] : l.replace(/（.*$/, "");
+}
+function ensPickVoice(inst, voice, style, seed, k, used) {
+  if (voice && voice !== "auto" && VOICES[voice]) return voice;
+  if (!ensJazzy(style)) return "auto";                                         /* ジャズ系以外は、曲種の語法のまま */
+  var pool = ENS_POOL[inst] || ["stdswing"], i, n = pool.length, s0 = Math.floor(mvHash(seed || 1, 100 + k) * n);
+  for (i = 0; i < n; i++) { var v = pool[(s0 + i) % n]; if (used.indexOf(inst + ":" + v) < 0) return v; }
+  return pool[s0];
+}
+function ensGuitarProg(voice) {
+  if (/^(paco|dimeola|tomatito|django|nunez|chicuelo|villalobos|yamashita|sabicas|tarrega)$/.test(voice)) return 24;
+  if (voice === "mclaughlin" || voice === "holdsworth" || voice === "schon") return 25;
+  if (/^(pass|wes|christian|burrell|kessel|martino|lowe|stdswing|bireli|rosenberg)$/.test(voice)) return 26;
+  return 27;
+}
+/* ギターに弾ける形へ：同時の音は最大4つ・幅14半音以内・E2〜D5 */
+function ensGuitarize(notes, vs) {
+  var ns = notes.slice().sort(function (a, b) { return a.t - b.t || a.p - b.p; }), out = [], i = 0;
+  while (i < ns.length) {
+    var j = i, grp = []; while (j < ns.length && ns[j].t - ns[i].t < 0.06) { grp.push(ns[j]); j++; }
+    var ps = [], seen = {};
+    grp.forEach(function (n) { var p = n.p; while (p > 74) p -= 12; while (p < 40) p += 12; if (!seen[p]) { seen[p] = 1; ps.push({ p: p, n: n }); } });
+    ps.sort(function (a, b) { return a.p - b.p; });
+    while (ps.length > 1 && ps[ps.length - 1].p - ps[0].p > 14) ps.pop();
+    while (ps.length > 4) ps.splice(1, 1);
+    ps.forEach(function (x) { var o = {}, k; for (k in x.n) o[k] = x.n[k]; o.p = x.p; o.v = Math.max(20, Math.round((x.n.v || 80) * (vs || 0.85))); out.push(o); });
+    i = j;
+  }
+  return out;
+}
+function generateEnsemble(opt) {
+  var E = opt.ensemble, PL = E.players.slice(0, 5), N = PL.length, style = opt.style, seed = opt.seed || 1;
+  var rhythm = E.rhythm || (opt.useDrums === false ? "bass" : "full"), hasDr = rhythm === "full", beats = 4;
+  var SE = Math.max(1, Math.round(E.soloEach || 2)), TR = E.trades == null ? 1 : Math.max(0, Math.round(E.trades)), TB = Math.max(1, Math.round(E.tradeBars || 4));
+  var used = [], P = PL.map(function (p, k) {
+    var inst = (p && p.inst && ENS_JP[p.inst]) ? p.inst : "guitar", v = ensPickVoice(inst, p && p.voice, style, seed, k, used);
+    used.push(inst + ":" + v); return { inst: inst, voice: v };
+  });
+  var order = (E.order && E.order.length) ? E.order : null, soloOrder = [], k0, j0;
+  for (k0 = 0; k0 < N; k0++) for (j0 = 0; j0 < SE; j0++) soloOrder.push(order ? order[k0 % order.length] % N : k0);
+  var plan = soloOrder.map(function () { return "solo"; });
+  for (k0 = 0; k0 < TR; k0++) plan.push(hasDr ? "trade:" + TB : "solo");
+  var nSolo = soloOrder.length;
+  var S = P.map(function (p) {
+    var o = JSON.parse(JSON.stringify(opt)); delete o.ensemble; delete o.voices;
+    o.voice = p.voice; o.leadInst = p.inst; o.arrange = true; o.chorusPlan = plan; o.solos = plan.length; o.outhead = true; o.useDrums = hasDr;
+    return generate(o);
+  });
+  var base = S[0], sections = base.sections, MEL = ["mel"], SOL = ["solo"];
+  var Mreal = sections.filter(function (x) { return x.kind === "solo"; }).length;
+  if (Mreal !== nSolo + (hasDr ? 0 : TR)) { soloOrder = []; for (k0 = 0; k0 < Mreal; k0++) soloOrder.push(Math.min(N - 1, Math.floor(k0 * N / Math.max(1, Mreal)))); nSolo = Mreal; }      /* ソロの数が曲種で決まる場合は、人数で割り振る */
+  var wl = [], markW = function (i, a, b) { (wl[i] = wl[i] || []).push([a, b]); }, mark0 = function (a, b) { markW(0, a, b); };
+  var stemOf = function (s, id) { var x = s.stems.filter(function (q) { return q.id === id; })[0]; return x || { notes: [], extra: [] }; };
+  var IDS = ["mel", "solo", "pl3", "pl4", "pl5"];
+  var G = P.map(function (p, i) {
+    var prog = p.inst === "piano" ? 0 : (p.inst === "guitar" ? ensGuitarProg(p.voice) : (INSTR[p.inst] && INSTR[p.inst].gm != null ? INSTR[p.inst].gm : 0));
+    return { id: IDS[i], name: ENS_JP[p.inst] + " " + (i + 1), jp: ENS_JP[p.inst] + (i + 1) + "（" + ensVoiceName(p.voice) + "）", prog: prog, ch: i, notes: [], extra: [] };
+  });
+  var baseComp = stemOf(base, "comp"), compOut = [];
+  var jz = ensJazzy(style), chordal = function (i) { return jz && (P[i].inst === "piano" || P[i].inst === "guitar"); };     /* ジャズ系以外（メタル等）は、伴奏のリフを曲種のまま別パートに残す */
+  var compRot = 0;
+  var grab = function (dst, src, ids, a, b, vs, ex) {
+    ids.forEach(function (id) {
+      var st = stemOf(src, id);
+      st.notes.forEach(function (n) { if (n.t < a - 1e-6 || n.t >= b - 1e-6) return; var o = {}, q; for (q in n) o[q] = n[q]; o.d = Math.max(0.05, Math.min(n.d, b - n.t)); if (vs && vs !== 1) o.v = Math.max(20, Math.min(118, Math.round((n.v || 80) * vs))); dst.push(o); });
+      if (ex) (st.extra || []).forEach(function (n) { if (n.t >= a - 1e-6 && n.t < b - 1e-6) dst.extra.push(n); });
+    });
+  };
+  var putLead = function (i, src, ids, a, b, vs) {
+    var tmp = [], dummy = { notes: tmp, extra: G[i].extra };
+    var arr = []; grab({ push: function (o) { arr.push(o); }, extra: G[i].extra }, src, ids, a, b, vs, true);
+    arr.forEach(function (o) { G[i].notes.push(o); });
+  };
+  var putComp = function (lead, a, b, own) {                                   /* いま弾いていないコード楽器が伴奏。いなければ自分、どちらもなければ元の伴奏 */
+    var cand = [], i; for (i = 0; i < N; i++) if (i !== lead && chordal(i)) cand.push(i);
+    var c = own ? (chordal(lead) ? lead : -1) : (cand.length ? cand[compRot++ % cand.length] : (chordal(lead) ? lead : -1)), arr = [];
+    if (c < 0) { grab({ push: function (o) { compOut.push(o); } }, base, ["comp"], a, b, 1, false); return; }
+    grab({ push: function (o) { arr.push(o); } }, S[c], ["comp"], a, b, 1, false);
+    if (P[c].inst === "guitar") arr = ensGuitarize(arr, 0.85);
+    arr.forEach(function (o) { G[c].notes.push(o); });
+  };
+  var soloK = 0, headK = 0, heads = sections.filter(function (s) { return s.kind === "head"; }).length, tradeU = 0, notes = [];
+  var desc = { head1: "", solos: [], trade: [], last: "" };
+  sections.forEach(function (sec) {
+    var a = sec.at, b = sec.at + sec.beats, kind = sec.kind, i;
+    if (kind === "solo") {
+      var ld = soloOrder.length ? soloOrder[Math.min(soloK, soloOrder.length - 1)] : 0; if (soloK >= nSolo) ld = tradeU++ % N;   /* ドラムなしの4バース枠 */
+      if (soloK >= nSolo && !hasDr) {                                     /* ドラムなし：1コーラスを TB 小節ずつ、奏者が順番に */
+        var u, nU = Math.max(1, Math.round(sec.beats / (TB * beats)));
+        for (u = 0; u < nU; u++) { var pl = (u + (tradeU - 1)) % N, ua = a + u * TB * beats, ub = Math.min(b, ua + TB * beats); putLead(pl, S[pl], SOL, ua, ub, 1); putComp(pl, ua, ub); markW(pl, ua, ub); }
+        desc.trade.push(nU + "回（" + TB + "小節ずつ）");
+      } else { putLead(ld, S[ld], SOL, a, b, 1); putComp(ld, a, b); markW(ld, a, b); if (soloK < nSolo) desc.solos.push(ld); }
+      soloK++;
+    } else if (kind === "trade") {
+      var tl = TB * beats, nu = Math.max(1, Math.round(sec.beats / tl)), u2, seq = [];
+      for (u2 = 0; u2 < nu; u2++) {
+        var ua2 = a + u2 * tl, ub2 = Math.min(b, ua2 + tl);
+        if (u2 % 2 === 0) { var pl2 = tradeU++ % N; putLead(pl2, S[pl2], SOL, ua2, ub2, 1); putComp(pl2, ua2, ub2); markW(pl2, ua2, ub2); seq.push(pl2); } else seq.push("D");
+      }
+      desc.trade.push(seq.map(function (x) { return x === "D" ? "ドラム" : ENS_JP[P[x].inst] + (x + 1); }).join("→"));
+    } else if (kind === "head" && headK++ > 0 && headK === heads) {         /* ラストテーマ：全員のユニゾン（1人目の旋律を、各楽器の音域に合わせて） */
+      putLead(0, base, MEL, a, b, 1); putComp(0, a, b, true); mark0(a, b);
+      for (i = 1; i < N; i++) {
+        var arr2 = []; grab({ push: function (o) { arr2.push(o); } }, base, MEL, a, b, 0.9, false);
+        var lo = P[i].inst === "guitar" ? 52 : (P[i].inst === "piano" ? 55 : (INSTR[P[i].inst] && INSTR[P[i].inst].lo) || 55), hi = P[i].inst === "guitar" ? 84 : (P[i].inst === "piano" ? 96 : (INSTR[P[i].inst] && INSTR[P[i].inst].hi) || 90);
+        arr2.forEach(function (o) { var p = o.p; while (p > hi) p -= 12; while (p < lo) p += 12; o.p = p; o.t += 0.012 * i; G[i].notes.push(o); });
+      }
+      desc.last = "全員でユニゾン";
+    } else {                                                               /* イントロ・最初のテーマ・タグなど：1人目 */
+      putLead(0, base, kind === "tag" || kind === "outro" ? ["mel", "solo"] : MEL, a, b, 1); putComp(0, a, b); mark0(a, b);
+      if (kind === "head" && !desc.head1) desc.head1 = "1";
+    }
+  });
+  G.forEach(function (s) { s.notes.sort(function (x, y) { return x.t - y.t || x.p - y.p; }); });
+  var keep = base.stems.filter(function (s) { return s.id !== "mel" && s.id !== "solo" && s.id !== "comp" && !(rhythm === "none" && (s.id === "bass" || s.id === "drums" || s.id === "perc")) && !(rhythm === "bass" && (s.id === "drums" || s.id === "perc")); });
+  var inW = function (i, t) { var q, w = wl[i] || []; for (q = 0; q < w.length; q++) if (t >= w[q][0] - 1e-6 && t < w[q][1] - 1e-6) return true; return false; };
+  keep = keep.map(function (s2) {                                           /* ツインのハモリ（3度・6度など）は、いま弾いている奏者のソロに合わせて、その奏者の曲のものを使う。リフのハモリ・リフはそのまま */
+    var tx = (s2.name || "") + (s2.jp || ""); if (!(/harmony|twin/i.test(tx) || /ハモリ|ツイン|ハーモニー/.test(tx)) || (/riff|リフ/i.test(tx) && !/twin|ツイン/i.test(tx))) return s2;
+    var c2 = Object.assign({}, s2), q; c2.notes = []; c2.extra = [];
+    for (q = 0; q < N; q++) { var sq = stemOf(S[q], s2.id); sq.notes.forEach(function (n) { if (inW(q, n.t)) c2.notes.push(n); }); (sq.extra || []).forEach(function (n) { if (inW(q, n.t)) c2.extra.push(n); }); }
+    c2.notes.sort(function (x, y) { return x.t - y.t || x.p - y.p; }); return c2;
+  });
+  var out = G.slice(); if (compOut.length) out.push(Object.assign({}, baseComp, { notes: compOut.sort(function (x, y) { return x.t - y.t || x.p - y.p; }) }));
+  var song = base; song.stems = out.concat(keep);
+  var nm = P.map(function (p, i) { return ENS_JP[p.inst] + (i + 1) + "＝" + ensVoiceName(p.voice); });
+  var band = { 2: "デュオ", 3: "トリオ", 4: "カルテット", 5: "クィンテット" };
+  var nTot = N + (rhythm === "full" ? 2 : (rhythm === "bass" ? 1 : 0)), twinG = (N === 2 && P[0].inst === "guitar" && P[1].inst === "guitar" && rhythm === "full"), bandName = { 2: "デュオ", 3: "トリオ", 4: "カルテット", 5: "クィンテット", 6: "セクステット", 7: "セプテット" }[nTot] || (nTot + "人編成");
+  if (twinG) bandName = "ツインギター・" + bandName;
+  song.opt.ensemble = { players: P, soloEach: SE, trades: TR, tradeBars: TB, rhythm: rhythm }; song.opt.voice = P[0].voice; song.opt.leadInst = P[0].inst; song.ensembleNames = nm; song.voiceNames = P.map(function (p) { return p.voice; });
+  if (song.explain && song.explain.push) {
+    song.explain.push("【編成：" + bandName + "】" + nm.join("／") + (rhythm === "full" ? "／ベース／ドラム" : (rhythm === "bass" ? "／ベース" : "")) + "。テーマ（初め）＝" + nm[0].split("＝")[0] + "、ソロ＝" + soloOrder.map(function (x, q) { return (q + 1) + "回目＝" + ENS_JP[P[x].inst] + (x + 1); }).join("、") +
+      (desc.trade.length ? "、4バース＝" + desc.trade.join(" ／ ") : "") + "、ラストテーマ＝" + (desc.last || "1人目") + (jz ? "。伴奏は、弾いていないコード楽器（ピアノ／ギター）が担当。" : "。リフ・伴奏・ハモリは曲種のまま（ツインのハモリは、弾いている奏者のソロに合わせる）。"));
+  }
+  return song;
+}
 function generate(opt) {
   if (opt && (opt.style === "latinodd" || opt.style === "brazilodd")) { var o3 = Object.assign({}, opt, { style: "odd" }); if (!o3.voice || o3.voice === "auto") o3.voice = opt.style === "latinodd" ? "corea" : "jobim"; return oddPercPost(generate(o3), opt, opt.style === "latinodd" ? "latin" : "brazil"); }
   if (opt && opt.style === "israeli") { var o2 = Object.assign({}, opt, { style: "odd" }); if (!o2.voice || o2.voice === "auto") o2.voice = "arabic"; return israeliPost(generate(o2), opt); }
   if (opt && opt.style === "oddmetal") { opt = Object.assign({}, opt, { style: "djent", oddMetal: true }); }
+  if (opt && opt.ensemble && opt.ensemble.players && opt.ensemble.players.length >= 2 && !PERSONA && VAR_DEPTH === 0) return generateEnsemble(opt);
   if (opt && opt.voices && opt.voices.length >= 2 && !PERSONA && VAR_DEPTH === 0) return generateMulti(opt);
   if (opt && opt.story && !PERSONA && VAR_DEPTH === 0 && STYLES[opt.style] && /^(djent|thrash|death|melodeath|black)$/.test(opt.style)) return generateStory(opt);
   if (opt && opt.oddMetal && !PERSONA && VAR_DEPTH === 0 && STYLES[opt.style] && /^(djent|thrash|death|melodeath|black)$/.test(opt.style)) return generateOddMetal(opt);
@@ -28316,9 +28606,9 @@ VOICE_PROFILE.parker = { reg: 2, span: 1.25, dens: 1.45, leg: 0.78, stac: 0.60, 
 /* hancock：休み 67%・1 拍 0.8 音・和音の音 67%・16 分の格子 1111 が 14%・1010 が 23%（短い動機を 16 分で刻む） */
 VOICE_PROFILE.hancock = { reg: 1, span: 1.15, dens: 0.85, leg: 0.66, stac: 0.60, ahead: 0.000, rest: 1.6, phr: [2, 3, 4], slide: 0.04, vib: 0.2, land: "nine", sc: "modal", start: [0, 0.5, 0.75], rep: 0.22, bend: 0, nps: 9 };
 /* evh：和音の音 69%・3 度 21%・4〜5 度 14%・句 36 音（リフの反復）・平均の高さ 76 */
-VOICE_PROFILE.evh = { reg: 3, span: 1.30, dens: 1.20, leg: 0.70, stac: 0.60, ahead: -0.006, rest: 0.8, phr: [4, 6, 8], slide: 0.25, vib: 1.4, land: "root", sc: "blues", start: [0, 0.5], rep: 0.14, bend: 1.6, nps: 12 };
+VOICE_PROFILE.evh = { reg: 3, span: 1.30, dens: 1.20, leg: 0.70, stac: 0.60, ahead: -0.006, rest: 1.1, phr: [4, 6, 8], slide: 0.25, vib: 1.4, land: "root", sc: "blues", start: [0, 0.5], rep: 0.30, bend: 1.6, nps: 12 };
 /* mj：16 分の格子 1111 が 35%・1011 が 14%・同音 18%・和音の音 62%（短いフックを 16 分で繰り返す） */
-VOICE_PROFILE.mj = { reg: 1, span: 1.00, dens: 1.15, leg: 0.45, stac: 0.80, ahead: 0.000, rest: 1.0, phr: [2, 2, 4], slide: 0.12, vib: 0.6, land: "root", sc: "blues", start: [0.25, 0.5, 0], rep: 0.32, bend: 0.4, nps: 9 };
+VOICE_PROFILE.mj = { reg: 1, span: 1.00, dens: 0.8, leg: 0.45, stac: 0.80, ahead: 0.000, rest: 2.2, phr: [2, 2, 4], slide: 0.12, vib: 0.6, land: "root", sc: "blues", start: [0.25, 0.5, 0], rep: 0.38, bend: 0.4, nps: 9 };
 (function () {
   function pool(st, arr) { VOICE_POOL[st] = (VOICE_POOL[st] || []).concat(arr); }
   pool("bebop", ["parker", "parker"]); pool("modern", ["hancock"]); pool("fu_funk", ["hancock", "hancock", "mj", "jbrown", "wonder"]);
@@ -32128,7 +32418,7 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 711;
+var BUILD_NO = 715;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
 var GEN_NO = 251;
 function r3(x) { return Math.round(x * 1000) / 1000; }
