@@ -76,6 +76,177 @@
   "coverKind": "generated"
  },
  {
+  "id": "2026-12-24_thrash_rk_hard_d",
+  "date": "2026-12-24",
+  "style": "thrash",
+  "styleShort": "ロック",
+  "styleLabel": "ロック（インストゥルメンタル）",
+  "form": "rk_hard_d",
+  "formLabel": "リフ → テーマ → サビ → ギターソロ → 全音上げのサビ（72小節）",
+  "title": "Redline Horizon (Em)",
+  "key": "Em",
+  "tempo": 150,
+  "tempoGenerated": 150,
+  "bars": 73,
+  "seed": 20261224,
+  "gen": 256,
+  "stems": [
+   {
+    "id": "mel",
+    "prog": 30
+   },
+   {
+    "id": "gtr2",
+    "prog": 30
+   },
+   {
+    "id": "solo",
+    "prog": 30
+   },
+   {
+    "id": "comp",
+    "prog": 30
+   },
+   {
+    "id": "gtr3",
+    "prog": 30
+   },
+   {
+    "id": "bass",
+    "prog": 34
+   },
+   {
+    "id": "drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "C",
+   "D",
+   "Em",
+   "Em",
+   "C",
+   "D",
+   "C",
+   "D",
+   "Bsus4",
+   "B",
+   "Em",
+   "C",
+   "G",
+   "D",
+   "Em",
+   "C",
+   "G",
+   "D",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "Em",
+   "C",
+   "D",
+   "Em",
+   "Em",
+   "C",
+   "B",
+   "Em",
+   "C",
+   "G",
+   "D",
+   "C",
+   "D",
+   "Em",
+   "B",
+   "C",
+   "D",
+   "Bsus4",
+   "B",
+   "F#m",
+   "D",
+   "A",
+   "E",
+   "F#m",
+   "D",
+   "A",
+   "E",
+   "F#m",
+   "D",
+   "A",
+   "E",
+   "F#m",
+   "D",
+   "A",
+   "E",
+   "F#m",
+   "F#m",
+   "F#m",
+   "F#m",
+   "F#m"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Original instrumental. MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-24_thrash_rk_hard_d/2026-12-24_thrash_rk_hard_d_midi-set.zip",
+   "midi": "demos/2026-12-24_thrash_rk_hard_d/2026-12-24_thrash_rk_hard_d_all.mid",
+   "info": "demos/2026-12-24_thrash_rk_hard_d/info.md"
+  },
+  "playable": {
+   "ch0": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch1": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 10
+   },
+   "ch2": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch5": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch6": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-24_thrash_rk_hard_d/2026-12-24_thrash_rk_hard_d.mp3",
+  "scorePages": [
+   "scores/2026-12-24_thrash_rk_hard_d-1.png"
+  ],
+  "cover": "covers/2026-12-24_thrash_rk_hard_d.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-23_israeli_odd11",
   "date": "2026-12-23",
   "style": "israeli",
