@@ -240,11 +240,12 @@
    }
   },
   "audio": "demos/2026-12-24_thrash_rk_hard_d/2026-12-24_thrash_rk_hard_d.mp3",
-  "scorePages": [
-   "scores/2026-12-24_thrash_rk_hard_d-1.png"
-  ],
   "cover": "covers/2026-12-24_thrash_rk_hard_d.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-24_thrash_rk_hard_d-1.png",
+   "scores/2026-12-24_thrash_rk_hard_d-2.png"
+  ]
  },
  {
   "id": "2026-12-23_israeli_odd11",
