@@ -1,5 +1,81 @@
 [
  {
+  "id": "2026-12-24_latinodd_odd7",
+  "date": "2026-12-24",
+  "style": "latinodd",
+  "styleShort": "ラテン変拍子",
+  "styleLabel": "ラテン変拍子（7拍子：クラーベ風の打ち・カンパーナ・トゥンバオ・グアヒーオ、ピアノ・トリオ）",
+  "form": "odd7",
+  "formLabel": "テーマ → アドリブ（7コーラス）→ テーマ（7拍子）・約7分43秒",
+  "title": "Soleil Brisé (Gm)",
+  "key": "Gm",
+  "tempo": 156,
+  "tempoGenerated": 156,
+  "bars": 172,
+  "seed": 20261230,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 0
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 0
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 4
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Gm9",
+   "G#maj7",
+   "Gm9",
+   "G#maj7",
+   "Gm7",
+   "F7(#11)",
+   "Gm9",
+   "Gm9",
+   "Gm9",
+   "G#maj7",
+   "Cm11",
+   "G#maj7",
+   "D9",
+   "Gm9",
+   "F7(#11)",
+   "Am7",
+   "D7",
+   "Gm9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-24_latinodd_odd7/2026-12-24_latinodd_odd7_midi-set.zip",
+   "midi": "demos/2026-12-24_latinodd_odd7/2026-12-24_latinodd_odd7_all.mid",
+   "info": "demos/2026-12-24_latinodd_odd7/info.md"
+  },
+  "audio": "demos/2026-12-24_latinodd_odd7/2026-12-24_latinodd_odd7.mp3",
+  "scorePages": [
+   "scores/2026-12-24_latinodd_odd7-1.png"
+  ],
+  "cover": "covers/2026-12-24_latinodd_odd7.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-23_israeli_odd11",
   "date": "2026-12-23",
   "style": "israeli",
