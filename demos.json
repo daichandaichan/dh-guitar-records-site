@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-25_indian_prayer-bihag",
+  "date": "2026-12-25",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "祈り（ラーガ：ビハーグ）：観音菩薩の真言 → 光明真言 → 南無大師遍照金剛・約7分",
+  "title": "Christmas Night Prayer in Bihag",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 3,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-25_indian_prayer-bihag/info.md"
+  },
+  "audio": "demos/2026-12-25_indian_prayer-bihag/prayer.mp3",
+  "cover": "covers/2026-12-25_indian_prayer-bihag.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-25_chaos_jingle",
   "date": "2026-12-25",
   "style": "chaos",
