@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-25_chaos_jingle",
+  "date": "2026-12-25",
+  "style": "chaos",
+  "styleShort": "ぶっ飛び",
+  "styleLabel": "ぶっ飛び（クリスマス）",
+  "form": "custom",
+  "formLabel": "予測不能のジングルベル（オルゴール → メタル → ボサ → 7/8 → ポルカ → ワルツ → 5/4 → 全員集合）・約3分",
+  "title": "Merry Christmas Swing",
+  "key": "D",
+  "tempo": 160,
+  "tempoGenerated": 160,
+  "seed": 1,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-25_chaos_jingle/info.md"
+  },
+  "audio": "demos/2026-12-25_chaos_jingle/jingle.mp3",
+  "cover": "covers/2026-12-25_chaos_jingle.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-25_swing_standard32",
   "date": "2026-12-25",
   "style": "swing",
