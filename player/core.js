@@ -7253,6 +7253,7 @@ var ROUTE_EXTRA = [
   { id: "ct_mantra", jp: "マントラ（2台のピアノ＋リング変調：和と差の音）", w: 14, st: /^contemporary$/, ct: 27 },
   { id: "ct_intuitive", jp: "直観音楽（言葉の指示：各奏者が非常に長い音を、自分の時間で）", w: 12, st: /^contemporary$/, ct: 28 },
   { id: "ct_refrain", jp: "Refrain（点描の曲に、ルフランを1か所だけ差し込む）", w: 12, st: /^contemporary$/, ct: 29 },
+  { id: "ct_forte", jp: "セット・コンプレックス（フォート『無調音楽の構造』：中心のセットの仲間だけで作る）", w: 18, st: /^contemporary$/, ct: 30 },
   { id: "ct_boulez2p", jp: "二台のピアノ（ブーレーズ型・《構造 Ia》：音列の行列で全部を決める）", w: 26, st: /^contemporary$/, ct: 15 },
   { id: "ct_kontra", jp: "縮約（シュトックハウゼン《コントラ・プンクテ》：楽器が脱落し、最後はピアノだけ）", w: 16, st: /^contemporary$/, ct: 16 },
   { id: "ct_zeit", jp: "時間の尺度（木管五重奏：5声が別々のテンポ）", w: 16, st: /^contemporary$/, ct: 17 },
@@ -8084,6 +8085,7 @@ var HORN_SETS = {
   sax:     { lead: 65, progs: [65, 66, 67], names: ["Alto Sax 2", "Tenor Sax", "Bari Sax"], jp: ["アルト・サックス2（ハモリ）", "テナー・サックス（ハモリ）", "バリトン・サックス（ハモリ）"], leadJp: "サックス・セクションの旋律（アルト）" },
   brass:   { lead: 56, progs: [56, 57, 57], names: ["Trumpet 2", "Trombone", "Trombone 2"], jp: ["トランペット2（ハモリ）", "トロンボーン（ハモリ）", "トロンボーン2（ハモリ）"], leadJp: "ブラス・セクションの旋律（トランペット）" },
   strings: { lead: 40, progs: [40, 41, 42], names: ["Violin 2", "Viola", "Cello"], jp: ["ヴァイオリン2（ハモリ）", "ヴィオラ（ハモリ）", "チェロ（ハモリ）"], leadJp: "弦の旋律（ヴァイオリン）" },
+  gil:     { lead: 56, progs: [60, 57, 71], names: ["French Horn", "Trombone", "Bass Clarinet"], jp: ["フレンチ・ホルン（ハモリ）", "トロンボーン（ハモリ）", "バス・クラリネット（ハモリ）"], leadJp: "柔らかい管の旋律（フリューゲルホルンの役・トランペット音色）" },
   mix:     { lead: 65, progs: [56, 57, 66], names: ["Trumpet", "Trombone", "Tenor Sax"], jp: ["トランペット（ハモリ）", "トロンボーン（ハモリ）", "テナー・サックス（ハモリ）"], leadJp: "管の混成の旋律（アルト・サックス）" }
 };
 var HORN_CH = [10, 12, 14], HORN_AUTO = { swing: 0.4, bebop: 0.3, ballad: 0.35 }, HORN_STY = ["swing", "bebop", "ballad", "soul", "organjazz", "modern", "fusion", "gypsy", "bossa", "waltz"];
@@ -20940,9 +20942,9 @@ function ctSchoenbergForm(R, ai, C, total, q) {
 function ctHelikopter(R, ai, C, total, q) {
   var rates = [8.0, 9.3, 10.9, 12.4], pool = ctPool(C.pcs, 48, 96), voices = [], vi;
   for (vi = 0; vi < Math.min(4, ai.length); vi++) {
-    var inst = ai[vi], rate = rates[vi % 4] * (0.9 + R.f() * 0.2), dt = 1 / rate, v = [], t = vi * 1.7, cur = ctNear(pool, Math.round((inst.lo + inst.hi) / 2) + R.i(7) - 3), nextMove = t + 3 + R.f() * 6, per = 18 + R.f() * 30, ph = R.f() * 6.28, cnt = 0;
+    var inst = ai[vi], rate = rates[vi % 4] * (0.9 + R.f() * 0.2), dt = 1 / rate, v = [], t = vi * 1.7, cur = ctNear(pool, Math.round((inst.lo + inst.hi) / 2) + R.i(7) - 3).m, nextMove = t + 3 + R.f() * 6, per = 18 + R.f() * 30, ph = R.f() * 6.28, cnt = 0;
     while (t < total && cnt < 6000) {
-      if (t >= nextMove) { cur = ctNear(pool, cur + (R.chance(0.5) ? 1 : -1) * (1 + R.i(4))); cur = ctFold(cur, inst.lo + 4, inst.hi - 4); nextMove = t + 3 + R.f() * 8; }
+      if (t >= nextMove) { cur = ctNear(pool, cur + (R.chance(0.5) ? 1 : -1) * (1 + R.i(4))).m; cur = ctFold(cur, inst.lo + 4, inst.hi - 4); nextMove = t + 3 + R.f() * 8; }
       var env = 0.5 + 0.45 * Math.sin(2 * Math.PI * t / per + ph);
       v.push({ m: cur, pc: ctMod12(cur), t: t, d: dt * 0.92, dyn: Math.max(0.08, Math.min(0.95, 0.1 + 0.85 * env * env)), inst: inst, sec: "HEL" }); t += dt; cnt++;
     }
@@ -20991,7 +20993,7 @@ function ctIntuitive(R, ai, C, total) {
   ai.forEach(function (inst, vi) {
     var v = [], t = R.f() * 12, cnt = 0;
     while (t < total - 8 && cnt < 12) {
-      var L = 18 + R.f() * 50, m = ctNear(pool, ctFold(Math.round((inst.lo + inst.hi) / 2) + R.i(13) - 6, inst.lo, inst.hi));
+      var L = 18 + R.f() * 50, m = ctNear(pool, ctFold(Math.round((inst.lo + inst.hi) / 2) + R.i(13) - 6, inst.lo, inst.hi)).m;
       v.push({ m: m, pc: ctMod12(m), t: t, d: Math.min(L, total - t), dyn: 0.2 + 0.25 * R.f(), inst: inst, sec: "INT" }); t += L + 4 + R.f() * 30; cnt++;
     }
     if (v.length) voices.push(v);
@@ -21004,14 +21006,14 @@ function ctRefrain(R, ai, C, total, q) {
   ai.forEach(function (inst, vi) {
     var v = [], t = vi * 0.9, cnt = 0, reg = Math.round((inst.lo + inst.hi) / 2);
     while (t < total && cnt < 900) {
-      var d = (R.chance(0.35) ? 3 : 1) * q * (0.5 + R.f()), m = ctNear(pool, ctFold(reg + R.i(25) - 12, inst.lo, inst.hi));
+      var d = (R.chance(0.35) ? 3 : 1) * q * (0.5 + R.f()), m = ctNear(pool, ctFold(reg + R.i(25) - 12, inst.lo, inst.hi)).m;
       if (R.chance(0.82)) v.push({ m: m, pc: ctMod12(m), t: t, d: Math.max(0.1, d * 0.8), dyn: 0.25 + R.f() * 0.5, inst: inst, sec: "RF" });
       t += d + R.f() * q * 0.8; cnt++;
     }
     voices.push(v);
   });
   var hi = ai.filter(function (i) { return i.id === "harp"; })[0] || ai[ai.length - 1], rf = [], z;
-  for (z = 0; z < 7; z++) { var m = ctNear(pool, ctFold(88 + R.i(14), hi.lo, hi.hi)); rf.push({ m: m, pc: ctMod12(m), t: pos + z * q * 0.18, d: q * 0.22, dyn: 0.32 + 0.05 * (z % 3), inst: hi, sec: "REFRAIN" }); }
+  for (z = 0; z < 7; z++) { var m = ctNear(pool, ctFold(88 + R.i(14), hi.lo, hi.hi)).m; rf.push({ m: m, pc: ctMod12(m), t: pos + z * q * 0.18, d: q * 0.22, dyn: 0.32 + 0.05 * (z % 3), inst: hi, sec: "REFRAIN" }); }
   voices.forEach(function (v, vi) { if (ctInstOf(v) === hi) voices[vi] = v.filter(function (n) { return n.t < pos - 0.1 || n.t > pos + 1.6; }).concat(rf).sort(function (a, b) { return a.t - b.t; }); });
   return voices;
 }
@@ -21048,6 +21050,124 @@ var CT_COMPOSERS = [
   ,{ n: "シュトックハウゼン型・直観音楽（《7つの日より》：言葉の指示で、各奏者が非常に長い音を、自分の時間で）", ct: { pcs: [0, 2, 4, 7, 9, 10], algo: "harmonic", insts: ["violin", "cello", "flute", "clarinet", "horn", "oboe"], dur: 200, dens: 2, tech: { intuitive: true } } }
   ,{ n: "シュトックハウゼン型・Refrain（ピアノ・ハープ・フルートの点描に、ルフランを1か所だけ差し込む）", ct: { pcs: [0, 1, 3, 4, 6, 7, 9, 10], algo: "serial", insts: ["piano", "harp", "flute"], dur: 150, dens: 3, tech: { refrain: true } } }
 ];
+/* ===================== 『無調音楽の構造』（アレン・フォート）の決まりごと（2026-12-24・#733）=====================
+   付録1のセット名の表（3〜6音。7〜9音は補集合から名前を付ける）と、Kh・類似関係・不変要素・Z関係・補集合を、現代音楽の「セット・コンプレックス」の型に使う。
+   譜例は写していない。表は、音程ベクトルを計算して本の値と照合済み（tools/check_arrbook2.js）。 */
+var CT_FTAB = {
+  3: "012 013 014 015 016 024 025 026 027 036 037 048",
+  4: "0123 0124 0134 0125 0126 0127 0145 0156 0167 0235 0135 0236 0136 0237 Z0146 0157 0347 0147 0148 0158 0246 0247 0257 0248 0268 0358 0258 0369 Z0137",
+  5: "01234 01235 01245 01236 01237 01256 01267 02346 01246 01346 02347 Z01356 01248 01257 01268 01347 Z01348 Z01457 01367 01378 01458 01478 02357 01357 02358 02458 01358 02368 01368 01468 01369 01469 02468 02469 02479 Z01247 Z03458 Z01258",
+  6: "012345 012346 Z012356 Z012456 012367 Z012567 012678 023457 012357 Z013457 Z012457 Z012467 Z013467 013458 012458 014568 Z012478 012578 Z013478 014589 023468 012468 Z023568 Z013468 Z013568 Z013578 013469 Z013569 Z013689 013679 013589 024579 023579 013579 02468A Z012347 Z012348 Z012378 Z023458 Z012358 Z012368 Z012369 Z012568 Z012569 Z023469 Z012469 Z012479 Z012579 Z013479 Z014679"
+};
+var CT_FN = {}, CT_FC = {}, CT_FALIAS = { "7-35": "全音階", "7-32": "和声的短音階", "7-34": "旋律的短音階", "5-35": "五音音階", "6-35": "全音音階", "8-28": "オクタトニック", "6-20": "ヘキサトニック", "6-34": "神秘和音", "6-1": "半音階の6音", "4-28": "減7" };
+function ctKeyOf(p) { return ctPrimeForm(p).join(","); }
+function ctComp(p) { var o = [], i; for (i = 0; i < 12; i++) if (p.indexOf(i) < 0) o.push(i); return o; }
+(function () {
+  [3, 4, 5, 6].forEach(function (n) {
+    CT_FTAB[n].split(" ").forEach(function (s, i) {
+      var z = s.charAt(0) === "Z", p = s.replace("Z", "").split("").map(function (c) { return parseInt(c, 16); }), nm = "-" + (z ? "Z" : "") + (i + 1);
+      CT_FN[ctKeyOf(p)] = n + nm; CT_FC[n + nm] = p;
+      if (n < 6) { var c = ctComp(p); CT_FN[ctKeyOf(c)] = (12 - n) + nm; CT_FC[(12 - n) + nm] = c; }
+    });
+  });
+  CT_FORTE = {}; Object.keys(CT_FN).forEach(function (k) { CT_FORTE[k] = CT_FN[k] + (CT_FALIAS[CT_FN[k]] ? " " + CT_FALIAS[CT_FN[k]] : ""); });
+  CT_PRESETS.forEach(function (p) { if (p.n === "Z23") p.n = "6-Z50"; });          /* 名前の誤りを直した（0,1,3,6,7,10 の分類は 6-Z50） */
+})();
+function ctFname(p) { return CT_FN[ctKeyOf(p)] || (ctUniq(p).length + "音"); }
+function ctSubsets(p, k) {
+  var out = [], n = p.length, m, i;
+  for (m = 1; m < (1 << n); m++) { var s = []; for (i = 0; i < n; i++) if (m & (1 << i)) s.push(p[i]); if (s.length === k) out.push(s); }
+  return out;
+}
+function ctHasSub(big, key, k) { return ctSubsets(big, k).some(function (s) { return ctKeyOf(s) === key; }); }
+/* Kh：S が T にも T の補集合にも入る（|S|<|T|≦6）。6音どうしは対象外 */
+function ctInKh(S, T) {
+  var a = S.length < T.length ? S : T, b = S.length < T.length ? T : S; if (a.length === b.length) return false;
+  var k = ctKeyOf(a); return ctHasSub(b, k, a.length) && ctHasSub(ctComp(b), k, a.length);
+}
+/* 音程ベクトルの類似：R1（4か所一致＋残りが入れかわり）／R2（4か所一致）／R0（一致なし） */
+function ctSimRel(A, B) {
+  var a = ctIntervalVector(A), b = ctIntervalVector(B), same = 0, i, rest = [];
+  for (i = 0; i < 6; i++) if (a[i] === b[i]) same++; else rest.push(i);
+  if (same === 6) return "Z"; if (same === 0) return "R0"; if (same !== 4) return "";
+  return a[rest[0]] === b[rest[1]] && a[rest[1]] === b[rest[0]] ? "R1" : "R2";
+}
+function ctCommon(a, b) { return a.filter(function (x) { return b.indexOf(x) >= 0; }); }
+/* 移高・転回の全部の形の中から、ref との共通音が want（"max"／"min"）になる形を選ぶ。ref と同じ集合は除く */
+function ctBestForm(R, p, ref, want, kinds) {
+  var c = [], best = want === "max" ? -1 : 99, t;
+  kinds.forEach(function (k) { for (t = 0; t < 12; t++) { var q = ctUniq(ctOp({ t: k, n: t }, p)); if (q.join() === ctUniq(ref).join()) continue; var n = ctCommon(q, ref).length; if (want === "max" ? n > best : n < best) { best = n; c = []; } if (n === best) c.push({ pcs: q, op: k + t, inv: n }); } });
+  return c[R.i(c.length)];
+}
+var CT_NEXUS = ["6-Z19", "6-Z44", "6-Z43", "6-Z17", "6-5", "6-Z13", "6-Z42", "6-27", "6-30", "6-18", "6-Z28", "6-Z29", "6-21", "6-34", "6-16", "6-Z10", "6-Z24", "6-Z46", "6-31", "6-15"];
+function ctForteForm(R, ai, C, total, q) {
+  var nx = (C.pcs.length >= 5 && C.pcs.length <= 7) ? C.pcs.slice() : ctOp({ t: "T", n: R.i(12) }, CT_FC[R.pick(CT_NEXUS)]); if (nx.length === 7) nx = ctComp(nx);
+  var name = ctFname(nx), Z = null, iv = ctIntervalVector(nx).join();
+  if (/Z/.test(name)) Object.keys(CT_FC).forEach(function (k) { if (CT_FC[k].length === nx.length && k !== name && ctIntervalVector(CT_FC[k]).join() === iv) Z = k; });
+  var S = [], s1 = ctBestForm(R, nx, nx, "max", ["T"]), dev, devWhy;
+  if (Z) { dev = ctBestForm(R, CT_FC[Z], s1.pcs, "max", ["T", "I"]); devWhy = "Z関係（音程の内容が同じで、形が違う）"; }
+  else {
+    var near = Object.keys(CT_FC).filter(function (k) { return CT_FC[k].length === nx.length && /^R[12]$/.test(ctSimRel(CT_FC[k], nx)); }), pk = near.length ? R.pick(near) : name;
+    dev = ctBestForm(R, CT_FC[pk] || nx, s1.pcs, "max", ["T", "I"]); devWhy = near.length ? "類似関係 " + ctSimRel(CT_FC[pk], nx) + "（音程の内容がよく似ている）" : "転回";
+  }
+  var rec = ctBestForm(R, nx, nx, "max", ["I"]) || { pcs: nx.slice(), op: "T0", inv: nx.length };
+  S.push({ pcs: ctUniq(nx), why: "中心のセット" }, { pcs: s1.pcs, why: s1.op + "（共通音" + s1.inv + "）" }, { pcs: dev.pcs, why: devWhy }, { pcs: ctComp(nx), why: "補集合（中心と合わせて12音）" }, { pcs: rec.pcs, why: rec.op + "（共通音" + rec.inv + "）" }, { pcs: ctUniq(nx), why: "中心へ戻る" });
+  var byInst = {}, last = {}, held = null, segs = [], motif = ctShuffle(R, S[0].pcs), motIv = motif.map(function (x) { return ctMod12(x - motif[0]); });
+  ai.forEach(function (v) { byInst[v.id] = []; });
+  var mono = ai.filter(function (v) { return v.id !== "piano" && v.id !== "piano2" && v.id !== "harp"; }); if (!mono.length) mono = ai.slice();
+  var keys = ai.filter(function (v) { return mono.indexOf(v) < 0; });
+  var put = function (inst, m, t, d, dyn, sec) { if (t >= total - 0.05 || d < 0.05) return null; m = ctFold(m, inst.lo, inst.hi); var o = { m: m, pc: ctMod12(m), t: t, d: Math.min(d, total - t), dyn: Math.max(0.12, Math.min(0.97, dyn)), inst: inst, sec: sec }; byInst[inst.id].push(o); return o; };
+  CT_SECS.forEach(function (sec, si) {
+    var a = sec.r0 * total, z = sec.r1 * total, U = S[si].pcs, peak = si === 3, ref = U.length < 5 ? U : (U.length > 6 ? ctComp(U) : U), pool = [], k;
+    for (k = 3; k <= Math.min(5, U.length - 1); k++) ctSubsets(U, k).forEach(function (s) { if (ctInKh(s, ref)) pool.push(s); });
+    S[si].a = a; S[si].z = z; S[si].name = ctFname(U); S[si].kh = pool.length; if (!pool.length) pool = ctSubsets(U, 3);
+    var t = a + (si ? q * 0.5 : 0), step = 0, used = {}, leadI = mono[(si + 1) % mono.length], op = 0;
+    /* 旋律：最初の区間の並び（音程の並び）を、区間ごとに移して歌う。セットに無い音は、いちばん近い音へ */
+    var base = U[R.i(U.length)], bestFit = -1; U.forEach(function (x) { [1, -1].forEach(function (sg) { var f = motIv.filter(function (y) { return U.indexOf(ctMod12(x + sg * y)) >= 0; }).length; if (f > bestFit) { bestFit = f; base = x; op = sg; } }); });
+    var line = motIv.map(function (y) { var p = ctMod12(base + (op || 1) * y); if (U.indexOf(p) >= 0) return p; return U.slice().sort(function (g, h) { return Math.min(ctMod12(g - p), ctMod12(p - g)) - Math.min(ctMod12(h - p), ctMod12(p - h)); })[0]; });
+    var lt = t + q * (si === 0 ? 1 : 0.5), li = 0, prevM = Math.round(leadI.lo + (leadI.hi - leadI.lo) * (peak ? 0.68 : 0.5)), cell = CT_CELLS[peak ? "asym5" : (si === 2 ? "pointed" : (si === 5 ? "rit" : "lyrical"))];
+    while (lt < z - q * 0.6) {
+      var ph = 0, n = line.length;
+      for (ph = 0; ph < n && lt < z - q * 0.3; ph++) {
+        var pc = line[(si % 2 && li % 2) ? n - 1 - ph : ph], m = prevM - 6; while (ctMod12(m) !== pc) m++; if (m > leadI.hi - 3) m -= 12; if (m < leadI.lo + 2) m += 12;
+        var d = cell[ph % cell.length] * q * (peak ? 1 : (si === 2 ? 1.2 : 1.5));
+        put(leadI, m, lt, d * (peak ? 0.7 : 0.95), sec.dc + 0.12 + 0.1 * Math.sin(Math.PI * ph / n), sec.n); prevM = m; lt += d;
+      }
+      lt += q * (peak ? 0.5 : 1 + R.i(3)); li++;                                             /* 休みで区切る（分節） */
+    }
+    /* 和音：Kh の仲間だけ。静かな区間は共通音の多い順に、頂点は共通音の少ない順につなぐ */
+    while (t < z - 0.2) {
+      var L = q * (peak ? 1 + R.i(2) : (si === 2 ? 2 + R.i(2) : 3 + R.i(3))); if (z - t - L < q) L = z - t;
+      var cand = pool.map(function (s) { var co = held ? ctCommon(s, held).length : 1; return { s: s, w: (peak ? -co : co) - (used[s.join()] || 0) * 1.3 + R.f() * 0.9 - (s.length === 5 && !peak ? 0.5 : 0) + (co === s.length && held && held.length === s.length ? -5 : 0) }; }).sort(function (x, y) { return y.w - x.w; });
+      var s = cand[0].s; used[s.join()] = (used[s.join()] || 0) + 1; segs.push({ t: t, d: L, pcs: s, name: ctFname(s), common: held ? ctCommon(s, held).length : 0, sec: si });
+      var chordI = mono.filter(function (v) { return v !== leadI; }), left = s.slice(), next = {};
+      chordI.forEach(function (v) { var o = last[v.id]; if (o && left.indexOf(o.pc) >= 0 && Math.abs(o.t + o.d - t) < 0.02) { o.d += L * (peak ? 0.6 : 1); next[v.id] = o; left.splice(left.indexOf(o.pc), 1); } });      /* 共通音は、同じ楽器が同じ高さで伸ばす */
+      chordI.forEach(function (v) {
+        if (next[v.id]) return; var pc2 = left.length ? left.shift() : null; if (pc2 == null) return;
+        var c0 = last[v.id] ? last[v.id].m : Math.round(v.lo + (v.hi - v.lo) * (v.lo < 45 ? 0.42 : 0.36)), m2 = c0 - 6; while (ctMod12(m2) !== pc2) m2++;
+        next[v.id] = put(v, m2, t, L * (peak ? 0.55 : 1), sec.dc * 0.82, sec.n);
+      });
+      last = next;
+      keys.forEach(function (v, ki) {
+        var arr = (chordI.length >= s.length && !left.length) ? s : (left.length ? left.concat(s.filter(function (x) { return left.indexOf(x) < 0; })) : s), c1 = peak ? 60 : 54 + 12 * ki, gap = peak ? 0 : q * 0.25 * (si === 2 ? 1 : 2), i2;
+        arr.forEach(function (p3, i2) { var m3 = c1 + i2 * 5 - 3; while (ctMod12(m3) !== p3) m3++; put(v, m3, t + gap * i2, Math.max(q * 0.3, L - gap * i2) * 0.9, sec.dc * (i2 ? 0.8 : 0.95), sec.n); });
+        if (peak) { var lo2 = 30; while (ctMod12(lo2) !== s[0]) lo2++; put(v, lo2, t, L * 0.6, sec.dc, sec.n); }
+      });
+      held = s; t += L;
+      if (!peak && R.chance(0.22)) { t += q * (1 + R.i(2)) * 0.5; last = {}; }
+    }
+    last = {};
+  });
+  var voices = ai.map(function (v) {
+    var o = byInst[v.id].sort(function (x, y) { return x.t - y.t; });
+    if (keys.indexOf(v) < 0) o.forEach(function (n, i) { if (o[i + 1] && n.t + n.d > o[i + 1].t) n.d = Math.max(0.05, o[i + 1].t - n.t); });
+    return o;
+  }).filter(function (v) { return v.length; });
+  var kinds = {}; segs.forEach(function (g) { kinds[g.name] = (kinds[g.name] || 0) + 1; });
+  return { voices: voices, info: { nexus: name, secs: S, segs: segs }, txt: "セット・コンプレックス Kh（中心 " + name + "、音程ベクトル [" + iv.replace(/,/g, "") + "]）：" + S.map(function (x, i) { return ["起", "起2", "承", "転", "結", "コーダ"][i] + "＝" + x.name + " " + x.why; }).join("／") + "。和音は、中心のセットにもその補集合にも含まれる仲間だけ（" + Object.keys(kinds).sort(function (a, b) { return kinds[b] - kinds[a]; }).slice(0, 8).join("・") + "）。静かな所は共通音を同じ楽器が伸ばし、頂点は共通音の少ない和音へ跳ぶ" };
+}
+CT_TECHS.push({ id: "fortekh", jp: "セット・コンプレックス Kh（フォート：中心のセットの仲間だけで和音を作り、共通音・Z関係・補集合でつなぐ）", on: false });
+CT_COMPOSERS.push({ n: "フォート型・セット・コンプレックス Kh（中心の6音のセットの仲間だけで和音を作り、共通音・Z関係・補集合でつなぐ。音のセットを5〜7音で選ぶと、それが中心）", ct: { pcs: [0, 1, 3, 4, 6, 7, 9, 10], algo: "melodic", insts: ["violin", "viola", "cello", "clarinet", "horn", "piano"], dur: 150, dens: 3, tech: { fortekh: true } } });
 function generateContemporary(opt) {
   var autoComp = null;
   if (!opt.ct || !Object.keys(opt.ct).length) {         /* ct 未指定：作曲家の型を、シードで1つ選ぶ */
@@ -21085,7 +21205,7 @@ function generateContemporary(opt) {
     return ctVoice(R, inst, S, C.algo, role, shared, vi, ai.length, gs);
   }).filter(function (v) { return v.length; });
   if (!voices.length) { C.pcs = [0, 2, 4, 7, 9]; voices = [ctVoice(R, ai[0], S, "melodic", "melody", shared, 0, 1, gs)]; }
-  var EXC = ["structures", "kontra", "zeitmasse", "inori", "freundschaft", "stimmung", "serialorch", "canon", "species", "schoenbergform", "helikopter", "studie2", "intuitive", "refrain"].filter(function (k) { return tech[k]; });
+  var EXC = ["structures", "kontra", "zeitmasse", "inori", "freundschaft", "stimmung", "serialorch", "canon", "species", "schoenbergform", "helikopter", "studie2", "intuitive", "refrain", "fortekh"].filter(function (k) { return tech[k]; });
   if (EXC.length) { Object.keys(tech).forEach(function (k) { if (EXC.indexOf(k) < 0) tech[k] = false; }); wantTimp = false; }          /* シュトックハウゼン・ブーレーズの専用の型は、ほかの技法を重ねない */
   if (tech.structures) { var st2 = ctStructures(R, ai, C, total, q); if (st2) { voices = st2.voices; used.push("《構造 Ia》型：二台のピアノ。音列＝" + st2.row.map(function (x) { return pcName(x, false); }).join(" ") + "（" + st2.how + "）。ピアノ1＝原形の各行、ピアノ2＝反行の逆行の各列。音価＝音の順位×32分音符、強度・アタック・音域も、同じ順位の列で決める"); } }
   if (tech.kontra && voices.length >= 3) { voices = ctKontra(R, voices, total, q); used.push("縮約（楽器が脱落し、最後はピアノの2声。音価・強度が収束）"); }
@@ -21101,6 +21221,7 @@ function generateContemporary(opt) {
   if (tech.studie2 && ai.length >= 2) { voices = ctStudie2(R, ai, total); used.push("習作II（100Hz から 5 の25乗根ずつ81段のスケール。5つの音の混合音。ずれは、ピッチベンドで）"); }
   if (tech.intuitive) { voices = ctIntuitive(R, ai, C, total); used.push("直観音楽：「ひとつの音を、その内側の振動が聞こえるまで、できるだけ長く保つ。弾く前に、ほかの奏者を聞く」という言葉の指示を、各奏者が自分の時間で（声部ごとに独立）"); }
   if (tech.refrain) { voices = ctRefrain(R, ai, C, total, q); used.push("Refrain（ピアノ・ハープ・フルートの点描に、高い音域のルフランを、種で決めた1か所に差し込む）"); }
+  var ftK = null; if (tech.fortekh) { ftK = ctForteForm(R, ai, C, total, q); if (ftK.voices.length) { voices = ftK.voices; C.pcs = ftK.info.secs[0].pcs.slice(); used.push(ftK.txt); } }
   if (tech.themerecap && voices.length >= 1) { var vr = ctThemeRecap(R, voices); if (vr !== voices) { voices = vr; used.push("主題の再現（再現部の頭）"); } }
   if (tech.entropy) { var et = 2.6 + R.f() * 0.9; voices = voices.map(function (v) { return ctEntropyControl(R, v, et, C.pcs); }); used.push("エントロピー制御（目標 " + et.toFixed(1) + " bit）"); }
   if (tech.isorhythm && voices[0] && total >= 20) { voices[0] = ctIsorhythm(R, voices[0], [2, 1, 1, 3, 1], q); used.push("アイソリズム（タレア 2-1-1-3-1）"); }
@@ -21182,8 +21303,8 @@ function generateContemporary(opt) {
   var NN = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
   var explain = [
     "【素材】ピッチクラス・セット {" + C.pcs.map(function (p) { return NN[p]; }).join(" ") + "}（" + C.pcs.length + "音）。素形 [" + pf.join(",") + "]・分類 " + fi + "・音程ベクトル ⟨" + ctIntervalVector(C.pcs).join(",") + "⟩。",
-    "【アルゴリズム】" + A.n + "：" + A.jp + "。",
-    "【起承転結】" + plan.n + "：起＝原形(P0)／承＝" + (plan.sho.t + plan.sho.n) + "／転＝" + (plan.ten.t + plan.ten.n) + "（緊張の最大・黄金比の頂点）／結＝承を経て原形へ回帰。",
+    ftK ? "【音の選び方】セット・コンプレックス Kh（下の【技法】を参照）。" : "【アルゴリズム】" + A.n + "：" + A.jp + "。",
+    ftK ? "【起承転結】区間ごとのセットは、下の【技法】のとおり。頂点は中心のセットの補集合。" : "【起承転結】" + plan.n + "：起＝原形(P0)／承＝" + (plan.sho.t + plan.sho.n) + "／転＝" + (plan.ten.t + plan.ten.n) + "（緊張の最大・黄金比の頂点）／結＝承を経て原形へ回帰。",
     "【楽器】" + ai.map(function (x) { return x.jp; }).join("・") + "。"
   ];
   if (used.length) explain.push("【技法】" + used.join("、") + "。");
@@ -21197,7 +21318,7 @@ function generateContemporary(opt) {
   return {
     opt: opt, form: { label: "現代音楽（" + (autoComp ? autoComp.n.split("（")[0] + (C.techRandom ? "×おまかせ技法" : "") + "・" : "") + A.n + "・" + (opt.ct.pcs.length) + "音のセット）", ts: [4, 4], bars: Math.ceil(totalBeats / 4), minor: false },
     sty: STYLES.contemporary, chords: [], flats: false, sections: sections, sheet: null, order: ["head"], beats: beats, barsPerChorus: Math.ceil(totalBeats / 4),
-    totalBeats: totalBeats, stems: stems, title: title, chordText: "", explain: explain, optIn: optIn, contemporary: { plan: plan.n, prime: pf, forte: fi, used: used }
+    totalBeats: totalBeats, stems: stems, title: title, chordText: "", explain: explain, optIn: optIn, contemporary: { plan: plan.n, prime: pf, forte: fi, used: used, kh: ftK ? ftK.info : null }
   };
 }
 
@@ -27071,6 +27192,802 @@ function grooveNotes(notes, genre, tempo, beats) {
     return m;
   });
 }
+/* ===================== 編曲の教則本10冊の決まりごと（2026-12-24・#732）=====================
+   出どころ（考え方と数値だけ。譜例は写していない）：
+   Berklee『Arranging for Large Jazz Ensemble』（配置の選び方・アプローチ音・低音程の限界・背景・ソリ・シャウト）、
+   Dobbins（全音階／半音階の平行、トニック化）、Delamont（背景の対照と食い違う入り、クライマックスは後半）、
+   Wright『Inside the Score』（ネスティコ／サド・ジョーンズ／ブルックマイヤーの違い）、Sebesky・Riddle・Mancini（節約・音色の対照）、
+   Sturm・Lajoie（ギル・エヴァンス：低い管、薄い強弱、山は曲の95%あたり）、Naus（コンスタント・ストラクチャー・隣接II-V → FORMS に追加）。
+   曲がすべて仕上がった後（テーマの整え・ソロの担当などの後）に、いまの旋律とソロに合わせて、管・弦のパート(hrm1〜4)を書き直す。
+   opt.arrStyle："auto"／"nestico"／"thad"／"brook"／"gil"／"off"（off＝#731 までの作り方） */
+var ARR_STYLES = {
+  nestico: { jp: "ベイシー／ネスティコ風", why: "素直な4声の密集とドロップ2。リフの背景、最後にシャウト" },
+  thad: { jp: "サド・ジョーンズ風", why: "上部構造の三和音とクラスター、厚いソリ、強いシャウト" },
+  brook: { jp: "ブルックマイヤー風", why: "ユニゾンから始め、4度の配置へ。音数を節約し、密度の差で聴かせる" },
+  gil: { jp: "ギル・エヴァンス風", why: "ホルンと低い管で柔らかく。クラスターと広い配置、長く伸ばす背景" }
+};
+var ARR_LOHI = {
+  sax: [[50, 80], [44, 75], [37, 68]], brass: [[54, 81], [40, 69], [40, 67]], strings: [[55, 88], [48, 79], [36, 69]], mix: [[54, 81], [40, 69], [44, 75]], gil: [[41, 74], [40, 69], [36, 64]]
+};
+var ARR_LOWEST = {      /* 4番目のパート（いちばん下）：シャウト・伸ばす背景・旋律の1オクターヴ下だけで鳴る */
+  sax: { name: "Bari Sax 2", jp: "バリトン・サックス2（底・オクターヴ）", prog: 67, r: [36, 64] }, brass: { name: "Bass Trombone", jp: "バス・トロンボーン（底・オクターヴ）", prog: 57, r: [34, 62] },
+  strings: { name: "Cello 2", jp: "チェロ2（底・オクターヴ）", prog: 42, r: [36, 66] }, mix: { name: "Bass Trombone", jp: "バス・トロンボーン（底・オクターヴ）", prog: 57, r: [34, 62] }, gil: { name: "Tuba", jp: "チューバ（底・オクターヴ）", prog: 58, r: [30, 58] }
+};
+/* 低音程の限界：隣り合う2音の「下の音」が、これより低いと濁る（一般に使われる目安。1＝短2度〜11＝長7度） */
+var ARR_LIL = [0, 52, 51, 48, 46, 46, 46, 34, 43, 41, 41, 41];
+function arrPc(x) { return ((x % 12) + 12) % 12; }
+function arrChordTones(q) {
+  var Q = QUAL[q] || QUAL.maj7, iv = Q.iv.map(arrPc), has = function (x) { return iv.indexOf(x) >= 0; }, o = {};
+  o.dom = has(4) && has(10); o.alt = o.dom && (has(1) || has(8)); o.min = has(3) && !has(4); o.dimq = has(3) && has(6) && !has(10); o.half = has(3) && has(6) && has(10); o.sus = !has(3) && !has(4);
+  o.third = has(4) ? 4 : (has(3) ? 3 : (has(5) ? 5 : 2));
+  o.sev = has(10) ? 10 : (has(11) ? 11 : 9);
+  o.fifth = has(8) && !has(7) ? 8 : (has(6) && !has(7) ? 6 : 7);
+  o.nine = o.dimq || o.half ? 0 : (has(1) || o.alt ? 1 : 2);
+  o.sc = Q.sc; o.maj = has(4) && !o.dom;
+  return o;
+}
+function arrChordAt(abs, t, d) {
+  var c = abs[0] || { t: 0, root: 0, q: "maj7" }, z;
+  for (z = 0; z < abs.length; z++) { if (abs[z].t <= t + 0.12) c = abs[z]; else { if (abs[z].t - t <= 0.6 && t + (d || 0) > abs[z].t + 0.2) c = abs[z]; break; } }      /* 先取り（食い）の音は、次の和音で配置 */
+  return c;
+}
+/* 旋律の音から下へ、残りの3声を決める。返り値＝高い順の音（旋律は含まない）。配置できないときは null */
+function arrVoice(lead, c, tech, rich) {
+  var K = arrChordTones(c.q), rel = arrPc(lead - c.root), out = [], i, x, p;
+  if (K.sc.indexOf(rel) < 0 && (QUAL[c.q] || QUAL.maj7).iv.map(arrPc).indexOf(rel) < 0) return null;
+  var below = function (pc, from) { var y = from - 1; while (arrPc(y) !== pc) y--; return y; };
+  if (tech === "close" || tech === "drop2" || tech === "drop3" || tech === "drop24") {
+    var A = rich && !K.alt ? K.nine : 0, B = K.third, C = K.fifth, D = K.sev;
+    if (K.alt) A = 1;
+    if (rel === 0 && D === 11) D = 9;                                     /* 旋律がルートのとき、すぐ下の長7度は使わず6度に */
+    if (rel <= 2 && !(rel === K.third)) A = null;
+    else if (rel === K.third) B = null;
+    else if (rel === 3) A = null;                                         /* 属和音の♯9 */
+    else if (rel === 5 || rel === 6 || rel === 7 || rel === 8) C = null;
+    else if (rel === 9 && D !== 9) C = null;
+    else D = null;
+    if (rel === 5 && K.maj) return null;                                  /* 長3度の上の4度は経過音として扱う */
+    var pcs = [A, B, C, D].filter(function (y) { return y != null; }).map(function (y) { return arrPc(y + c.root); });
+    out = pcs.map(function (y) { return below(y, lead); }).sort(function (a, b) { return b - a; });
+    if (out.length < 3) return null;
+    if (tech === "close" && lead - out[0] === 1) tech = "drop2";
+    if (tech === "drop2" || tech === "drop24") out[0] -= 12;
+    if (tech === "drop3") out[1] -= 12;
+    if (tech === "drop24") out[2] -= 12;
+    return out.sort(function (a, b) { return b - a; });
+  }
+  var sc = K.sc.filter(function (y) { return !(K.maj && y === 5); }).map(function (y) { return arrPc(y + c.root); });
+  var gts = [arrPc(K.third + c.root), arrPc(K.sev + c.root)];
+  if (tech === "quartal") {
+    for (p = lead, i = 0; i < 3; i++) { x = [5, 6, 4].filter(function (d) { return sc.indexOf(arrPc(p - d)) >= 0; })[0]; if (!x) return null; p -= x; out.push(p); }
+    if (!out.concat([lead]).some(function (y) { return gts.indexOf(arrPc(y)) >= 0; })) return null;
+    return out;
+  }
+  if (tech === "cluster") {                                               /* 旋律のすぐ下は3度か4度あけ、その下を2度で詰める */
+    x = [3, 4, 5].filter(function (d) { return sc.indexOf(arrPc(lead - d)) >= 0; })[0]; if (!x) return null; p = lead - x; out.push(p);
+    for (i = 0; i < 2; i++) { x = [2, 1, 3].filter(function (d) { return sc.indexOf(arrPc(p - d)) >= 0; })[0]; if (!x) return null; p -= x; out.push(p); }
+    if (!out.concat([lead]).some(function (y) { return gts.indexOf(arrPc(y)) >= 0; })) return null;
+    return out;
+  }
+  if (tech === "ust") {                                                   /* 上に三和音（旋律がその一番上）、下に3度か7度 */
+    var roots = K.alt ? [8, 6, 3, 9] : (K.dom ? [2] : (K.maj ? [7, 2] : (K.min && !K.half && !K.dimq ? [10, 3] : [])));
+    if (c.q === "dom7b9") roots = [9, 6, 3];
+    for (i = 0; i < roots.length; i++) {
+      var tri = [0, 4, 7].map(function (y) { return arrPc(roots[i] + y); });
+      if (tri.indexOf(rel) < 0 || tri.some(function (y) { return K.sc.indexOf(y) < 0; })) continue;
+      if (K.maj && roots[i] === 2 && K.sc.indexOf(6) < 0) continue;
+      out = tri.filter(function (y) { return y !== rel; }).map(function (y) { return below(arrPc(y + c.root), lead); }).sort(function (a, b) { return b - a; });
+      var g = gts.filter(function (y) { return out.concat([lead]).map(arrPc).indexOf(y) < 0; })[0]; if (g == null) g = gts[1];
+      out.push(below(g, out[1] - 1));
+      return out;
+    }
+    return null;
+  }
+  return null;
+}
+/* 濁りと音域の点検：低音程の限界・短9度・音域。だめな音は、オクターヴ上げるか、休ませる(null) */
+function arrFix(lead, v, rng, dom) {
+  var out = v.slice(), i, k, up = lead;
+  for (i = 0; i < out.length; i++) {
+    if (out[i] == null) continue;
+    while (out[i] > rng[i][1]) out[i] -= 12;
+    if (out[i] < rng[i][0]) out[i] = out[i] + 12 < lead && out[i] + 12 >= rng[i][0] && out.indexOf(out[i] + 12) < 0 ? out[i] + 12 : null;
+  }
+  var ord = out.map(function (p, j) { return { p: p, j: j }; }).filter(function (o) { return o.p != null; }).sort(function (a, b) { return b.p - a.p; });
+  for (i = 0; i < ord.length; i++) {
+    var d = up - ord[i].p, bad = d > 0 && d < 12 && ord[i].p < ARR_LIL[d];
+    if (!dom) { if (lead - ord[i].p === 13) bad = true; for (k = 0; k < i; k++) if (ord[k].p != null && ord[k].p - ord[i].p === 13) bad = true; }
+    if (bad) { out[ord[i].j] = null; ord[i].p = null; } else up = ord[i].p;
+  }
+  return out;
+}
+/* 旋律（またはソロの一部）の下に3声を付ける。techOf(句の番号, 平均の高さ, 速さ)で句ごとに配置を選ぶ */
+function arrHarmonize(notes, abs, rng, techOf, rich, key, velK) {
+  var N = notes.filter(function (n) { return typeof n.p === "number" && !n.grace && !n.cm; }).sort(function (a, b) { return a.t - b.t || b.p - a.p; }), out = [[], [], []], i, k;
+  N = N.filter(function (n, j) { return !j || n.t - N[j - 1].t > 0.04; });                                  /* 重音は上の音だけを旋律とみなす */
+  if (!N.length) return { parts: out, used: {}, n: 0 };
+  var ph = [], cur = [N[0]]; for (i = 1; i < N.length; i++) { if (N[i].t - (N[i - 1].t + N[i - 1].d) > 0.7 || cur.length >= 16) { ph.push(cur); cur = []; } cur.push(N[i]); } ph.push(cur);
+  var used = {}, count = 0;
+  var tonicSc = (key.minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map(function (y) { return arrPc(y + key.tonic); });
+  var stepDia = function (p, dir) { var y = p + dir; while (tonicSc.indexOf(arrPc(y)) < 0) y += dir; return y; };
+  ph.forEach(function (P, pi) {
+    var mean = P.reduce(function (s, n) { return s + n.p; }, 0) / P.length, len = P[P.length - 1].t + P[P.length - 1].d - P[0].t, dens = P.length / Math.max(1, len);
+    var tech = techOf(P[0].t, mean, dens), up = 0, V = [], prev = null, rg = rng;
+    if (mean < (rng === ARR_LOHI.gil ? 56 : 61) && tech !== "uni" && tech !== "oct") { up = 12; tech = tech === "quartal" || tech === "ust" ? tech : "close"; rg = [rng[1], rng[1], rng[1]]; }      /* 低い旋律（ギターの下の音域）：1オクターヴ上の管が旋律をなぞり、その下に2声 */
+    else if (tech === "oct" && mean < 61) tech = "uni";
+    P.forEach(function (n, j) {
+      var c = arrChordAt(abs, n.t, n.d), nx = P[j + 1], dv = nx ? nx.p - n.p : 0, K = arrChordTones(c.q), rel = arrPc(n.p - c.root), ct = rel === 0 || rel === K.third || rel === K.fifth || rel === K.sev;
+      V[j] = { c: c, app: !!nx && n.d <= 0.7 && nx.t - n.t <= 0.75 && Math.abs(dv) >= 1 && Math.abs(dv) <= 2 && !ct, dv: dv, v: null };
+    });
+    if (tech === "uni" || tech === "oct") {
+      P.forEach(function (n, j) { V[j].v = [n.p, tech === "oct" ? n.p - 12 : null, null].map(function (p, q) { return p != null && p >= rng[q][0] && p <= rng[q][1] ? p : (q === 0 && p != null && p - 12 >= rng[0][0] ? p - 12 : null); }); });
+    } else {
+      P.forEach(function (n, j) {                                                                           /* 目標の音：和音の響きで配置 */
+        if (V[j].app) return;
+        var order = [tech, "drop2", "close", "drop3"], best = null, bc = 1e9;
+        if (n.d < 0.45 && (tech === "ust" || tech === "cluster" || tech === "drop24")) order = ["close", "drop2"];
+        order.forEach(function (tq, oi) {
+          var v = arrVoice(n.p + up, V[j].c, tq, rich); if (!v) return; v = arrFix(n.p + up, v, rg, arrChordTones(V[j].c.q).dom);
+          var miss = v.filter(function (y) { return y == null; }).length, cost = miss * 6 + oi * 3;
+          if (prev) v.forEach(function (y, q) { if (y != null && prev.v[q] != null) { var mv = Math.abs(y - prev.v[q]); if (mv === 0 && prev.p !== n.p) cost += 1.5; if (mv > 7) cost += (mv - 7) * 0.4; } });
+          if (cost < bc) { bc = cost; best = { v: v, t: tq }; }
+        });
+        if (best && best.v.filter(function (y) { return y != null; }).length) { V[j].v = best.v; used[best.t] = (used[best.t] || 0) + 1; prev = { p: n.p, v: best.v }; }
+      });
+      for (var j = P.length - 1; j >= 0; j--) {                                                             /* アプローチ音：次の配置へ向かって、半音／全音階の平行、またはドミナントで */
+        if (V[j].v) continue;
+        var n0 = P[j], nxV = V[j + 1] && V[j + 1].v, dv0 = V[j].dv, vv = null;
+        if (nxV) {
+          if (Math.abs(dv0) === 1) { vv = nxV.map(function (y) { return y == null ? null : y - dv0; }); used.chrom = (used.chrom || 0) + 1; }
+          else if (Math.abs(dv0) === 2 && tonicSc.indexOf(arrPc(n0.p)) >= 0) { vv = nxV.map(function (y) { return y == null ? null : stepDia(y, dv0 > 0 ? -1 : 1); }); used.diat = (used.diat || 0) + 1; }
+          else { vv = arrVoice(n0.p + up, { root: arrPc(V[j + 1].c.root + 7), q: "dom7b9" }, "close", true); if (vv) used.domi = (used.domi || 0) + 1; }
+        }
+        if (!vv) vv = [n0.p + up - 3, n0.p + up - 6, n0.p + up - 9];                                                       /* 残りは、従来どおり減7の積み */
+        V[j].v = arrFix(n0.p + up, vv, rg, true);
+      }
+    }
+    if (up) {
+      used.up = (used.up || 0) + P.length;
+      P.forEach(function (n, j) {                                                                           /* 3声のうち、3度・7度を優先して2声を残す */
+        var K = arrChordTones(V[j].c.q), gt = [arrPc(K.third + V[j].c.root), arrPc(K.sev + V[j].c.root)], v = (V[j].v || []).filter(function (y) { return y != null && Math.abs(y - n.p) !== 1; });
+        v.sort(function (x, y) { return (gt.indexOf(arrPc(y)) >= 0 ? 1 : 0) - (gt.indexOf(arrPc(x)) >= 0 ? 1 : 0) || y - x; }); v = v.slice(0, 2).sort(function (x, y) { return y - x; });
+        var tp = n.p + 12; if (tp > rng[0][1] || tp < rng[0][0]) { V[j].v = [n.p >= rng[0][0] ? n.p : null, null, null]; return; } V[j].v = [tp <= rng[0][1] && tp >= rng[0][0] ? tp : null, v[0] >= rng[1][0] && v[0] <= rng[1][1] ? v[0] : null, v[1] >= rng[2][0] && v[1] <= rng[2][1] ? v[1] : null];
+      });
+    }
+    P.forEach(function (n, j) {
+      (V[j].v || []).forEach(function (p, q) { if (p == null) return; out[q].push({ t: n.t, d: n.d, p: p, v: Math.max(26, Math.min(120, Math.round(n.v * velK(n.t) * (p === n.p ? 0.8 : 1)))), sw: n.sw }); count++; });
+    });
+    if (tech === "uni" || tech === "oct") used[tech] = (used[tech] || 0) + P.length;
+  });
+  return { parts: out, used: used, n: count };
+}
+function arrStyleOf(opt, kind) {
+  if (ARR_STYLES[opt.arrStyle]) return opt.arrStyle;
+  if (kind === "gil") return "gil";
+  var r = RNG((((opt.seed || 1) * 419 + 23) % 2147483647) || 1).f(), st = opt.style;
+  if (st === "ballad") return r < 0.5 ? "gil" : (r < 0.8 ? "thad" : "nestico");
+  if (st === "bossa" || st === "waltz") return r < 0.4 ? "gil" : (r < 0.75 ? "brook" : "nestico");
+  if (st === "modern" || st === "fusion") return r < 0.5 ? "brook" : (r < 0.85 ? "thad" : "gil");
+  if (st === "gypsy") return "nestico";
+  return r < 0.5 ? "nestico" : (r < 0.8 ? "thad" : "brook");
+}
+function arrBookApply(song, opt) {
+  if (!song || !song.stems || !song.sections || opt.arrStyle === "off" || HORN_STY.indexOf(opt.style) < 0) return song;
+  if ((opt.ensemble && opt.ensemble.players && opt.ensemble.players.length >= 2) || song.importedMidi) return song;
+  var get = function (id) { return song.stems.filter(function (s) { return s.id === id; })[0]; };
+  var kind = hornKindOf(opt), mel = get("mel"), solo = get("solo"), forced = !!ARR_STYLES[opt.arrStyle];
+  if (!kind && forced && opt.hornHarm !== "off") kind = opt.arrStyle === "gil" ? "gil" : "mix";
+  if (!kind || !mel || !mel.notes.length) return song;
+  var abs = absChords(song); if (!abs || !abs.length) return song;
+  var S = arrStyleOf(opt, kind), rng = ARR_LOHI[kind], HS = HORN_SETS[kind], low = ARR_LOWEST[kind], R = RNG((((opt.seed || 1) * 733 + 97) % 2147483647) || 1), beats = song.beats || 4, total = song.totalBeats, tempo = (song.opt && song.opt.tempo) || opt.tempo || 120;
+  var P = [[], [], [], []], secs = song.sections, tell = [], rich = S !== "nestico", key = { tonic: opt.tonic || 0, minor: !!(song.form && song.form.minor) }, usedAll = {}, soft = S === "gil" ? 0.82 : 1;
+  var isM = function (s) { return s.kind === "head" || s.kind === "shout"; }, heads = secs.filter(function (s) { return s.kind === "head"; }), shouts = secs.filter(function (s) { return s.kind === "shout"; });
+  var solos = secs.filter(function (s) { return s.kind === "solo" && s.tag !== "bass"; }), lastHead = heads.length > 1 ? heads[heads.length - 1] : null;
+  /* 山の場所：シャウトがあればそこ、なければラストテーマの最後の1/4（編曲の後半〜95%。早すぎる山を作らない） */
+  var peak = shouts.length ? { a: shouts[shouts.length - 1].at, z: shouts[shouts.length - 1].at + shouts[shouts.length - 1].beats } : (lastHead ? { a: lastHead.at + Math.floor(lastHead.beats / beats * 0.75) * beats, z: lastHead.at + lastHead.beats } : null);
+  var inPeak = function (t) { return !!peak && t >= peak.a - 0.1 && t < peak.z - 0.1; };
+  var velK = function (t) { return (inPeak(t) ? (S === "gil" ? 1.0 : 1.04) : 0.74 + 0.16 * Math.min(1, t / Math.max(1, peak ? peak.a : total))) * soft; };
+  var add = function (r) { r.parts.forEach(function (a, i) { P[i] = P[i].concat(a); }); Object.keys(r.used).forEach(function (u) { usedAll[u] = (usedAll[u] || 0) + r.used[u]; }); };
+  var pick = function (first, q, mean, dens) {
+    var hi = mean >= 72;
+    if (dens > 2.6) return hi ? "drop2" : "close";
+    if (S === "nestico") return hi || (!first && q === 3) ? "drop2" : "close";
+    if (S === "thad") return first && q === 0 ? "oct" : (q === 2 ? "cluster" : (hi || q === 3 ? "ust" : "close"));
+    if (S === "brook") return first && q === 0 ? "uni" : (q === 2 ? "quartal" : (first ? (q === 1 ? "oct" : "drop2") : (hi ? "drop24" : "drop2")));
+    return first && q === 0 ? "uni" : (q === 2 ? "cluster" : (hi ? "drop24" : "drop2"));
+  };
+  /* 1) テーマ：4つに分けて、薄い所と厚い所を作る */
+  secs.forEach(function (s) {
+    var a = s.at, z = s.at + s.beats, ns = mel.notes.filter(function (n) { return n.t >= a - 0.3 && n.t < z - 0.3; }); if (!ns.length) return;
+    var first = s === heads[0];
+    if (isM(s)) ns = ns.filter(function (n) { return !inPeak(n.t); });
+    add(arrHarmonize(ns, abs, rng, function (t, mean, dens) { return isM(s) ? pick(first, Math.max(0, Math.min(3, Math.floor((t - a + 0.3) / s.beats * 4))), mean, dens) : (S === "nestico" ? "close" : "drop2"); }, rich, key, velK));
+  });
+  /* 2) 山：1小節に3〜4打までの強いアタックに絞り、下から組み立てた広い配置で全員が支える（トゥッティの書き方） */
+  if (peak) {
+    var pk = mel.notes.filter(function (n) { return inPeak(n.t) && !n.grace && typeof n.p === "number"; }).sort(function (a, b) { return a.t - b.t; }), nb = Math.round((peak.z - peak.a) / beats), b, hits = 0, kd = get("drums");
+    for (b = 0; b < nb; b++) {
+      var ba = peak.a + b * beats, inB = pk.filter(function (n) { return n.t >= ba - 0.2 && n.t < ba + beats - 0.2; });
+      var rank = inB.map(function (n) { var nx = pk[pk.indexOf(n) + 1], gap = nx ? nx.t - n.t : 2; return { n: n, s: Math.min(2, gap) + n.v / 100 + (Math.abs(n.t % 1) < 0.1 ? 0.2 : 0) }; }).sort(function (x, y) { return y.s - x.s; });
+      var sel = []; rank.forEach(function (o) { if (sel.length < (S === "gil" ? 2 : 3) && sel.every(function (y) { return Math.abs(y.t - o.n.t) >= 0.45; })) sel.push(o.n); });
+      sel.sort(function (x, y) { return x.t - y.t; }).forEach(function (n, si) {
+        var c = arrChordAt(abs, n.t, n.d), v = null, lead = n.p; while (lead < 67) lead += 12;
+        [S === "thad" ? "ust" : (S === "brook" ? "quartal" : "drop24"), "drop24", "drop2", "close"].some(function (tq) { v = arrVoice(lead, c, tq, rich); if (v) usedAll[tq] = (usedAll[tq] || 0) + 1; return !!v; });
+        if (!v) return;
+        v = arrFix(lead, v, rng, arrChordTones(c.q).dom);
+        var nx = sel[si + 1], d = Math.max(0.3, Math.min(n.d, nx ? nx.t - n.t - 0.08 : n.d, S === "gil" ? 3 : 1.5)), vel = Math.min(116, Math.round((S === "gil" ? 72 : 94) + (n.v - 80) * 0.25));
+        v.forEach(function (p, q) { if (p != null) P[q].push({ t: n.t, d: d, p: p, v: vel, sw: n.sw }); });
+        var lp = low.r[0]; while (arrPc(lp) !== c.root) lp++;
+        P[3].push({ t: n.t, d: d, p: lp, v: vel - 6, sw: n.sw }); hits++;
+        if (kd && kd.notes.length && S !== "gil" && !kd.notes.some(function (x) { return (x.p === 36 || x.p === 35) && Math.abs(x.t - n.t) < 0.12; })) kd.notes.push({ t: n.t, d: 0.1, p: 36, v: 84 });
+      });
+    }
+    if (kd) kd.notes.sort(function (x, y) { return x.t - y.t; });
+    if (hits) tell.push("山＝" + (shouts.length ? "シャウト・コーラス" : "ラストテーマの最後の" + nb + "小節") + "（曲の" + Math.round(100 * peak.a / total) + "〜" + Math.round(100 * peak.z / total) + "%）。1小節に" + (S === "gil" ? 2 : 3) + "打までの広い和音で全員が支える");
+  }
+  /* 3) ソロの後ろ：最初は空けておき、後半から入る。種類を替えながら重ねる */
+  var sn = solo ? solo.notes.filter(function (n) { return !n.cm && typeof n.p === "number"; }) : [], bgBars = 0, bgKinds = {}, lastEnd = 0;
+  var backed = ["bass", "comp", "pno"].map(get).filter(Boolean);
+  var theme = heads[0] ? mel.notes.filter(function (n) { return n.t >= heads[0].at - 0.1 && n.t < heads[0].at + 2 * beats - 0.1 && !n.grace; }) : [];
+  var rif = []; theme.slice().sort(function (x, y) { return y.d - x.d; }).forEach(function (n) { var o = Math.round((n.t - heads[0].at) * 2) / 2; if (rif.length < 4 && o >= 0 && rif.every(function (y) { return Math.abs(y.o - o) >= 1; })) rif.push({ o: o, p: n.p, d: Math.min(1.5, n.d) }); });
+  rif.sort(function (x, y) { return x.o - y.o; });
+  if (rif.length < 2) rif = [{ o: 1.5, p: 67, d: 0.4 }, { o: 3, p: 69, d: 0.9 }];
+  var soli = null;
+  if (solos.length && sn.length && (S === "thad" || S === "nestico")) {                                   /* 4) ソリ：最後のソロの終わりの8小節（短い形は4小節）を、セクションで一緒に歌う。速すぎる所はしない */
+    var ls = solos[solos.length - 1], bn = Math.round(ls.beats / beats), sb = bn >= 16 ? 8 : (bn >= 8 ? 4 : 0), sa = ls.at + ls.beats - sb * beats, sx = sn.filter(function (n) { return n.t >= sa - 0.1 && n.t < ls.at + ls.beats - 0.2; }).sort(function (x, y) { return x.t - y.t; });
+    var gaps = sx.slice(1).map(function (n, i) { return n.t - sx[i].t; }).sort(function (x, y) { return x - y; });
+    if (sb && sx.length >= sb * 1.5 && gaps[Math.floor(gaps.length * 0.25)] * 60 / tempo >= 0.15) { soli = { a: sa, z: ls.at + ls.beats }; add(arrHarmonize(sx, abs, rng, function (t, m) { return m >= 72 ? "drop2" : "close"; }, rich, key, function () { return 0.86; })); tell.push("最後のソロの終わり" + sb + "小節はセクションのソリ"); }
+  }
+  solos.forEach(function (s, si) {
+    var nbar = Math.round(s.beats / beats), q = Math.max(2, Math.round(nbar / 4)), blk, prevG = null;
+    for (blk = 0; blk < Math.ceil(nbar / q); blk++) {
+      var a = s.at + blk * q * beats, z = Math.min(s.at + s.beats, a + q * beats), late = si > 0 || solos.length === 1;
+      if (soli && z > soli.a + 0.1) continue;
+      if (blk === 0 || (!late && blk < 2)) continue;                                                       /* 独奏者が自分の場所を作るまで、背景は入れない */
+      var here = sn.filter(function (n) { return n.t >= a && n.t < z; });
+      if (here.length < q || !backed.some(function (st) { return st.notes.some(function (n) { return n.t >= a && n.t < z; }); })) continue;      /* ドラムだけの区間・ソロが無い区間は鳴らさない */
+      var mean = here.reduce(function (x, n) { return x + n.p; }, 0) / here.length, under = mean >= 65, ctr = under ? (S === "gil" ? 55 : 57) : 71;
+      var type = S === "gil" ? (blk % 2 ? "guide" : "pad") : (blk === 1 || (!late && blk === 2) ? "guide" : (blk === 2 ? "riff" : (S === "brook" ? "guide2" : "pad")));
+      if (type === "riff" && beats !== 4) type = "guide2";
+      bgKinds[type] = 1; bgBars += Math.round((z - a) / beats);
+      var cs = [], t0; abs.forEach(function (c, ci) { var cz = abs[ci + 1] ? abs[ci + 1].t : total, xa = Math.max(a, c.t), xz = Math.min(z, cz); if (xz - xa > 0.4) { var L = cs[cs.length - 1]; if (L && L.c.root === c.root && L.c.q === c.q && xz - L.a <= 2 * beats) L.z = xz; else cs.push({ c: c, a: xa, z: xz }); } });
+      var clash = function (p, x, y) { return sn.some(function (n) { return n.d >= 0.8 && n.t < y - 0.05 && n.t + n.d > x + 0.05 && (arrPc(n.p - p) === 1 || arrPc(p - n.p) === 1); }); };
+      var bv = Math.round((S === "gil" ? 46 : 52) + (late ? 4 : 0) + blk * 2);
+      if (type === "riff") {
+        var mp = rif.reduce(function (x, r) { return x + r.p; }, 0) / rif.length;
+        for (t0 = a; t0 < z - 0.1; t0 += 2 * beats) rif.forEach(function (r) {
+          var half = Math.round((t0 - a) / (2 * beats)) % 2, t = t0 + r.o; if (t >= z - 0.4) return;
+          if (sn.filter(function (n) { return n.t >= t - 0.1 && n.t < t + 0.9; }).length >= 4) return;      /* 独奏が忙しい所では黙る */
+          var c = arrChordAt(abs, t, r.d), lead = Math.round(ctr + 5 + (half ? mp - r.p : r.p - mp)), sc = (QUAL[c.q] || QUAL.maj7).iv.map(function (y) { return arrPc(y + c.root); }), k = 0;
+          while (k < 12 && sc.indexOf(arrPc(lead)) < 0) { k++; lead += k % 2 ? k : -k; }
+          var v = arrVoice(lead, c, "close", rich); if (!v || clash(lead, t, t + r.d)) return;
+          var vf = arrFix(lead, [lead, v[0], v[1]], rng, arrChordTones(c.q).dom);
+          vf.forEach(function (p, i) { if (p != null) P[i].push({ t: t, d: Math.max(0.25, Math.min(r.d, 1.2) * 0.8), p: p, v: bv + 8 }); });
+        });
+      } else cs.forEach(function (o) {
+        var K = arrChordTones(o.c.q), g = [K.third, K.sev, K.nine, K.fifth].map(function (y) { return arrPc(y + o.c.root); }), at = o.a + (o.z - o.a >= beats ? (type === "pad" ? 0 : 1) : 0), dur = Math.min(o.z - at - 0.12, 2 * beats);
+        var near = function (pc, c0) { var y = Math.round(c0) - 6; while (arrPc(y) !== pc) y++; return y; };
+        if (dur < 0.4) return;
+        if (type === "pad") {                                                                               /* 伸ばす和音：下から、ルート・7度か3度・残りのガイドトーン・9度 */
+          var rt = low.r[0]; while (arrPc(rt) !== o.c.root) rt++;
+          var b2 = near(g[1], 53), b3 = near(g[0], 58), b4 = near(g[2], under ? 63 : 74); if (b3 < b2) { var tm = b2; b2 = b3; b3 = tm; } if (b4 <= b3 + 1) b4 += 12;
+          var vp = arrFix(b4 + 1, [b4, b3, b2], [[rng[0][0], 78], [40, 72], [38, 68]], true);
+          vp.forEach(function (p, i) { if (p != null && p >= rng[i][0] && p <= rng[i][1] && !clash(p, at, at + dur)) P[i].push({ t: at, d: dur, p: p, v: bv - 4 }); });
+          P[3].push({ t: at, d: dur, p: rt, v: bv - 6 });
+          return;
+        }
+        var c0 = prevG == null ? ctr : prevG, cand = [g[0], g[1]].map(function (y) { return near(y, c0); }).sort(function (x, y) { return Math.abs(x - c0) + Math.abs(x - ctr) * 0.4 - Math.abs(y - c0) - Math.abs(y - ctr) * 0.4; }).filter(function (p) { return !clash(p, at, at + dur); });
+        var gp = cand.length ? cand[0] : near(g[3], c0); if (clash(gp, at, at + dur)) return;
+        prevG = gp;
+        var tw = under ? 1 : 0; while (gp < rng[tw][0]) gp += 12; while (gp > rng[tw][1]) gp -= 12;
+        P[tw].push({ t: at, d: dur, p: gp, v: bv });
+        if (type === "guide2" || S === "gil") {                                                             /* もう1本のガイドトーンを、下に重ねる */
+          var g2 = arrPc(gp) === g[0] ? g[1] : g[0], y2 = gp - 3; while (arrPc(y2) !== g2) y2--;
+          if (y2 >= rng[2][0] && y2 <= rng[2][1] && y2 >= ARR_LIL[Math.min(11, gp - y2)] && !clash(y2, at, at + dur)) P[2].push({ t: at, d: dur, p: y2, v: bv - 3 });
+        }
+      });
+    }
+  });
+  /* 5) センド・オフ：テーマの終わりの空きに、ソロを送り出す2打 */
+  if (heads[0] && solos.length && Math.abs(solos[0].at - heads[0].at - heads[0].beats) < 0.1 && beats === 4 && S !== "gil") {
+    var e = solos[0].at, so = [e - 2.5, e - 1];
+    if (!mel.notes.some(function (n) { return n.t < e - 0.2 && n.t + n.d > e - 2.4; })) { so.forEach(function (t, i) { var c = arrChordAt(abs, t, 0.4), tp = 71; while (arrPc(tp) !== arrPc(c.root + arrChordTones(c.q).third)) tp++; var v = arrVoice(tp, c, "close", rich); if (v) arrFix(tp, [tp, v[0], v[1]], rng, true).forEach(function (p, q) { if (p != null) P[q].push({ t: t, d: i ? 0.35 : 0.5, p: p, v: 82 }); }); }); tell.push("ソロの前にセンド・オフ（送り出しの2打）"); }
+  }
+  if (bgBars) tell.push("ソロの背景" + bgBars + "小節（" + Object.keys(bgKinds).map(function (k) { return { guide: "ガイドトーンの線", guide2: "ガイドトーン2声", riff: "テーマのリズムから作ったリフ", pad: "広く伸ばす和音" }[k]; }).join("・") + "。最初の4分の1は空ける）");
+  /* 同じパートの重なりを切り、書き戻す */
+  P = P.map(function (a) {
+    a = a.filter(function (n) { return isFinite(n.t) && isFinite(n.p) && n.t >= 0 && n.t < total; }).sort(function (x, y) { return x.t - y.t || y.v - x.v; }); var o = [];
+    a.forEach(function (n) { var L = o[o.length - 1]; if (L && n.t - L.t < 0.06) return; if (L && L.t + L.d > n.t - 0.02) L.d = Math.max(0.05, n.t - L.t - 0.02); o.push(n); }); return o;
+  });
+  /* 仕上げの点検：旋律・ソロと半音で長くぶつかる音と、一番下のパートとの間で濁る音を外す */
+  var leadN = mel.notes.concat(sn).filter(function (n) { return !n.grace; }), at4 = {}, kt = function (t) { return Math.round(t * 50); };
+  P = P.map(function (a) { return a.filter(function (n) { return !leadN.some(function (x) { return Math.abs(x.p - n.p) === 1 && Math.min(x.t + x.d, n.t + n.d) - Math.max(x.t, n.t) > Math.min(0.5, n.d * 0.6); }); }); });
+  [0, 1, 2].forEach(function (i) { P[i].forEach(function (n) { (at4[kt(n.t)] = at4[kt(n.t)] || []).push({ n: n, i: i }); }); });
+  P[3] = P[3].filter(function (b) {
+    var u = (at4[kt(b.t)] || []).filter(function (o) { return !o.n.cut; }).sort(function (x, y) { return x.n.p - y.n.p; }), d;
+    while (u.length) { d = u[0].n.p - b.p; if (d === 0 || d >= 12 || (d > 0 && b.p >= ARR_LIL[d])) break; if (u.length < 3) return false; u[0].n.cut = 1; u.shift(); }      /* 上に2声残るなら上を抜き、残らないなら底を休む */
+    return true;
+  });
+  P = P.map(function (a) { return a.filter(function (n) { return !n.cut; }); });
+  var useCh = {}, old = {}; song.stems.forEach(function (s) { if (/^hrm\d$/.test(s.id)) old[s.id] = s; else useCh[s.ch] = 1; });
+  if (HORN_CH.some(function (c) { return useCh[c]; })) return song;                                         /* 管のチャンネルが、ほかのパートに使われている曲は触らない */
+  var ch4 = [11, 13, 15, 7, 8].filter(function (c) { return !useCh[c]; })[0], fresh = [];
+  P.forEach(function (a, i) {
+    if (!a.length || (i === 3 && ch4 == null)) return;
+    if (i < 3 && old["hrm" + (i + 1)]) { old["hrm" + (i + 1)].notes = a; fresh.push(old["hrm" + (i + 1)]); return; }
+    fresh.push(i < 3 ? { id: "hrm" + (i + 1), name: HS.names[i], jp: HS.jp[i], prog: HS.progs[i], ch: HORN_CH[i], notes: a, extra: [] } : { id: "hrm4", name: low.name, jp: low.jp, prog: low.prog, ch: ch4, notes: a, extra: [] });
+  });
+  if (!fresh.length) return song;
+  song.stems = song.stems.filter(function (s) { return !/^hrm\d$/.test(s.id); }).concat(fresh);
+  var TN = { up: "1オクターヴ上の管＋2声", uni: "ユニゾン", oct: "オクターヴ", close: "4声密集", drop2: "ドロップ2", drop3: "ドロップ3", drop24: "ドロップ2＋4", quartal: "4度の配置", cluster: "クラスター", ust: "上部構造の三和音", chrom: "半音の平行", diat: "全音階の平行", domi: "ドミナントの経過和音" };
+  song.arrBook = { style: S, kind: kind, used: usedAll, bgBars: bgBars, peak: peak, soli: soli };
+  if (song.explain && song.explain.push) song.explain.push("【編曲：" + ARR_STYLES[S].jp + "】" + ARR_STYLES[S].why + "。使った配置：" + Object.keys(usedAll).sort(function (x, y) { return usedAll[y] - usedAll[x]; }).map(function (u) { return TN[u] + " " + usedAll[u]; }).join("・") + "。" + tell.join("。") + "。（編曲の教則本の決まりごとから。低い所で濁る音程は避けています）");
+  return song;
+}
+/* Naus：機能和声を超えた進行（コンスタント・ストラクチャー＝同じ種類の和音を3つ以上続ける／隣接＝II-V をずらしながら上へ） */
+FORMS.conststr32 = { label: "コンスタント・ストラクチャー AABA 32小節（maj7 を短3度・長3度で動かす。サビは sus7 を全音で）", bars: 32, minor: false, ts: [4, 4], sec: "AABA", tempo: 132,
+  ch: (function () {
+    var A = [T(0, "maj7"), T(3, "maj7"), T(6, "maj7"), T(9, "maj7"), T(0, "maj7"), T(8, "maj7"), T(4, "maj7"), T(0, "maj7")];
+    var B = [T(0, "sus7"), T(0, "sus7"), T(10, "sus7"), T(10, "sus7"), T(8, "sus7"), T(8, "sus7"), T(6, "sus7"), T(7, "sus7")];
+    return A.concat(A, B, A);
+  })() };
+FORMS.contig16 = { label: "隣接 II-V 16小節（II-V を半音ずつ上へずらし、最後に戻る）", bars: 16, minor: false, ts: [4, 4], sec: "AA", tempo: 140,
+  ch: [T(0, "maj7"), T(0, "maj7"), T(2, "m7", 2), T(7, "dom7", 2), T(3, "m7", 2), T(8, "dom7", 2), T(4, "m7", 2), T(9, "dom7", 2), T(5, "m7", 2), T(10, "dom7", 2), T(2, "m7"), T(7, "dom7"),
+       T(0, "maj7"), T(3, "maj7"), T(2, "m7", 2), T(7, "dom7", 2), T(4, "m7", 2), T(9, "dom7", 2), T(6, "m7", 2), T(11, "dom7", 2), T(2, "m7", 2), T(7, "dom7", 2), T(0, "maj7"), T(7, "sus7")] };
+STYLES.modern.forms = STYLES.modern.forms.concat(["conststr32", "contig16"]);
+STYLES.fusion.forms = STYLES.fusion.forms.concat(["conststr32", "contig16"]);
+/* ===================== ミュート・特殊奏法・弦と声の書き方（2026-12-24・#733）=====================
+   出どころ（考え方と数値だけ。譜例は写していない）：Berklee『Arranging for Large Jazz Ensemble』（管の特殊奏法・ミュート）、
+   Riddle・Mancini（ミュートの組み合わせ、弦の使い方）、Sebesky（弦は線を減らす・リードを厚く・声の型）。
+   arrBookApply の後で、管・弦・声のパート（hrm1〜4）だけを書き直す。旋律・ソロ・伴奏・ドラムは変えない。
+   opt.arrColor："auto"／"off"（off＝#732 と同じ）／下の一覧。途中の音色の切り替えは extra の {t, prog}、ミュートの種類は {t, mu}（mu はアプリ内の音だけで使う）。 */
+var COL_LIST = {
+  harmon: { g: "mute", jp: "ハーマン・ミュート", k: 0.72, pg: 59 }, cup: { g: "mute", jp: "カップ・ミュート", k: 0.8, pg: 59 }, straight: { g: "mute", jp: "ストレート・ミュート", k: 0.92, pg: 59 },
+  bucket: { g: "mute", jp: "バケット・ミュート", k: 0.82 }, plunger: { g: "mute", jp: "プランジャー（ワウ）", k: 0.95 },
+  strmel: { g: "str", jp: "ヴァイオリンのユニゾン＋低い弦の和音" }, strcello: { g: "str", jp: "チェロの旋律＋高い弦のトレモロ" }, strblock: { g: "str", jp: "高い弦の和音＋チェロの対旋律" }, strpizz: { g: "str", jp: "ピッツィカート" },
+  satb: { g: "vo", jp: "混声4部" }, four: { g: "vo", jp: "4声の半開離（フォー・フレッシュメンの型）" }, piper: { g: "vo", jp: "密集＋リードの1オクターヴ下（パイド・パイパーズの型）" }, beach: { g: "vo", jp: "高いリード＋三和音（ビーチ・ボーイズの型）" }, mamas: { g: "vo", jp: "女声と男声の2本の線（ママス＆パパスの型）" }, trio: { g: "vo", jp: "女声3人の三和音（ソウルのトリオ）" }
+};
+var COL_KINDS = { mute: ["brass", "mix"], str: ["strings"], vo: ["choir"] };
+HORN_SETS.choir = { lead: 52, progs: [52, 52, 52], names: ["Alto voices", "Tenor voices", "Baritone voices"], jp: ["アルト（声）", "テナー（声）", "バリトン（声）"], leadJp: "声の旋律（ソプラノ）" };
+ARR_LOHI.choir = [[55, 76], [48, 69], [40, 64]];
+ARR_LOWEST.choir = { name: "Bass voices", jp: "バス（声・底）", prog: 52, r: [40, 62] };
+function colPre(opt) {                                     /* 書き方を直接選んだとき：ハモリの種類をそれに合わせる */
+  var c = COL_LIST[opt.arrColor]; if (!c || opt.hornHarm === "off" || HORN_STY.indexOf(opt.style) < 0) return opt;
+  var o = Object.assign({}, opt); if (COL_KINDS[c.g].indexOf(hornKindOf(opt)) < 0) o.hornHarm = COL_KINDS[c.g][0]; if (o.arrStyle === "off") o.arrStyle = "auto"; return o;
+}
+/* 旋律の下に nv 声を置く：前の和音からの動きがいちばん小さい形（縦でなく横に） */
+function colVoice(lead, c, rgs, prev, o) {
+  var K = arrChordTones(c.q), pcs = o.triad ? [0, K.third, K.fifth] : [K.third, K.sev, K.fifth, 0], best = null, bc = 1e9, n = rgs.length;
+  if (o.nine && !K.alt && K.nine === 2) pcs.push(2);
+  pcs = pcs.map(function (x) { return arrPc(x + c.root); });
+  var g3 = arrPc(K.third + c.root), g7 = arrPc(K.sev + c.root), rt = arrPc(c.root), lpc = arrPc(lead);
+  (function rec(i, up, acc, cost) {
+    if (cost >= bc) return;
+    if (i === n) {
+      var all = acc.map(arrPc).concat([lpc]); if (all.indexOf(g3) < 0) cost += 8; if (!o.triad && all.indexOf(g7) < 0) cost += 5;
+      if (o.low === "root" && arrPc(acc[n - 1]) !== rt) cost += 3; if (o.low === "noroot" && arrPc(acc[n - 1]) === rt) cost += 6;
+      if (cost < bc) { bc = cost; best = acc.slice(); } return;
+    }
+    for (var p = Math.min(rgs[i][1], up - 1); p >= rgs[i][0]; p--) {
+      var pc = arrPc(p), d = up - p; if (pcs.indexOf(pc) < 0 || lead - p === 1 || lead - p === 13 || (d < 12 && p < ARR_LIL[d]) || d > (i === n - 1 ? 16 : 12)) continue;
+      var x = cost + (d < 3 ? 4 : 0) + (o.open && d < 5 ? 3 : 0) + (pc === lpc ? 2 : 0) + (acc.map(arrPc).indexOf(pc) >= 0 ? 3 : 0) + (o.close ? Math.max(0, d - 5) : 0);
+      if (prev && prev[i] != null) { var mv = Math.abs(p - prev[i]); x += mv * 0.7 + (mv > 5 ? 3 : 0); } else x += Math.abs(p - (rgs[i][0] + rgs[i][1]) / 2) * 0.25;
+      rec(i + 1, p, acc.concat([p]), x);
+    }
+  })(0, lead, [], 0);
+  return best;
+}
+function arrColorApply(song, opt) {
+  var ab = song && song.arrBook; if (!ab || opt.arrColor === "off") return song;
+  var kind = ab.kind, R = RNG((((opt.seed || 1) * 1009 + 61) % 2147483647) || 1), get = function (id) { return song.stems.filter(function (s) { return s.id === id; })[0]; };
+  var mel = get("mel"), solo = get("solo"), abs = absChords(song), beats = song.beats || 4, total = song.totalBeats, tempo = (song.opt && song.opt.tempo) || opt.tempo || 120, HS = HORN_SETS[kind], RG = ARR_LOHI[kind], low = ARR_LOWEST[kind];
+  if (!mel || !abs || !abs.length) return song;
+  var ML = mel.notes.filter(function (n) { return !n.grace && typeof n.p === "number"; }).sort(function (a, b) { return a.t - b.t || b.p - a.p; }).filter(function (n, i, a) { return !i || n.t - a[i - 1].t > 0.04; });
+  var SL = solo ? solo.notes.filter(function (n) { return !n.cm && !n.grace && typeof n.p === "number"; }) : [], LEAD = ML.concat(SL);
+  var P = [1, 2, 3, 4].map(function (i) { var s = get("hrm" + i); return s ? s.notes.slice() : []; }), st = [[], [], [], []], tell = [], heads = song.sections.filter(function (s) { return s.kind === "head"; }), solos = song.sections.filter(function (s) { return s.kind === "solo" && s.tag !== "bass"; }), peak = ab.peak;
+  var c0 = COL_LIST[opt.arrColor], col = c0 && COL_KINDS[c0.g].indexOf(kind) >= 0 ? opt.arrColor : null, used = [];
+  var clash = function (p, t, d) { return LEAD.some(function (x) { return Math.abs(x.p - p) === 1 && Math.min(x.t + x.d, t + d) - Math.max(x.t, t) > Math.min(0.4, d * 0.5); }); };
+  var clear = function (i, a, z) { P[i] = P[i].filter(function (n) { return n.t < a - 0.15 || n.t >= z - 0.15; }); P[i].forEach(function (n) { if (n.t < a && n.t + n.d > a) n.d = Math.max(0.05, a - n.t - 0.02); }); };
+  var put = function (i, t, d, p, v) { if (p == null || p < RG[Math.min(2, i)][0] - (i === 2 && kind === "strings" ? 1 : 0) || p > RG[Math.min(2, i)][1] || d < 0.08 || clash(p, t, d)) return false; P[i].push({ t: t, d: d, p: p, v: Math.max(24, Math.min(118, Math.round(v))) }); return true; };
+  var melIn = function (a, z) { return ML.filter(function (n) { return n.t >= a - 0.15 && n.t < z - 0.15; }); };
+  var segs = function (a, z, mx) { var o = []; abs.forEach(function (c, i) { var x = Math.max(a, c.t), y = Math.min(z, abs[i + 1] ? abs[i + 1].t : total); while (y - x > 0.4) { var e = Math.min(y, x + mx); if (y - e < 0.5) e = y; o.push({ c: c, a: x, z: e }); x = e; } }); return o; };
+  /* 持ち替え：[a,z) だけ別の音色（prog）・ミュート（mu）。前後に gap 拍の休みを必ず取る */
+  var change = function (i, a, z, pg, mu, gap) {
+    var pe = 0, nx = Infinity; P[i].forEach(function (n) { if (n.t < a - 0.15) pe = Math.max(pe, n.t + n.d); else if (n.t >= z - 0.15) nx = Math.min(nx, n.t); });
+    if (gap) P[i] = P[i].filter(function (n) { return n.t < a - 0.15 || n.t >= z - 0.15 || ((pe === 0 || n.t >= pe + gap) && n.t + Math.min(n.d, 0.3) <= nx - gap); });
+    var inn = P[i].filter(function (n) { return n.t >= a - 0.15 && n.t < z - 0.15; }); if (!inn.length) return 0;
+    if (gap) inn.forEach(function (n) { if (n.t + n.d > nx - gap) n.d = Math.max(0.1, nx - gap - n.t); });
+    st[i].push({ a: Math.min.apply(null, inn.map(function (n) { return n.t; })), z: nx, pg: pg, mu: mu }); return inn.length;
+  };
+  var pw = peak ? peak.a : total, quarter = function (s) { var q = s.beats / 4, o = [], i; for (i = 0; i < 4; i++) { var a = s.at + i * q, z = Math.min(a + q, s.at + s.beats, a < pw && s.at + s.beats > pw ? pw : Infinity); if (peak && a >= peak.a - 0.1 && a < peak.z - 0.1) continue; if (z - a > beats * 0.9) o.push({ a: a, z: z, i: i }); } return o; };
+
+  /* ---- 1) 管のミュート ---- */
+  if (kind === "brass" || kind === "mix") {
+    var sty = opt.style; if (!col) { var pk = sty === "ballad" ? [["harmon", 4], ["bucket", 3], ["cup", 2]] : (sty === "bossa" || sty === "waltz" || sty === "modern" ? [["harmon", 4], ["cup", 3], ["bucket", 2]] : [["cup", 3], ["straight", 3], ["plunger", 3], ["harmon", 2]]); if (R.chance(0.8)) col = R.wpick(pk); }
+    if (col) {
+      var M = COL_LIST[col], gapB = (tempo <= 160 ? 1 : 3) * beats, wins = [], sz = solos.length ? solos[solos.length - 1].at + solos[solos.length - 1].beats : 0; if (ab.soli) sz = ab.soli.a;
+      var h0 = heads[0] ? { a: heads[0].at, z: heads[0].at + heads[0].beats / 2 } : null; if (h0 && h0.z > pw) h0.z = pw;
+      if (solos.length && col !== "harmon") { var bgN = P[0].concat(P[1]).filter(function (n) { return n.t >= solos[0].at && n.t < sz; }).length; if (bgN >= 4) wins.push({ a: solos[0].at, z: sz, i: [0, 1] }); }
+      if (!wins.length && h0) {
+        var mh = melIn(h0.a, h0.z), sh = [0, 12].filter(function (s) { return mh.length && mh.filter(function (n) { return n.p + s >= 60 && n.p + s <= 79; }).length >= mh.length * 0.85; })[0];
+        if (sh != null && (col === "harmon" || mh.length < 4)) { [0, 1, 2, 3].forEach(function (i) { clear(i, h0.a, h0.z); }); mh.forEach(function (n) { if (n.p + sh >= 60 && n.p + sh <= 79) P[0].push({ t: n.t, d: n.d, p: n.p + sh, v: Math.round(n.v * 0.95), sw: n.sw }); }); wins.push({ a: h0.a, z: h0.z, i: [0], uni: sh ? "旋律の1オクターヴ上" : "旋律とユニゾン" }); }
+        else wins.push({ a: h0.a, z: h0.z, i: [0, 1] });
+      }
+      var cnt = 0, whoM = [];
+      wins.forEach(function (w) {
+        w.i.forEach(function (i) {
+          var pr = HS.progs[i], lo = pr === 56 ? 60 : 48, hi = pr === 56 ? 80 : 69; if (pr !== 56 && col === "harmon") return;
+          P[i] = P[i].filter(function (n) { return n.t < w.a - 0.15 || n.t >= w.z - 0.15 || (n.p >= lo && n.p <= hi); });                                        /* 音域の両端は避ける */
+          var k = change(i, w.a, w.z, pr === 56 ? M.pg : null, col, gapB); if (!k) return; cnt += k; whoM.push(HS.jp[i].replace(/（.*/, "")); var ex = [];
+          P[i].forEach(function (n) {
+            if (n.t < w.a - 0.15 || n.t >= w.z - 0.15) return; n.v = Math.max(26, Math.round(n.v * M.k)); if (col === "straight") n.d = Math.max(0.12, n.d * (n.d > 1.5 ? 0.85 : 0.6));
+            if (col === "plunger" && n.d >= 0.3) { var L = Math.min(n.d, 1.2), z8; for (z8 = 0; z8 <= 4; z8++) ex.push({ t: n.t + L * 0.45 * z8 / 4, cc: 11, val: 52 + z8 * 15 }); }
+          });
+          if (ex.length) { ex.push({ t: st[i][st[i].length - 1].z === Infinity ? total : st[i][st[i].length - 1].z - 0.05, cc: 11, val: 100 }); get("hrm" + (i + 1)).extra = (get("hrm" + (i + 1)).extra || []).concat(ex); }
+        });
+        if (cnt && w.uni) tell.push(w.uni + "で薄く重ねる");
+      });
+      if (cnt) { used.push(col); tell.unshift(M.jp + "＝" + whoM.filter(function (x, i) { return whoM.indexOf(x) === i; }).join("・") + "（" + cnt + "音。" + (wins[0].uni || wins[0].i.length < 2 || !solos.length || wins[0].a < solos[0].at ? "最初のテーマの前半" : "ソロの背景") + "だけ。付け外しに" + gapB / beats + "小節以上の休み、音域は中〜中高音域）"); }
+    }
+  }
+  /* ---- 2) 弦 ---- */
+  if (kind === "strings") {
+    var plan = [], pzOK = tempo <= 170 && opt.style !== "ballad";
+    heads.forEach(function (h, hi) {
+      quarter(h).forEach(function (w) {
+        var t = col; if (!t) t = hi === 0 ? ["strmel", pzOK && (opt.seed || 1) % 2 ? "strpizz" : "strmel", "strcello", "strblock"][w.i] : ["strblock", "strcello", "strmel", "strmel"][w.i]; plan.push({ a: w.a, z: w.z, t: t });
+      });
+    });
+    var cnts = {};
+    plan.forEach(function (w) {
+      var ms = melIn(w.a, w.z); if (ms.length < 2) return; var mean = ms.reduce(function (x, n) { return x + n.p; }, 0) / ms.length, sg = segs(w.a, w.z, 2 * beats), t = w.t, pv = null, pl = null;
+      if (t === "strcello" && !ms.some(function (n) { return n.p - 12 >= 36; })) t = w.t = "strmel";
+      [0, 1, 2, 3].forEach(function (i) { clear(i, w.a, w.z); }); cnts[t] = 1;
+      var lowMel = function (a, z) { var m = 127; ms.forEach(function (n) { if (n.t < z && n.t + n.d > a) m = Math.min(m, n.p); }); return m === 127 ? Math.round(mean) : m; };
+      if (t === "strmel") {
+        var up = mean < 62 ? 12 : 0; ms.forEach(function (n) { var p = n.p + up; if (p >= 55 && p <= 88) P[0].push({ t: n.t, d: n.d, p: p, v: Math.round(n.v * 0.8), sw: n.sw }); });
+        sg.forEach(function (s) {                                                                                          /* 低い弦は2声だけ：旋律から離し、ルートはベースに任せる。長い和音の途中で1声が動く */
+          var L = s.z - s.a, ld = Math.max(56, lowMel(s.a, s.z) - 3), v = colVoice(ld + 1, s.c, [[48, Math.min(67, ld)], [43, 60]], pv, { low: "noroot", open: 1 }); if (!v) return; pv = v;
+          if (L >= 3) { put(1, s.a, L - 0.08, v[0], 58); var K = arrChordTones(s.c.q), alt = [v[1] - 2, v[1] - 1, v[1] + 2, v[1] + 1].filter(function (p) { return K.sc.indexOf(arrPc(p - s.c.root)) >= 0 && !(K.maj && arrPc(p - s.c.root) === 5) && p >= 43 && v[0] - p >= 3 && p >= ARR_LIL[Math.min(11, v[0] - p)]; })[0]; put(2, s.a, L / 2 - 0.04, v[1], 56); put(2, s.a + L / 2, L / 2 - 0.08, alt != null ? alt : v[1], 58); }
+          else { put(1, s.a, L - 0.06, v[0], 58); put(2, s.a, L - 0.06, v[1], 56); }
+        });
+      } else if (t === "strcello") {
+        var dn = mean - 12 <= 66 && mean - 12 >= 44 ? 12 : (mean <= 66 ? 0 : 24); ms.forEach(function (n) { var p = n.p - dn; if (p >= 36 && p <= 69) P[2].push({ t: n.t, d: n.d, p: p, v: Math.min(112, Math.round(n.v * 1.02)), sw: n.sw }); });
+        sg.forEach(function (s) { var v = colVoice(80, s.c, [[62, 77], [55, 71]], pv, { low: "noroot" }); if (!v) return; pv = v; put(0, s.a, s.z - s.a - 0.06, v[0], 46); put(1, s.a, s.z - s.a - 0.06, v[1], 44); });
+      } else if (t === "strblock") {
+        ms.forEach(function (n, i) { if (n.d < 0.3 && Math.abs(n.t % 1) > 0.1) return; var c = arrChordAt(abs, n.t, n.d), v = colVoice(n.p, c, [[55, 79], [48, 74]], pv, { nine: 1 }); if (!v) return; pv = v; var nx = ms.slice(i + 1).filter(function (x) { return !(x.d < 0.3 && Math.abs(x.t % 1) > 0.1); })[0], d = Math.max(n.d, nx ? Math.min(nx.t - n.t - 0.03, 2) : n.d); put(0, n.t, d, v[0], n.v * 0.72); put(1, n.t, d, v[1], n.v * 0.7); });
+        segs(w.a, w.z, 2).forEach(function (s, k) {                                                                       /* チェロの対旋律：2拍ずつ、なめらかに動く */
+          var K = arrChordTones(s.c.q), ps = [K.third, K.sev, K.fifth, K.nine].map(function (x) { return arrPc(x + s.c.root); }), c = [], p; for (p = 41; p <= 62; p++) if (ps.indexOf(arrPc(p)) >= 0 && p !== pl && !clash(p, s.a, s.z - s.a)) c.push(p);
+          var up2 = Math.floor(k / 4) % 2 ? 1 : -1; c.sort(function (x, y) { var f = function (q) { return pl == null ? Math.abs(q - 53) : Math.abs(q - pl) + ((q - pl) * up2 < 0 ? 1.5 : 0) + Math.abs(q - 52) * 0.15; }; return f(x) - f(y); });
+          if (c.length && lowMel(s.a, s.z) - c[0] >= 3) { put(2, s.a, s.z - s.a - 0.04, c[0], 70); pl = c[0]; }
+        });
+      } else {
+        sg.forEach(function (s) {
+          var v = colVoice(80, s.c, [[60, 76], [53, 71], [43, 62]], pv, { low: "noroot", open: 1 }), b; if (!v) return; pv = v;
+          for (b = Math.ceil(s.a - 0.01); b < s.z - 0.2; b++) { var o = Math.round(b - w.a) % beats; if (o === 0) put(2, b, 0.4, v[2], 66); else if (beats === 3 || o % 2 === 1) { put(0, b, 0.35, v[0], 62); put(1, b, 0.35, v[1], 60); } else if (o === 2 && b + 0.5 < s.z) { put(2, b, 0.4, v[2], 60); put(1, b + 0.5, 0.3, v[1], 54); } }
+        });
+      }
+    });
+    var mg = []; plan.forEach(function (w) { var L = mg[mg.length - 1]; if (w.t !== "strcello" && w.t !== "strpizz") return; if (L && L.t === w.t && Math.abs(L.z - w.a) < 0.2) L.z = w.z; else mg.push({ a: w.a, z: w.z, t: w.t }); });      /* 続く場所はまとめて、持ち替えを減らす */
+    mg.forEach(function (w) { (w.t === "strpizz" ? [0, 1, 2] : [0, 1]).forEach(function (i) { change(i, w.a, w.z, w.t === "strpizz" ? 45 : 44, null, w.t === "strpizz" ? 1.5 : 0); }); });
+    /* 山の前：舞い上がる音型 */
+    if (peak && peak.a > 2 && tempo <= 220 && !st[0].some(function (w) { return w.pg === 45 && w.a < peak.a && w.z > peak.a - 4; })) {
+      var tg = P[0].filter(function (n) { return n.t >= peak.a - 0.1 && n.t < peak.a + 1.5; })[0], c9 = arrChordAt(abs, peak.a - 0.8, 0.5), sc = arrChordTones(c9.q).sc.map(function (x) { return arrPc(x + c9.root); }), run = [], p9 = tg ? tg.p - 1 : 0;
+      if (tg && get("comp") && (get("comp").notes.some(function (n) { return Math.abs(n.t - peak.a) < 4; }))) { while (run.length < 6 && p9 > 55) { if (sc.indexOf(arrPc(p9)) >= 0) run.unshift(p9); p9--; } clear(0, peak.a - 1.5, peak.a); run.forEach(function (p, i) { P[0].push({ t: peak.a - 1.5 + i * 0.25, d: 0.24, p: p, v: 58 + i * 6 }); }); tell.push("山の直前に、第2ヴァイオリンが舞い上がる音型"); }
+    }
+    Object.keys(cnts).forEach(function (t) { used.push(t); }); if (used.length) tell.unshift(used.map(function (t) { return COL_LIST[t].jp; }).join("／") + (col ? "" : "を、テーマの場所ごとに替える") + "。線の数を減らし、旋律と低い弦を離し、ルートはベースに任せる" + (cnts.strpizz ? "。弓との持ち替えに1.5拍以上の休み" : ""));
+  }
+  /* ---- 3) 声 ---- */
+  if (kind === "choir") {
+    if (!col) col = opt.style === "soul" ? R.pick(["trio", "satb"]) : (opt.style === "bossa" || opt.style === "waltz" ? R.pick(["mamas", "satb", "piper"]) : R.pick(["four", "satb", "piper", "four"]));
+    heads.concat(song.sections.filter(function (s) { return s.kind === "shout"; })).forEach(function (h) {
+      quarter(h).forEach(function (w) {
+        var ms = melIn(w.a, w.z), pv = null, spb = 60 / tempo; if (!ms.length) return; [0, 1, 2, 3].forEach(function (i) { clear(i, w.a, w.z); });
+        ms = ms.filter(function (n, i) { return n.d * spb >= 0.16 || Math.abs(n.t % 1) < 0.1; });
+        if (col === "mamas") {
+          var up = ms.reduce(function (x, n) { return x + n.p; }, 0) / ms.length < 58 ? 12 : 0, pl = null; ms.forEach(function (n) { put(0, n.t, n.d, n.p + up, n.v * 0.82); });
+          segs(w.a, w.z, 2).forEach(function (s) { var K = arrChordTones(s.c.q), c = [], p; for (p = 48; p <= 64; p++) if ([K.third, K.sev, K.fifth].some(function (x) { return arrPc(x + s.c.root) === arrPc(p); }) && p !== pl && !clash(p, s.a, s.z - s.a)) c.push(p); c.sort(function (x, y) { var f = function (q) { return Math.abs(q - (pl == null ? 56 : pl)) + Math.abs(q - 56) * 0.2; }; return f(x) - f(y); }); if (c.length) { put(1, s.a, s.z - s.a - 0.05, c[0], 72); put(2, s.a, s.z - s.a - 0.05, c[0], 68); pl = c[0]; } });
+          return;
+        }
+        ms.forEach(function (n, i) {
+          var c = arrChordAt(abs, n.t, n.d), v = null;
+          if (col === "four" || col === "piper") { v = arrVoice(n.p, c, col === "four" ? (n.p >= 72 ? "drop24" : "drop2") : "close", true); if (v) { if (col === "piper") v = [v[0], v[1], n.p - 12]; v = arrFix(n.p, v.slice().sort(function (x, y) { return y - x; }), RG, arrChordTones(c.q).dom); } }
+          else if (col === "trio") { v = colVoice(n.p, c, [[55, 76], [53, 69]], pv, { triad: 1, close: 1 }); }
+          else if (col === "beach") { v = colVoice(n.p, c, [[55, 76], [48, 69], [40, 60]], pv, { triad: 1, low: "root" }); }
+          if (!v) v = colVoice(n.p, c, RG, pv, { low: "root", nine: 1 }) || colVoice(n.p, c, [RG[1], RG[2]], null, {}); if (!v) return;
+          if (v.length === 2 && col !== "trio") v = [null, v[0], v[1]]; pv = v;
+          v.forEach(function (p, q) { put(q, n.t, n.d, p, n.v * (q ? 0.76 : 0.8)); });
+        });
+      });
+    });
+    used.push(col);
+    if (solos.length) { var zz = ab.soli ? ab.soli.a : solos[solos.length - 1].at + solos[solos.length - 1].beats; [0, 1, 2, 3].forEach(function (i) { change(i, solos[0].at, zz, 53, null, 0); }); }
+    /* 息つぎ：約6秒より長く歌い続けない */
+    P.forEach(function (a) { a.sort(function (x, y) { return x.t - y.t; }); var from = null, i; for (i = 0; i < a.length; i++) { var pz = i ? a[i - 1].t + a[i - 1].d : -9; if (from == null || a[i].t - pz > 0.25) from = a[i].t; if (a[i].t + a[i].d - from > 6 * tempo / 60 && a[i].d >= 0.7) { a[i].d = Math.max(0.35, a[i].d - 0.4); from = null; } } });
+    tell.push(COL_LIST[col].jp + "。前の和音からいちばん近い音へ動かし（縦でなく横に）、約6秒ごとに息つぎ。歌う言葉の目安＝山は「アー」、ソロの後ろは「ウー」、短い音は「ドゥ・ダッ」");
+  }
+  /* 重なりを切り、低い所の濁りを外す */
+  P = P.map(function (a, pi) { var o = []; a.filter(function (n) { return n.t >= 0 && n.t < total && n.d > 0; }).sort(function (x, y) { return x.t - y.t || y.v - x.v; }).forEach(function (n) { var L = o[o.length - 1]; if (L && n.t - L.t < 0.06) return; if (L && L.t + L.d > n.t - 0.02) L.d = Math.max(0.05, n.t - L.t - 0.02); if (n.t + n.d > total) n.d = Math.max(0.05, total - n.t); o.push(n); }); return o; });
+  if (kind === "strings" || kind === "choir") {
+    var at = {}; P.forEach(function (a) { a.forEach(function (n) { var k = Math.round(n.t * 50); (at[k] = at[k] || []).push(n); }); });
+    Object.keys(at).forEach(function (k) { var v = at[k].sort(function (x, y) { return y.p - x.p; }), u = null; v.forEach(function (n) { if (u) { var d = u.p - n.p; if (d > 0 && d < 12 && n.p < ARR_LIL[d]) { n.cut = 1; return; } } u = n; }); }); P = P.map(function (a) { return a.filter(function (n) { return !n.cut; }); });
+  }
+  /* ---- 4) 管の特殊奏法（ベンド）：使う数を絞る ---- */
+  var bx = [[], [], [], []], fxN = {}, isW = kind === "brass" || kind === "mix" || kind === "sax", hot = isW && opt.style !== "ballad" && opt.style !== "bossa", taken = {};
+  var bend = function (i, n, nx, pts, nm) { pts.forEach(function (q) { bx[i].push({ t: n.t + q[0], bend: q[1] }); }); bx[i].push({ t: nx ? Math.max(n.t + pts[pts.length - 1][0] + 0.01, nx.t - 0.04) : n.t + n.d + 0.5, bend: 0 }); fxN[nm] = (fxN[nm] || 0) + 1; n.fxn = 1; };
+  if (isW || kind === "gil") P.slice(0, 3).forEach(function (a, i) {
+    a.forEach(function (n, j) {
+      var nx = a[j + 1], gap = (nx ? nx.t : total) - n.t - n.d, inP = peak && n.t >= peak.a - 0.1 && n.t < peak.z - 0.1, k = Math.round(n.t * 20), ms = 60 / tempo, r = RNG((k * 37 + (opt.seed || 1) * 11) % 2147483646 + 1).f(), muted = st[i].some(function (w) { return n.t >= w.a - 0.01 && n.t < w.z; });
+      if (muted) return;
+      if (hot && inP && gap >= 0.8 && n.d <= 1.6 && (taken.f || 0) < 3 * 3 && r < 0.75) {                                                 /* フォール／ドゥイット：全員が同じ向きに */
+        var L = Math.max(n.d, Math.min(0.55 / ms, gap + n.d - 0.25)), doit = r < 0.18, s = Math.max(0.12, L * 0.35), pts = [], z; n.d = L; for (z = 0; z <= 6; z++) pts.push([s + (L - s) * z / 6, (doit ? 4 : -5) * Math.pow(z / 6, 1.4)]); taken.f = (taken.f || 0) + 1; bend(i, n, nx, pts, doit ? "ドゥイット" : "フォール"); return;
+      }
+      if (hot && i === 0 && inP && HS.progs[0] === 56 && n.d * ms >= 0.45 && (taken.s || 0) < 2) { var q2 = [], y, per = 0.075 / ms, t2; for (t2 = 0.12 / ms, y = 0; t2 < n.d - per; t2 += per, y++) q2.push([t2, y % 2 ? 0 : 3]); q2.push([Math.max(t2, n.d - 0.02), 0]); if (q2.length > 4) { taken.s = (taken.s || 0) + 1; bend(i, n, nx, q2, "シェイク"); return; } }
+      if (hot && i < 2 && nx && nx.t - n.t - n.d < 0.1 && n.d * ms >= 0.4 && n.p - nx.p >= 2 && n.p - nx.p <= 5 && (taken.t || 0) < 2 && r > 0.6) { taken.t = (taken.t || 0) + 1; var e = Math.min(0.24 / ms, n.d * 0.45); bend(i, n, nx, [[n.d - e, 0], [n.d - e * 0.6, 2], [n.d - e * 0.25, -1], [n.d - 0.02, 0]], "フリップ"); return; }
+      if (n.d * ms >= 0.55 && (!j || n.t - a[j - 1].t - a[j - 1].d > 0.4) && (taken["c" + i] || 0) < 4 && r < 0.5) { taken["c" + i] = (taken["c" + i] || 0) + 1; var g = 0.11 / ms; bend(i, n, nx, [[0, -1], [g * 0.5, -0.5], [g, 0]], "スクープ"); }
+    });
+  });
+  if (kind === "strings") P.slice(0, 1).forEach(function (a) { var c = 0; a.forEach(function (n, j) { var pr = a[j - 1], ms = 60 / tempo; if (c >= 4 || !pr || n.d * ms < 0.5 || Math.abs(n.p - pr.p) < 4 || Math.abs(n.p - pr.p) > 9 || n.t - pr.t - pr.d > 0.1 || st[0].some(function (w) { return n.t >= w.a - 0.01 && n.t < w.z; })) return; c++; var s = n.p > pr.p ? -1.5 : 1.5, g = 0.1 / ms; bend(0, n, a[j + 1], [[0, s], [g * 0.5, s * 0.4], [g, 0]], "ポルタメント"); }); });
+  var fxs = Object.keys(fxN); if (fxs.length) tell.push("特殊奏法：" + fxs.map(function (k) { return k + " " + fxN[k]; }).join("・") + "（音の高さを動かして表す）");
+  if (!used.length && !fxs.length) return song;
+  /* 書き戻し */
+  var ch4 = null; if (P[3].length && !get("hrm4")) P[3] = [];
+  [0, 1, 2, 3].forEach(function (i) {
+    var s = get("hrm" + (i + 1)); if (!s) { if (!P[i].length || i === 3) return; var tk = song.stems.some(function (x) { return x.ch === HORN_CH[i]; }); if (tk) return; s = { id: "hrm" + (i + 1), name: HS.names[i], jp: HS.jp[i], prog: HS.progs[i], ch: HORN_CH[i], notes: [], extra: [] }; song.stems.push(s); }
+    P[i].forEach(function (n) { delete n.fxn; }); s.notes = P[i]; s.extra = (s.extra || []).filter(function (e) { return e.bend == null; }).concat(bx[i]);
+    st[i].sort(function (x, y) { return x.a - y.a; }).forEach(function (w, k) {
+      var nw = st[i][k + 1], back = !(nw && nw.a - w.z < 0.3 && nw.pg === w.pg && nw.mu === w.mu), rep = k && Math.abs(st[i][k - 1].z - w.a) < 0.3 && st[i][k - 1].pg === w.pg && st[i][k - 1].mu === w.mu;
+      if (w.pg != null) { if (!rep) s.extra.push({ t: Math.max(0, w.a - 0.03), prog: w.pg }); if (back && w.z < total) s.extra.push({ t: w.z - 0.03, prog: s.prog }); }
+      if (w.mu) { s.extra.push({ t: Math.max(0, w.a - 0.03), mu: w.mu }); if (w.z < total) s.extra.push({ t: w.z - 0.03, mu: "" }); }
+    });
+    s.extra.sort(function (x, y) { return x.t - y.t; });
+  });
+  song.stems = song.stems.filter(function (s) { return !/^hrm\d$/.test(s.id) || s.notes.length; });
+  song.arrColor = { used: used, kind: kind, fx: fxN, win: st, gap: kind === "strings" ? 1.5 : (tempo <= 160 ? 1 : 3) * beats };
+  if (song.explain && song.explain.push) song.explain.push("【ミュート・特殊奏法・弦と声の書き方】" + tell.join("。") + "。（編曲の教則本の決まりごとから" + (kind === "brass" || kind === "mix" ? "。ミュートのうち、外の音源で音色が変わるのはトランペットのハーマン・カップ・ストレートだけです" : "") + "）");
+  return song;
+}
+/* ===================== 映画の時間合わせ（リドル13章：クリックの表・拾うキューは少なく・台詞の下は薄く）（2026-12-24・#733）=====================
+   opt.cues＝「0:31.4 停止／0:55 衝撃／1:05-1:20 台詞／1:45 終わり」。クリック＝24こまの映画で1拍が何こまか（♩＝1440÷こま、1/8こま刻み）。 */
+function cueSec(s) { var m = /^(?:(\d+):)?(\d+(?:\.\d+)?)$/.exec(s); return m ? (+(m[1] || 0)) * 60 + +m[2] : NaN; }
+var CUE_KINDS = [["end", /終|エンド|end/i], ["talk", /台詞|セリフ|せりふ|会話|ナレ|dialog/i], ["stop", /停止|止ま|静|ブレイク|無音|stop|break/i], ["scene", /場面|切り?替|シーン|cut|scene/i], ["hit", /./]];
+var CUE_JP = { end: "終わり", talk: "台詞", stop: "停止", scene: "場面", hit: "衝撃" };
+function cueParse(txt) {
+  var out = [], bad = [];
+  String(txt || "").replace(/[０-９：．]/g, function (c) { return c === "：" ? ":" : (c === "．" ? "." : String.fromCharCode(c.charCodeAt(0) - 65248)); }).split(/[\n;；／、,]+/).forEach(function (l) {
+    l = l.trim(); if (!l) return;
+    var m = /^(\d+(?::\d+)?(?:\.\d+)?)\s*(?:秒)?\s*(?:[-〜～ー–]\s*(\d+(?::\d+)?(?:\.\d+)?)\s*(?:秒)?)?\s*(.*)$/.exec(l), a = m ? cueSec(m[1]) : NaN, b = m && m[2] ? cueSec(m[2]) : NaN;
+    if (!(a >= 0) || a > 1200) { bad.push(l); return; }
+    var w = m[3] || "衝撃", k = CUE_KINDS.filter(function (x) { return x[1].test(w); })[0][0];
+    if (k === "talk" && !(b > a)) b = a + 6;
+    out.push({ s: a, e: b > a ? b : null, k: k, w: w });
+  });
+  out.sort(function (x, y) { return x.s - y.s; }); out.bad = bad; return out;
+}
+function cuePick(cs) {                                  /* 拾いすぎない：衝撃・停止を優先し、前のキューから4秒以内のものは、雰囲気だけにする */
+  var pr = { end: 4, stop: 3, hit: 2, scene: 1 }, got = [];
+  cs.filter(function (c) { return c.k !== "talk"; }).sort(function (x, y) { return pr[y.k] - pr[x.k] || x.s - y.s; }).forEach(function (c) { c.on = got.every(function (g) { return Math.abs(g.s - c.s) >= 4; }); if (c.on) got.push(c); });
+  return got;
+}
+function cueTempo(cs, tempo, beats, total) {                 /* いまのテンポの前後10%で、キューが拍や小節の頭に来るクリックを探す */
+  var P = cuePick(cs), best = null, f, f0 = 1440 / tempo; if (!P.length) return null;
+  for (f = Math.ceil(f0 / 1.1 * 8); f <= f0 * 1.1 * 8; f++) {
+    var fr = f / 8, spb = fr / 24, cost = Math.abs(Math.log(fr / f0)) * 6;
+    P.forEach(function (c) { var x = c.s / spb, e1 = Math.abs(x - Math.round(x)) * spb, eb = Math.abs(x / beats - Math.round(x / beats)) * beats * spb; cost += Math.min(1, Math.pow(e1 / 0.12, 2)) + (c.k === "hit" ? 0.15 : 0.4) * Math.min(1, eb / 0.2); if (c.k === "end" && total && x > total) cost += 3 + (x - total) / beats; });
+    if (!best || cost < best.cost - 1e-9) best = { cost: cost, frames: fr, tempo: Math.round(1440 / fr * 100) / 100 };
+  }
+  return best;
+}
+function cueApply(song, opt, clk) {
+  var cs = cueParse(opt.cues); if (!cs.length || !song || song.cues || !song.stems || !song.totalBeats) return song;
+  var picked = cuePick(cs), tempo = (song.opt && song.opt.tempo) || opt.tempo, spb = 60 / tempo, beats = song.beats || 4, abs = absChords(song), log = [], isDr = function (s) { return s.ch === 9; }, total = song.totalBeats;
+  var chord = function (t) { var c = abs[0] || { root: opt.tonic || 0, q: "maj7" }, i; for (i = 0; i < abs.length; i++) if (abs[i].t <= t + 0.1) c = abs[i]; return c; };
+  var nearP = function (pc, c) { var p = Math.round(c) - 6; while (((p % 12) + 12) % 12 !== pc) p++; return p; };
+  var cutAt = function (s, a) { s.notes.forEach(function (n) { if (n.t < a - 0.02 && n.t + n.d > a) n.d = Math.max(0.05, a - n.t - 0.02); }); };
+  var drums = song.stems.filter(isDr)[0], bass = song.stems.filter(function (s) { return s.id === "bass"; })[0], comp = song.stems.filter(function (s) { return s.id === "comp"; })[0] || song.stems.filter(function (s) { return !isDr(s) && s.id !== "mel" && s.id !== "bass"; })[0];
+  var drum = function (t, p, v) { if (drums) { drums.notes = drums.notes.filter(function (n) { return !(n.p === p && Math.abs(n.t - t) < 0.12); }); drums.notes.push({ t: t, d: 0.2, p: p, v: v }); } };
+  var stab = function (t, d, v, c) {
+    if (!abs.length) { var near8 = song.stems.some(function (s) { return !isDr(s) && s.notes.some(function (n) { return n.t < t - 0.05 && n.t + n.d > t - 1; }); }) ? 1 : 1e9; song.stems.forEach(function (s) { if (isDr(s)) return; var on = s.notes.filter(function (n) { return n.t < t - 0.05 && n.t + n.d > t - near8; }).slice(-1)[0]; if (!on || s.notes.some(function (n) { return Math.abs(n.t - t) < 0.12; })) return; cutAt(s, t); s.notes.push({ t: t, d: d, p: on.p, v: v }); }); return; }      /* 和音の記号が無い曲（現代音楽）：いま鳴っている音を打ち直す */
+    var Q = (QUAL[c.q] || QUAL.maj7).iv, r = c.root;
+    if (bass) { bass.notes = bass.notes.filter(function (n) { return n.t < t - 0.3 || n.t >= t + Math.min(d, 1) - 0.05; }); cutAt(bass, t); bass.notes.push({ t: t, d: d, p: nearP(((r % 12) + 12) % 12, 38), v: v }); }
+    if (comp) { comp.notes = comp.notes.filter(function (n) { return n.t < t - 0.3 || n.t >= t + Math.min(d, 1) - 0.05; }); cutAt(comp, t); var used = {}; [Q[1], Q[2], Q[3] == null ? 0 : Q[3]].forEach(function (x, i) { var p = nearP((((r + x) % 12) + 12) % 12, [55, 59, 64][i]); if (!used[p]) { used[p] = 1; comp.notes.push({ t: t, d: d, p: p, v: v - 4 }); } }); }
+  };
+  /* 台詞の下：伴奏とドラムを薄く、旋律は長い音だけ。終わったら元へ戻る */
+  cs.filter(function (c) { return c.k === "talk"; }).forEach(function (c) {
+    var a = c.s / spb, z = c.e / spb; if (a >= total) return; c.on = true;
+    song.stems.forEach(function (s) {
+      var lead = s.id === "mel" || s.id === "solo", keep = [], L = null, slot = {};
+      s.notes.sort(function (x, y) { return x.t - y.t; }).forEach(function (n) {
+        if (n.t < a - 0.05 || n.t >= z - 0.05) { keep.push(n); return; }
+        if (isDr(s)) { if (n.v >= 60 && [42, 44, 51, 36, 37].indexOf(n.p) >= 0 || (n.p === 42 || n.p === 51)) { n.v = Math.max(18, Math.round(n.v * 0.55)); keep.push(n); } return; }
+        if (/^hrm|^gtr2$|^gt3$|^perc|^fl$|^ob$|^cl$|^tpt$|^harp$/.test(s.id)) return;
+        n.v = Math.max(24, Math.round(n.v * (lead ? 0.72 : 0.66)));
+        if (lead) { if (L && n.t - L.t < 0.95 && Math.abs(n.t - L.t) > 0.03) { L.d = Math.max(L.d, Math.min(1.6, n.t + n.d - L.t)); return; } L = n; keep.push(n); return; }
+        var k = Math.floor((n.t - a + 0.05) / (s.id === "bass" ? 1 : 2)); if (slot[k] == null) slot[k] = n.t; if (n.t - slot[k] < 0.12) { if (s.id !== "bass") n.d = Math.max(n.d, 1.7); keep.push(n); }
+      });
+      s.notes = keep; if (!isDr(s)) { cutAt(s, z); if (lead) for (var i = 0; i + 1 < keep.length; i++) if (keep[i].t >= a - 0.05 && keep[i].t < z && keep[i + 1].t - keep[i].t > 0.03 && keep[i].t + keep[i].d > keep[i + 1].t) keep[i].d = keep[i + 1].t - keep[i].t; }
+    });
+    log.push([c.s, fmtCue(c.s) + "〜" + fmtCue(c.e) + " 台詞＝伴奏を薄く、旋律は長い音だけ"]);
+  });
+  picked.sort(function (x, y) { return x.s - y.s; }).forEach(function (c) {
+    var b0 = c.s / spb, b = Math.round(b0 * 4) / 4; if (Math.abs(b0 - Math.round(b0)) * spb <= 0.2) b = Math.round(b0); c.beat = b; c.err = Math.abs(b - b0) * spb;
+    if (b >= total - 0.5 && c.k !== "end") { c.on = false; return; }
+    var ch = chord(b);
+    if (c.k === "hit" || c.k === "scene") {
+      if (c.k === "scene") [1, 0.75, 0.5, 0.25].forEach(function (x, i) { if (b - x >= 0) drum(b - x, 49, 26 + i * 9); });
+      stab(b, c.k === "hit" ? 1.2 : 1.8, c.k === "hit" ? 108 : 92, ch); drum(b, 49, c.k === "hit" ? 110 : 88); drum(b, 36, c.k === "hit" ? 112 : 92);
+      song.stems.forEach(function (s) { if (!isDr(s)) s.notes.forEach(function (n) { if (Math.abs(n.t - b) < 0.13) n.v = Math.min(124, n.v + (c.k === "hit" ? 18 : 8)); }); });
+    } else if (c.k === "stop") {
+      var z = (Math.floor(b / beats + 0.01) + 1) * beats; if (z - b < beats * 0.75) z += beats;
+      stab(b, 0.6, 96, ch); drum(b, 36, 96);
+      song.stems.forEach(function (s) { if (s.id === "mel" || s.id === "solo") return; s.notes = s.notes.filter(function (n) { return n.t < b + 0.1 || n.t >= z - 0.1; }); if (!isDr(s)) s.notes.forEach(function (n) { if (n.t < b + 0.1 && n.t + n.d > b + 0.7) n.d = Math.max(0.05, b + 0.7 - n.t); }); });
+      c.z = z;
+    } else if (c.k === "end") {
+      if (b > total + 0.5) { c.on = false; c.short = (b - total) * spb; return; }
+      var last = song.sections[song.sections.length - 1], tr = 0; song.sections.forEach(function (s) { if (s.at <= b) tr = s.tr || 0; });
+      var mi = !!(song.form && song.form.minor), tc = { root: ((((song.opt && song.opt.tonic != null ? song.opt.tonic : opt.tonic) || 0) + tr) % 12 + 12) % 12, q: mi ? "m7" : "maj7" }, ring = Math.min(6, Math.max(2, 2.2 / spb));
+      if (song.contemporary) tc = chord(b);
+      song.stems.forEach(function (s) { s.notes = s.notes.filter(function (n) { return n.t < b - 0.12; }); if (!isDr(s)) cutAt(s, b); if (s.extra) s.extra = s.extra.filter(function (e) { return e.t <= b; }); });
+      stab(b, ring, 100, tc); drum(b, 49, 104); drum(b, 36, 104);
+      var mel = song.stems.filter(function (s) { return s.id === "mel"; })[0]; if (mel && abs.length) { var lm = mel.notes.filter(function (n) { return !n.grace; }).slice(-1)[0], pc3 = [0, mi ? 3 : 4, 7].map(function (x) { return (tc.root + x) % 12; }), cp = pc3.map(function (p) { return nearP(p, lm ? lm.p : 69); }).sort(function (x, y) { return Math.abs(x - (lm ? lm.p : 69)) - Math.abs(y - (lm ? lm.p : 69)); }); mel.notes.push({ t: b, d: ring, p: cp[0], v: 98 }); }
+      song.stems.forEach(function (s) { if (!isDr(s) && s.notes.some(function (n) { return n.t === b; }) && s.extra) s.extra.push({ t: Math.max(0, b - 0.01), cc: 11, val: 100 }); });
+      song.sections = song.sections.filter(function (s) { return s.at < b - 0.1; }); last = song.sections[song.sections.length - 1]; if (last) { last.beats = b + ring - last.at; }
+      song.totalBeats = b + ring + 0.25; if (song.chordsAbs) song.chordsAbs = song.chordsAbs.filter(function (x) { return x.t < b; }).concat([Object.assign({}, tc, { t: b })]);
+    }
+    log.push([c.s, fmtCue(c.s) + " " + CUE_JP[c.k] + "＝" + (Math.floor(b / beats + 1e-6) + 1) + "小節" + (Math.round((b % beats) * 100) / 100 + 1) + "拍目（ずれ " + c.err.toFixed(2) + "秒）"]);
+  });
+  song.stems.forEach(function (s) { s.notes.sort(function (x, y) { return x.t - y.t; }); });
+  song.stems = song.stems.filter(function (s) { return s.notes.length; });
+  if (song.optIn) song.optIn.cues = opt.cues;
+  song.cues = { list: cs, frames: clk ? clk.frames : null };
+  var off = cs.filter(function (c) { return !c.on; });
+  if (song.explain && song.explain.push) song.explain.push("【映画の時間合わせ】" + (clk ? "クリック＝" + clk.frames + "こま（24こま／秒、♩＝" + tempo + "）。" : "") + log.sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }).join("／") + (off.length ? "。拾わなかったキュー：" + off.map(function (c) { return fmtCue(c.s) + (c.short ? "（曲が" + c.short.toFixed(1) + "秒短い。ソロのコーラス数を増やしてください）" : (c.s / spb >= total ? "（曲の長さの外）" : "（近いキューがあるので雰囲気だけ）")); }).join("・") : "") + (cs.bad.length ? "。読めなかった行：" + cs.bad.join("・") : "") + "。（0.2秒以内のずれは、目と耳には合って感じられる）");
+  return song;
+}
+function fmtCue(s) { var x = Math.round(s * 10) / 10; return Math.floor(x / 60) + ":" + (x % 60 < 10 ? "0" : "") + (x % 60).toFixed(1); }
+/* generate() の外側から呼ぶ：1回作って長さと拍子を知り、クリックの表に合うテンポで作り直す（再現用の optIn には、元のテンポを残す） */
+function cueRetempo(gs, opt, gen) {
+  var cs = cueParse(opt.cues), t0 = gs && gs.opt && gs.opt.tempo; if (!cs.length || !t0) return { song: gs, clk: null };
+  var clk = cueTempo(cs, t0, gs.beats || 4, gs.totalBeats); if (!clk) return { song: gs, clk: null };
+  var g2 = gen(Object.assign({}, opt, { tempo: clk.tempo, tempoFixed: true })); if (!g2 || !g2.opt) return { song: gs, clk: null };
+  if (g2.optIn) { g2.optIn.tempo = opt.tempo; if (opt.tempoFixed == null) delete g2.optIn.tempoFixed; else g2.optIn.tempoFixed = opt.tempoFixed; }
+  return { song: g2, clk: Math.abs(g2.opt.tempo - clk.tempo) < 0.02 ? clk : null };
+}
+/* ===================== 声部の動かし方（2026-12-24・#734）=====================
+   出どころ（考え方と数値だけ。譜例は写していない）：Berklee『Arranging for Large Jazz Ensemble』3-6（声部の交差）・8章（ライン・ライティング、カスケード）、Delamont。
+   管のハモリ（hrm1〜3）の、旋律と一緒に動く所だけを書き直す。鳴らす時刻は変えない。旋律・ソロ・伴奏・ドラムは変えない。
+   ・独立した線：和音で固めるのは要所（長い音・句の頭と終わり・跳躍や休みの前・和音の変わり目）だけ。間は、下の声部から順に、音階の音で旋律と反対向きの線を作る。
+   ・カスケード：ユニゾン（オクターヴ）から始め、1本ずつ別の線に分かれて、要所の和音に着く。
+   ・声部の交差：速い所で同じ音をくり返す声部は、隣の声部と音を入れ替える（響きは同じまま、1人ずつの線が動く）。
+   opt.arrLine："auto"／"off"（off＝#733 と同じ）／"line"／"cascade"／"cross" */
+var LINE_LIST = { line: "独立した線（ライン・ライティング）", cascade: "カスケード", cross: "声部の交差だけ" };
+/* 1本の線を決める。ts：間の音 [{lead, others:[同時に鳴る音], sc:音階}]、a→b をつなぐ。返り値＝音の並び、できなければ null */
+function lineSolve(a, b, ts, lo, hi, leadA, leadB, w) {
+  var N = ts.length, col = [], i, p;
+  for (i = 0; i < N; i++) {
+    var T = ts[i], cs = [];
+    for (p = lo; p <= Math.min(hi, T.lead - 1); p++) {
+      var bad = false, c = 0, up = 999, dn = -999;
+      T.others.concat([T.lead]).forEach(function (o) {
+        var d = Math.abs(o - p); if (d === 0 || d === 1 || d === 13) bad = true;                             /* 同じ音・短2度・短9度は使わない */
+        var l = Math.min(o, p); if (d < 12 && l < ARR_LIL[d]) bad = true;
+        if (o > p && o < up) up = o; if (o < p && o > dn) dn = o;
+      });
+      if (bad) continue;
+      if (T.above != null && p > T.above) c += 8;                                                            /* 声部の順は、なるべく保つ */
+      if (T.below != null && p < T.below) c += 8;
+      if (up < 999 && up - p > 11) c += (up - p - 11) * 0.8; if (dn > -999 && p - dn > 14) c += 1.5;
+      if (up - p === 2 || p - dn === 2) c += 0.7;
+      var ch = T.sc.indexOf(arrPc(p)) < 0; if (ch) c += 3.2;
+      cs.push({ p: p, c: c, ch: ch });
+    }
+    if (!cs.length) return null; col.push(cs);
+  }
+  var step = function (x, y, chx, dl) {
+    var d = y - x, ad = Math.abs(d), c = ad === 0 ? 7 : (ad <= 2 ? 0 : (ad <= 4 ? 1.1 : (ad <= 7 ? 3.5 : 14 + ad)));
+    if (chx && ad !== 1 && ad !== 2) c += 20;                                                              /* 半音階の音は、順次進行で解決する */
+    if (dl && d) c += (d > 0) === (dl > 0) ? w : -0.3 * w;                                                  /* 旋律と反対向きを好む */
+    return c;
+  };
+  var prev = col[0].map(function (o) { return { s: o.c + step(a, o.p, false, ts[0].lead - leadA), b: -1 }; }), all = [prev], j, k;
+  for (i = 1; i < N; i++) {
+    all.push(col[i].map(function (o) { var best = 1e9, bi = 0; for (j = 0; j < col[i - 1].length; j++) { var q = col[i - 1][j], s = all[i - 1][j].s + step(q.p, o.p, q.ch, ts[i].lead - ts[i - 1].lead); if (i > 1 && all[i - 1][j].b >= 0 && col[i - 2][all[i - 1][j].b].p === o.p) s += 1.6; if (s < best) { best = s; bi = j; } } return { s: best + o.c, b: bi }; }));
+  }
+  var be = 1e9, bk = 0; col[N - 1].forEach(function (o, z) { var s = all[N - 1][z].s + step(o.p, b, o.ch, leadB - ts[N - 1].lead); if (s < be) { be = s; bk = z; } });
+  if (be > 14 + N * 5) return null;
+  var out = []; for (i = N - 1; i >= 0; i--) { out.unshift(col[i][bk].p); k = all[i][bk].b; bk = k; }
+  return out;
+}
+function arrLineApply(song, opt) {
+  var B = song && song.arrBook, mode = LINE_LIST[opt.arrLine] ? opt.arrLine : "auto";
+  if (!B || opt.arrLine === "off" || B.kind === "strings" || B.kind === "choir") return song;
+  var get = function (id) { return song.stems.filter(function (s) { return s.id === id; })[0]; };
+  var mel = get("mel"), solo = get("solo"), hs = ["hrm1", "hrm2", "hrm3"].map(get), abs = absChords(song), rng = ARR_LOHI[B.kind], beats = song.beats || 4, tempo = (song.opt && song.opt.tempo) || opt.tempo || 120;
+  if (!mel || !abs || !abs.length || hs.some(function (h) { return !h; })) return song;
+  var pk = B.peak, inPeak = function (t) { return !!pk && t >= pk.a - 0.1 && t < pk.z - 0.1; }, heads = song.sections.filter(function (s) { return s.kind === "head"; });
+  var tidy = function (ns) { ns = ns.filter(function (n) { return typeof n.p === "number" && !n.grace && !n.cm && !inPeak(n.t); }).sort(function (x, y) { return x.t - y.t || y.p - x.p; }); return ns.filter(function (n, i) { return !i || n.t - ns[i - 1].t > 0.04; }); };
+  var regs = heads.map(function (s, i) { return { a: s.at, z: s.at + s.beats, ns: tidy(mel.notes.filter(function (n) { return n.t >= s.at - 0.3 && n.t < s.at + s.beats - 0.3; })), head: i, last: i === heads.length - 1 }; });
+  if (B.soli && solo) regs.push({ a: B.soli.a, z: B.soli.z, soli: 1, ns: tidy(solo.notes.filter(function (n) { return n.t >= B.soli.a - 0.1 && n.t < B.soli.z - 0.2; })) });
+  var idx = hs.map(function (h) { var o = {}; h.notes.forEach(function (n) { o[Math.round(n.t * 50)] = n; }); return o; });
+  var at = function (q, t) { var k = Math.round(t * 50); return idx[q][k] || idx[q][k - 1] || idx[q][k + 1] || null; };
+  var st = { line: 0, lineN: 0, casc: 0, cross: 0, contra: 0, moves: 0, segs: [] }, busy = {}, cols = [];
+  regs.forEach(function (r) {
+    var C = r.ns.map(function (n) { return { n: n, h: [0, 1, 2].map(function (q) { return at(q, n.t); }), c: arrChordAt(abs, n.t, n.d) }; });
+    r.C = C;
+    C.forEach(function (x, i) {
+      var nx = C[i + 1], pv = C[i - 1], full = x.h.every(Boolean);
+      x.L = full && x.h[0].p === x.n.p + 12 ? x.n.p + 12 : x.n.p; x.oct = x.L !== x.n.p;
+      x.ok = full && (x.oct ? x.h[1].p < x.L && x.h[2].p < x.L : x.h.every(function (h) { return h.p < x.n.p; }));
+      x.X = x.ok && (!pv || !nx || x.n.d >= 0.95 || nx.n.t - x.n.t - x.n.d > 0.45 || x.n.t - pv.n.t - pv.n.d > 0.7 || Math.abs(nx.n.p - x.n.p) >= 5 || pv.c !== x.c);
+    });
+    r.seg = []; var s0 = -1; C.forEach(function (x, i) { if (!x.X) return; if (s0 >= 0 && i - s0 >= 3 && i - s0 <= 9 && x.n.t - C[s0].n.t <= 2.5 * beats && C.slice(s0, i).every(function (y, k) { return C[s0 + k + 1].n.t - y.n.t <= 1.6; })) r.seg.push([s0, i]); s0 = i; });
+    if (r.seg.length < (r.z - r.a) / beats / 8) {                                                                             /* 要所が近すぎるときは、弱い要所をつなぎとみなす（要所は離れているほうがよい） */
+      var sg1 = r.seg; r.seg = []; s0 = -1; C.forEach(function (x, i) { if (!x.ok || (s0 >= 0 && i - s0 < 3)) return; if (s0 >= 0 && i - s0 <= 7 && x.n.t - C[s0].n.t <= 2 * beats && C.slice(s0, i).every(function (y, k) { return C[s0 + k + 1].n.t - y.n.t <= 1.1; })) r.seg.push([s0, i]); s0 = i; }); if (r.seg.length < sg1.length) r.seg = sg1;
+    }
+  });
+  var put = function (x, q, p) {
+    if (x.h[q]) { x.h[q].p = p; return; }
+    var v = x.h.filter(Boolean).map(function (h) { return h.v; })[0] || Math.round(x.n.v * 0.8), o = { t: x.n.t, d: x.n.d, p: p, v: v, sw: x.n.sw }; x.h[q] = o; hs[q].notes.push(o);
+  };
+  var solve = function (C, s0, e0, casc) {
+    var A = C[s0], Z = C[e0], In = C.slice(s0 + 1, e0), oct = A.oct && Z.oct, i; if (A.oct !== Z.oct || busy[A.n.t]) return false;
+    var Ld = function (x) { return x.n.p + (oct ? 12 : 0); }, vs = oct ? [2, 1] : [2, 1, 0], res = {}, from = {}, start = {};
+    vs.forEach(function (q) { from[q] = 0; start[q] = A.h[q].p; });
+    if (casc) {
+      if (oct || In.length < 3) return false;
+      var pre = C.slice(s0, e0);                                                                         /* 要所の1つ目もユニゾンにする */
+      vs.slice().reverse().forEach(function (q, k) { from[q] = Math.min(In.length - 1, Math.round((k + 0.5) * In.length / 3.2)); });
+      var dbl = {}; for (i = 0; i < 3; i++) { var sh = [0, -12].filter(function (d) { return pre.every(function (x, j) { var y = x.n.p + d; return j > from[i] || (y >= rng[i][0] && y <= rng[i][1]); }); })[0]; if (sh == null) return false; dbl[i] = sh; start[i] = pre[from[i]].n.p + sh; }
+      st._d = dbl;
+    }
+    for (var vi = 0; vi < vs.length; vi++) {
+      var q = vs[vi], T = [], j;
+      for (j = from[q]; j < In.length; j++) {
+        var K = arrChordTones(In[j].c.q), oth = [], ab = null, be = null;
+        vs.forEach(function (u) { if (casc && u !== q && j < from[u]) oth.push(In[j].n.p + st._d[u]); if (res[u] && res[u][j] != null) { oth.push(res[u][j]); if (u < q) ab = res[u][j]; else if (be == null || res[u][j] > be) be = res[u][j]; } });
+        if (oct) oth.push(In[j].n.p);
+        T.push({ lead: Ld(In[j]), others: oth, above: ab, below: be, sc: K.sc.map(function (y) { return arrPc(y + In[j].c.root); }) });
+      }
+      var pv = casc && from[q] > 0 ? Ld(In[from[q] - 1]) : Ld(A), r = lineSolve(start[q], Z.h[q].p, T, rng[q][0], rng[q][1], pv, Ld(Z), q === 2 ? 1.5 : 0.8);
+      if (!r) return false;
+      res[q] = []; for (j = 0; j < In.length; j++) res[q][j] = j < from[q] ? null : r[j - from[q]];
+    }
+    if (casc) { [0, 1, 2].forEach(function (q) { put(A, q, A.n.p + st._d[q]); In.forEach(function (x, j) { put(x, q, res[q][j] == null ? x.n.p + st._d[q] : res[q][j]); }); }); }
+    else vs.forEach(function (q) { In.forEach(function (x, j) { put(x, q, res[q][j]); }); });
+    if (oct) In.forEach(function (x) { put(x, 0, x.n.p + 12); });
+    C.slice(s0, e0 + 1).forEach(function (x, j, W) { busy[x.n.t] = 1; if (!j) return; var dl = x.n.p - W[j - 1].n.p, db = x.h[2].p - W[j - 1].h[2].p; if (dl && db) { st.moves++; if (dl > 0 !== db > 0) st.contra++; } });
+    st[casc ? "casc" : "line"]++; if (!casc) st.lineN += In.length; st.segs.push({ a: A.n.t, z: Z.n.t, k: casc ? "casc" : "line" });
+    return true;
+  };
+  /* カスケード：おまかせは1曲に1回（ラストテーマの山の前。無ければ最初のテーマの後半）。選んだときは8小節に1回まで */
+  if (mode === "cascade" || (mode === "auto" && tempo >= 96)) {
+    var list = []; regs.forEach(function (r) { r.seg.forEach(function (g) { var Z = r.C[g[1]]; list.push({ r: r, g: g, s: Z.n.d + (g[1] - g[0]) * 0.3 + (r.last && !r.soli ? 2 : 0) + (r.soli ? -1 : 0) + 2 * (Z.n.t - r.a) / Math.max(1, r.z - r.a) }); }); });
+    list.sort(function (x, y) { return y.s - x.s || x.g[0] - y.g[0]; }); var got = [];
+    list.forEach(function (o) { var t = o.r.C[o.g[0]].n.t; if ((mode === "auto" && got.length) || got.some(function (y) { return Math.abs(y - t) < 8 * beats; })) return; if (solve(o.r.C, o.g[0], o.g[1], true)) got.push(t); });
+  }
+  /* 独立した線：おまかせは、速めの曲のソリと、サド・ジョーンズ風／ブルックマイヤー風のテーマの3つ目の部分だけ */
+  if (mode === "line" || (mode === "auto" && tempo >= 120)) regs.forEach(function (r) {
+    r.seg.forEach(function (g) { var pos = (r.C[g[0]].n.t - r.a) / Math.max(1, r.z - r.a); if (mode === "auto" && !r.soli && !((B.style === "thad" || B.style === "brook") && pos >= 0.5 && pos < 0.75)) return; solve(r.C, g[0], g[1], false); });
+  });
+  /* 声部の交差：つなぎの速い音で、旋律が動いているのに同じ音をくり返す声部を、隣と入れ替える */
+  regs.forEach(function (r) {
+    for (var i = 1; i < r.C.length - 1; i++) {
+      var P0 = r.C[i - 1], X = r.C[i], N1 = r.C[i + 1], dl = Math.abs(X.n.p - P0.n.p); if (busy[X.n.t] || !dl || (X.n.t - P0.n.t) * 60 / tempo > 0.36 || N1.n.t - X.n.t > 0.8) continue;
+      [[0, 1], [1, 2]].some(function (w) {
+        var a = w[0], b = w[1], f = function (x, q) { return x.h[q] ? x.h[q].p : null; }, pa = f(P0, a), pb = f(P0, b), xa = f(X, a), xb = f(X, b); if ([pa, pb, xa, xb].some(function (y) { return y == null; }) || (pa !== xa && pb !== xb)) return false;
+        if (xb === pa || xa === pb || xa === xb || Math.abs(xb - pa) > dl + 2 || Math.abs(xa - pb) > dl + 2 || xb < rng[a][0] || xb > rng[a][1] || xa < rng[b][0] || xa > rng[b][1]) return false;
+        if (f(N1, a) === xb || f(N1, b) === xa) return false;
+        if (Math.abs((f(N1, a) == null ? xb : f(N1, a)) - xb) > 7 || Math.abs((f(N1, b) == null ? xa : f(N1, b)) - xa) > 7) return false;
+        X.h[a].p = xb; X.h[b].p = xa; st.cross++; return true;
+      });
+    }
+  });
+  hs.forEach(function (h) { h.notes.sort(function (x, y) { return x.t - y.t; }); h.notes.forEach(function (n, i) { var nx = h.notes[i + 1]; if (nx && n.t + n.d > nx.t - 0.02) n.d = Math.max(0.02, nx.t - n.t - 0.02); }); });
+  delete st._d; st.mode = mode; song.arrLine = st;
+  var tx = []; if (st.line) tx.push("独立した線 " + st.line + "か所（要所だけを和音で固め、間の" + st.lineN + "音は各声部を別々の旋律に。一番下は旋律と反対向きを優先）"); if (st.casc) tx.push("カスケード " + st.casc + "か所（ユニゾンから1本ずつ分かれて、和音に着く）"); if (st.cross) tx.push("声部の交差 " + st.cross + "回（同じ音のくり返しを、隣と入れ替えて避ける）");
+  if (song.explain && song.explain.push) { if (tx.length) song.explain.push("【声部の動かし方】" + tx.join("。") + "。（編曲の教則本の決まりごとから）"); else if (mode !== "auto") song.explain.push("【声部の動かし方】この曲には、" + LINE_LIST[mode] + "を使える所がありませんでした（旋律がまばら、または管の音域に合わない）。"); }
+  return song;
+}
 function grooveApply(song, opt) {
   if (!song || !song.stems) return song;
   var sty = STYLES[opt.style] || {}, fm = FORMS[opt.form], f = (fm && fm.feel && fm.feel.drums) || (sty.feel && sty.feel.drums) || sty.drums, g = GMD_BY_STYLE[opt.style] || GMD_BY_FEEL[f];
@@ -27081,7 +27998,7 @@ function grooveApply(song, opt) {
   return song;
 }
 function generate(opt) {
-  if (opt && !opt._gmd && !PERSONA && VAR_DEPTH === 0) { var go = Object.assign({}, opt); go._gmd = 1; var gs = grooveApply(generate(go), opt); if (gs && gs.opt) delete gs.opt._gmd; if (gs && gs.optIn) delete gs.optIn._gmd; return gs; }
+  if (opt && !opt._gmd && !PERSONA && VAR_DEPTH === 0) { opt = colPre(opt); var gen1 = function (oo) { var g0 = Object.assign({}, oo); g0._gmd = 1; return generate(g0); }, gs = gen1(opt), clkQ = null; if (opt.cues) { try { var cq = cueRetempo(gs, opt, gen1); gs = cq.song; clkQ = cq.clk; } catch (eCR) { if (typeof console !== "undefined" && console.warn) console.warn("cueTempo:", eCR && eCR.message); } } try { gs = arrBookApply(gs, opt); } catch (eAB) { if (typeof console !== "undefined" && console.warn) console.warn("arrBook:", eAB && eAB.message); } try { gs = arrLineApply(gs, opt); } catch (eAL) { if (typeof console !== "undefined" && console.warn) console.warn("arrLine:", eAL && eAL.message); } try { gs = arrColorApply(gs, opt); } catch (eAC) { if (typeof console !== "undefined" && console.warn) console.warn("arrColor:", eAC && eAC.message); } gs = grooveApply(gs, opt); if (opt.cues) { try { gs = cueApply(gs, opt, clkQ); } catch (eCQ) { if (typeof console !== "undefined" && console.warn) console.warn("cue:", eCQ && eCQ.message); } } if (gs && gs.opt) delete gs.opt._gmd; if (gs && gs.optIn) delete gs.optIn._gmd; return gs; }
   if (opt && !opt._f3 && FORMS[opt.form] && FORMS[opt.form].feel && FORMS[opt.form].feel.comp === "kayo_folk3") { var f3o = Object.assign({}, opt); f3o._f3 = 1; return f3Apply(generate(f3o), opt); }
   if (opt && VOICE_SHAPE[opt.voice] && !opt._shaped && !(opt.ensemble && opt.ensemble.players && opt.ensemble.players.length >= 2)) { var so = Object.assign({}, opt); so._shaped = 1; var sg = shapeVoice(generate(so), opt.voice, opt); if (sg.opt) delete sg.opt._shaped; return sg; }
   if (opt && (opt.bassVoice || opt.drumVoice || opt.keyVoice)) { var ro = Object.assign({}, opt); delete ro.bassVoice; delete ro.drumVoice; delete ro.keyVoice; return rhythmVoices(generate(ro), opt); }
@@ -32435,7 +33352,8 @@ function noteEvents(stem, song, marks, noPan) {
   if (stem.extra) {
     for (i = 0; i < stem.extra.length; i++) {
       var e = stem.extra[i], tk = Math.max(0, Math.round(e.t * PPQ));
-      if (e.cc != null) ev.push({ tick: tk, pri: 2, data: [0xb0 | chn, e.cc & 127, Math.max(0, Math.min(127, e.val | 0))] });
+      if (e.prog != null) { if (!noPan) ev.push({ tick: tk, pri: 2, data: [0xc0 | chn, e.prog & 127] }); }      /* 途中の持ち替え（トレモロ・ピッツィカート・ミュート）。VST へは送らない */
+      else if (e.cc != null) ev.push({ tick: tk, pri: 2, data: [0xb0 | chn, e.cc & 127, Math.max(0, Math.min(127, e.val | 0))] });
       else if (e.bend != null) {
         var bv = Math.round(8192 + e.bend / (bR || 2) * 8191);   /* ベンド幅は±2半音(2半音を超えるベンドがある声部は、その幅) */
         bv = Math.max(0, Math.min(16383, bv));
@@ -32784,9 +33702,9 @@ function buildMusicXML(song, withMelody) {
 /* ---------- 曲の保存と読み込み ----------
    生成した曲そのもの（全パートの音符・和音・構成・解説）を小さくまとめる。
    音符を保存するので、アプリの版が上がっても同じ曲を再生・書き出しできる。 */
-var BUILD_NO = 731;
+var BUILD_NO = 734;
 /* 作曲の仕組みの版：生成結果が変わる改修をしたときだけ上げる（再現コードはこの番号で判定） */
-var GEN_NO = 256;
+var GEN_NO = 259;
 function r3(x) { return Math.round(x * 1000) / 1000; }
 function packSong(s) {
   /* 音符は MIDI 書き出しと同じ刻み（1拍＝PPQ）の整数で持つ＝読み込み後の書き出しが元と完全に同じ */
@@ -32810,6 +33728,8 @@ function packSong(s) {
           var c = { k: Math.max(0, Math.round(e.t * PPQ)) };
           if (e.cc != null) { c.cc = e.cc; c.val = e.val | 0; }
           if (e.bend != null) c.bend = e.bend;
+          if (e.prog != null) c.pg = e.prog;
+          if (e.mu != null) c.mu = e.mu;
           return c;
         }) };
     })
@@ -32838,6 +33758,8 @@ function unpackSong(str) {
           var e = { t: c.k / q };
           if (c.cc != null) { e.cc = c.cc; e.val = c.val; }
           if (c.bend != null) e.bend = c.bend;
+          if (c.pg != null) e.prog = c.pg;
+          if (c.mu != null) e.mu = c.mu;
           return e;
         }) };
     })
@@ -34843,6 +35765,23 @@ var KW_RULES = [
   [/サバ旋法|マカーム[\s・]*サバ|maqam\s*saba|(?:^|[^a-z])saba(?![a-z])/i, { style: "arabic", form: "ar_saba", mode: "minor" }, 12, "サバ（2度が半フラット）"],
   [/クルド旋法|マカーム[\s・]*クルド|maqam\s*kurd|(?:^|[^a-z])kurd(?![a-z])/i, { style: "arabic", form: "ar_kurd", mode: "minor" }, 12, "クルド"],
   [/ヒジャーズ?カール|ヒジャズカール|hijazkar|hicazkar/i, { style: "arabic", form: "ar_hijazkar", mode: "major" }, 13, "ヒジャーズカール"],
+  [/ハーマン・?ミュート|harmon\s*mute|ミュート・?トランペット|muted\s*trumpet/i, { hornHarm: "brass", arrColor: "harmon" }, 9, "ハーマン・ミュート"],
+  [/カップ・?ミュート|cup\s*mute/i, { hornHarm: "brass", arrColor: "cup" }, 9, "カップ・ミュート"],
+  [/ストレート・?ミュート|straight\s*mute/i, { hornHarm: "brass", arrColor: "straight" }, 9, "ストレート・ミュート"],
+  [/バケット・?ミュート|bucket\s*mute/i, { hornHarm: "brass", arrColor: "bucket" }, 9, "バケット・ミュート"],
+  [/プランジャー|plunger/i, { hornHarm: "brass", arrColor: "plunger" }, 9, "プランジャー"],
+  [/フォー・?フレッシュメン|four\s*freshmen|男声コーラス/i, { hornHarm: "choir", arrColor: "four" }, 9, "4声の半開離の声"],
+  [/パイド・?パイパーズ|pied\s*pipers/i, { hornHarm: "choir", arrColor: "piper" }, 9, "密集＋1オクターヴ下の声"],
+  [/ビーチ・?ボーイズ|beach\s*boys/i, { hornHarm: "choir", arrColor: "beach" }, 9, "高いリードと三和音の声"],
+  [/ママス|mamas/i, { hornHarm: "choir", arrColor: "mamas" }, 9, "女声と男声の2本の線"],
+  [/混声(?:4部|四部|合唱)|ヴォーカル・?グループ|ボーカル・?グループ|vocal\s*group|satb/i, { hornHarm: "choir", arrColor: "satb" }, 9, "混声4部"],
+  [/ライン・?ライティング|line\s*writing|独立した声部/i, { hornHarm: "mix", arrLine: "line" }, 9, "独立した線"],
+  [/カスケード|cascade/i, { hornHarm: "sax", arrLine: "cascade" }, 9, "カスケード"],
+  [/ギル・?エヴァンス|gil\s*evans/i, { hornHarm: "gil", arrStyle: "gil" }, 10, "ギル・エヴァンス風の編曲"],
+  [/ベイシー|ネスティコ|basie|nestico/i, { hornHarm: "mix", arrStyle: "nestico" }, 10, "ベイシー／ネスティコ風の編曲"],
+  [/サド・?ジョーンズ|thad\s*jones/i, { hornHarm: "mix", arrStyle: "thad" }, 10, "サド・ジョーンズ風の編曲"],
+  [/ブルックマイヤー|brookmeyer/i, { hornHarm: "mix", arrStyle: "brook" }, 10, "ブルックマイヤー風の編曲"],
+  [/ビッグ・?バンド|big\s*band|シャウト・?コーラス/i, { hornHarm: "mix", arrStyle: "auto" }, 7, "ビッグバンド風の編曲"],
   [/サックス・?(セクション|ソリ)|sax\s*(section|soli)|サックスでハモ/i, { hornHarm: "sax" }, 9, "サックス・セクションのハモリ"],
   [/ホーン・?セクション|ブラス・?セクション|ブラスでハモ|horn\s*section|brass\s*section/i, { hornHarm: "brass" }, 9, "ブラス・セクションのハモリ"],
   [/弦でハモ|ストリングス(の)?ハモ|弦楽(四重奏)?風|string\s*(quartet|section)|弦のセクション/i, { hornHarm: "strings" }, 9, "弦のハモリ"],
@@ -36141,6 +37080,7 @@ var API = { genreProfile: genreProfile, genreTempoPick: genreTempoPick, genreMod
   routeList: routeList, routePick: routePick, neoRoutePick: neoRoutePick, NEO_ROUTES: NEO_ROUTES, autoFormsOf: autoFormsOf, BASS_VOICES: BASS_VOICES, DRUM_VOICES: DRUM_VOICES, KEY_VOICES: KEY_VOICES, f3Bar: f3Bar, f3Shape: f3Shape, BUILD: BUILD_NO, GEN: GEN_NO, packSong: packSong, unpackSong: unpackSong, codeOf: codeOf, optOfCode: optOfCode,
   ampToneFor: ampToneFor, readMidi: readMidi, songFromMidi: songFromMidi, absChords: absChords, detectChords: detectChords,
   IN: { pickRaga: inPickRaga, pickTala: inPickTala, RAGAS: IN_RAGAS, TALAS: IN_TALAS, tempoOf: inTempoOf, SARGAM: IN_SARGAM, character: inCharacter, charKey: inCharKey, fit: inFit, talaFit: inTalaFit, THAAT: IN_THAAT, thaatOf: inThaatOf },
+  COL_LIST: COL_LIST, LINE_LIST: LINE_LIST, BUILD_NO: BUILD_NO, cueParse: cueParse, cueTempo: cueTempo, ctFname: ctFname, ctInKh: ctInKh, CT_FC: CT_FC, CT_FTAB: CT_FTAB,
   CT: { COMPOSERS: CT_COMPOSERS, ROWS: CT_ROWS, PRESETS: CT_PRESETS, ALGOS: CT_ALGOS, TECHS: CT_TECHS, INSTS: CT_INSTS, INSTSETS: CT_INSTSETS, PLANS: CT_PLANS, primeForm: ctPrimeForm, intervalVector: ctIntervalVector,
         forte: function (p) { var pf = ctPrimeForm(p); return { prime: pf, name: CT_FORTE[pf.join(",")] || (pf.length + "-?"), iv: ctIntervalVector(p) }; } },
   generate: generate, arrangeFromMidi: arrangeFromMidi, parseChordText: parseChordText, chordTextOf: chordTextOf, detectChordsVit: detectChordsVit, midiStem: midiStem, midiAll: midiAll, buildMusicXML: buildMusicXML, scoreData: scoreData,

@@ -287,6 +287,10 @@ var BANKP = {
   electric: { damp: [0.9972, 320000], tone: [0.70, 1200], pick: 0.11, nz: 0.72, dur: 1.35 }
 };
 var MIX = {
+  hrm1:  { gain: 0.9,  pan: 0.22,  verb: 0.32 },
+  hrm2:  { gain: 0.9,  pan: -0.18, verb: 0.32 },
+  hrm3:  { gain: 0.9,  pan: 0.34,  verb: 0.32 },
+  hrm4:  { gain: 0.9,  pan: -0.04, verb: 0.30 },
   mel:   { gain: 0.95, pan: 0.14, verb: 0.30 },
   gt3:   { gain: 0.95, pan: 0.5,  verb: 0.26 },
   gtrg:  { gain: 0.9,  pan: 0.0,  verb: 0.24 },
@@ -1028,7 +1032,7 @@ Engine.prototype.orchVoice = function (kind, p, when, dur, vel, out, inst) {
     var bp1 = ctx.createBiquadFilter(); bp1.type = "bandpass"; bp1.frequency.value = 720; bp1.Q.value = 5;
     var bp2 = ctx.createBiquadFilter(); bp2.type = "bandpass"; bp2.frequency.value = 1150; bp2.Q.value = 6;
     var gC = ctx.createGain(), lvC = 0.5 * (0.35 + 0.75 * v), endC = when + Math.max(0.3, dur);
-    gC.gain.setValueAtTime(0.0001, when); gC.gain.linearRampToValueAtTime(lvC, when + 0.28);
+    gC.gain.setValueAtTime(0.0001, when); gC.gain.linearRampToValueAtTime(lvC, when + (kind === "mel" || kind === "solo" ? 0.09 : 0.28));
     gC.gain.setValueAtTime(lvC, endC); gC.gain.linearRampToValueAtTime(0.0001, endC + 0.5);
     oC.connect(bp1); oC.connect(bp2); bp1.connect(gC); bp2.connect(gC); gC.connect(out); oC.start(when); oC.stop(endC + 0.55);
     return;
@@ -1069,6 +1073,7 @@ Engine.prototype.orchVoice = function (kind, p, when, dur, vel, out, inst) {
     var o = ctx.createOscillator(); o.setPeriodicWave(wv); o.frequency.value = f;
     o.detune.value = nOsc > 1 ? (zo ? 7 : -7) : 0;
     if (vib) vib.connect(o.detune);
+    if (this._bn) { var bnO = o.detune.value, zb; for (zb = 0; zb < this._bn.length; zb++) { if (zb) o.detune.linearRampToValueAtTime(bnO + this._bn[zb][1] * 100, when + this._bn[zb][0]); else o.detune.setValueAtTime(bnO + this._bn[0][1] * 100, when); } }      /* フォール・シェイク・スクープ・ポルタメント */
     o.connect(lp); o.start(when); o.stop(when + Math.max(att, hold) + rel * 0.85 + 0.03);          /* 音量が下がりきる少し前に止める（発振器の数を減らす） */
   }
   this.orchNote(when + Math.max(att, hold) + rel * 0.85 + 0.03, nOsc);
@@ -1277,13 +1282,14 @@ Engine.prototype.sfPresetOf = function (kind) {
   var pk = this.sfPick && this.sfPick[kind];                         /* パートごとに選んだ音色（SF2 の中の bank*1000+prog）があれば、それを使う */
   if (pk != null && this.sf && this.sf.presets[pk]) return this.sf.presets[pk];
   if (kind === "drums" || kind === "perc" || kind === "perc2" || kind === "perc3") return sfFind(this.sf, 128, this.sfKit || 0);
-  var pg = this.sfProg && this.sfProg[kind] != null ? this.sfProg[kind] : 0;
+  var pg = this.sfProg && this.sfProg[kind] != null ? this.sfProg[kind] : 0, evP = this._ev;
+  if (evP && evP.k === kind && evP.pg != null) pg = evP.pg;                /* 途中の持ち替え（トレモロ・ピッツィカート・ミュート） */
   return sfFind(this.sf, 0, pg);
 };
 Engine.prototype.sfPrepare = function (onStatus) {
   var self = this, sf = this.sf, evs = this.evs, need = {}, list = [], i, j, ctx = this.ctx, song = this.song;
   for (i = 0; i < evs.length; i++) {
-    var e = evs[i], pr = this.sfPresetOf(e.k); if (!pr) continue;
+    var e = evs[i]; this._ev = e; var pr = this.sfPresetOf(e.k); if (!pr) continue;
     var zs = sfZones(pr, Math.max(0, Math.min(127, Math.round(e.p + (e.mic || 0)))), e.v);
     for (j = 0; j < zs.length; j++) { var k = sfKey(zs[j]); if (!this.sfBuf[k] && !need[k]) { need[k] = 1; list.push(zs[j]); } }
   }
@@ -1738,6 +1744,7 @@ Engine.prototype.voice = function (kind, p, when, dur, vel, g, gd, ao, vw, fl, a
   var TTc = this.tone || TONE.swing;
   if (TTc.chip) { this.chipVoice(kind, p, when, dur, vel, this.gains[kind] || this.gains.mel); return; }
   if (kind === "drums" || kind === "perc" || kind === "perc2" || kind === "perc3") { this.drum(p, when, v); return; }
+  if (/^hrm\d$/.test(kind)) { this.hrmVoice(kind, p, when, dur, vel, out); return; }                     /* 管・弦・声のセクション（#733 まで、旋律と同じ撥弦の音で鳴っていた） */
   if (kind === "jaleo") { this.jaleoHit(p, when, dur, vel, out); return; }
   if (kind === "wfl") { this.orchVoice("fl", p, when, dur, vel, out, "flute"); return; }                 /* セクステットのフルート */
   if (kind === "wsx") { this.blownVoice(p, when, dur, vel, out); return; }                              /* ソプラノ・サックス */
@@ -1782,6 +1789,7 @@ Engine.prototype.voice = function (kind, p, when, dur, vel, g, gd, ao, vw, fl, a
     }
   }
   if (TT.ind && kind === "solo") { this.orchVoice(kind, p, when, dur, vel, out, "strings"); return; }
+  if (kind === kindOut && (kind === "mel" || kind === "solo") && this.leadWind && this.leadWind[kind]) { if (this.leadWind[kind] >= 64 && this.leadWind[kind] <= 67) this.synthHorn(p, when, dur, Math.max(0.03, Math.min(1, vel / 127)), out); else this.hrmVoice(kind, p, when, dur, vel, this.leadGain(kind, out)); return; }      /* 主旋律・ソロを管・弦・声にした曲：その楽器の音で（#733 まで、ギターなど曲種の音で鳴っていた） */
   if ((kind === "mel" || kind === "solo") && TT.lead === "blown") { this.blownVoice(p, when, dur, vel, out); return; }
   if ((kind === "mel" || kind === "solo") && TT.lead === "keys") { this.keysVoice(p, when, dur, vel, out, TT.keysKind); return; }
   if (kind === "cel") { this.keysVoice(p, when, dur, vel, out, "ep"); return; }
@@ -2130,6 +2138,42 @@ var STEM_TRIM = {
 function noteJitter(t, p, k) { var x = Math.sin(t * 12.9898 + p * 78.233 + k * 37.719) * 43758.5453; return x - Math.floor(x); }
 var JITTER_SKIP = { drums: 1, perc: 1, perc2: 1, perc3: 1, timp: 1, jaleo: 1, cante: 1 };
 var JITTER_STYLE_SKIP = { chip: 1, indian: 1, contemporary: 1, chaos: 1, djent: 1 };
+/* 管・弦・声のセクション（hrm1〜4）：その音のときの音色（途中の持ち替え）・ミュート・ベンドを、音に書き添える */
+function hrmStates(song, evs, spb) {
+  song.stems.forEach(function (s) {
+    if (!/^hrm\d$/.test(s.id)) return;
+    var X = (s.extra || []).slice().sort(function (a, b) { return a.t - b.t; });
+    evs.forEach(function (e) {
+      if (e.k !== s.id) return; var t = e.s / spb + 0.001, z = t + e.d / spb, bn = [], b0 = 0; e.pg = s.prog;
+      X.forEach(function (x) { if (x.t <= t) { if (x.prog != null) e.pg = x.prog; if (x.mu != null) e.mu = x.mu; if (x.bend != null) b0 = x.bend; } else if (x.t < z && x.bend != null) bn.push([(x.t - t) * spb, x.bend]); });
+      if (b0 || bn.length) e.bn = [[0, b0]].concat(bn);
+    });
+  });
+}
+/* 主旋律・ソロが、曲種のもとの楽器と違う管・弦・声になっているか（もとの楽器のままの曲は、音を変えない） */
+function leadWindOf(song, tone) {
+  var o = {}, sp = song.sty ? song.sty.lead : -1; if (tone.chip || tone.ind || tone.film || tone.orch || song.guitarTrio) return o;
+  song.stems.forEach(function (s) { if ((s.id === "mel" || s.id === "solo") && s.prog >= 40 && s.prog <= 79 && s.prog !== 47 && (s.prog !== sp || (s.prog < 56 && tone.lead !== "blown" && tone.lead !== "keys"))) o[s.id] = s.prog; });
+  return o;
+}
+Engine.prototype.leadGain = function (kind, out) {
+  var m = this._lwG = this._lwG || {}, g = m[kind], pg = this.leadWind[kind]; if (g && g._o === out && g._p === pg && g.context === this.ctx) return g;
+  g = this.ctx.createGain(); g.gain.value = LEAD_WIND_K[hrmInst(this.leadWind[kind])] || 1; g.connect(out); g._o = out; g._p = pg; m[kind] = g; return g;
+};
+var LEAD_WIND_K = { brass: 1.7, strings: 1.55, flute: 0.8, choir: 0.9, horn: 1.1, reed: 1.7, clar: 1.0 };      /* 楽器ごとの音量を、曲種のもとの旋律の大きさにそろえる（実測） */
+function hrmInst(pg) {
+  if (pg === 45) return "pizz"; if (pg === 44) return "trem"; if (pg >= 40 && pg <= 51) return "strings"; if (pg >= 52 && pg <= 54) return "choir";
+  if (pg === 58 || pg === 60) return "horn"; if (pg >= 56 && pg <= 63) return "brass"; if (pg >= 64 && pg <= 67) return "sax"; if (pg === 71) return "clar"; if (pg >= 72 && pg <= 79) return "flute"; return "reed";
+}
+Engine.prototype.hrmVoice = function (kind, p, when, dur, vel, out) {
+  var e = (this._ev && this._ev.k === kind) ? this._ev : {}, pg = e.pg != null ? e.pg : ((this.sfProg && this.sfProg[kind]) | 0), inst = hrmInst(pg), ctx = this.ctx, dst = out;
+  if (inst === "sax") { inst = "reed"; }
+  if (inst === "reed") { var rg = ctx.createGain(); rg.gain.value = 2.2; rg.connect(out); out = dst = rg; }      /* サックス・オーボエの音は帯域が狭く、金管や弦より小さかった */
+  if (e.mu && MUTE_F[e.mu]) { var M = MUTE_F[e.mu], f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = M[0]; f.frequency.value = M[1]; f.Q.value = M[2]; g.gain.value = M[3]; f.connect(g); g.connect(out); dst = f; if (e.mu === "plunger") { f.frequency.setValueAtTime(500, when); f.frequency.linearRampToValueAtTime(2200, when + Math.min(0.45, Math.max(0.12, dur * 0.45))); } }
+  if (inst === "trem") { var tg = ctx.createGain(), lo = ctx.createOscillator(), la = ctx.createGain(); tg.gain.value = 0.6; lo.frequency.value = 12; la.gain.value = 0.38; lo.connect(la); la.connect(tg.gain); lo.start(when); lo.stop(when + dur + 0.7); tg.connect(dst); dst = tg; inst = "strings"; }
+  this._bn = e.bn || null; try { this.orchVoice(kind, p, when, dur, vel, dst, inst); } finally { this._bn = null; }
+};
+var MUTE_F = { harmon: ["bandpass", 2100, 1.4, 1.5], cup: ["lowpass", 1250, 0.7, 0.95], straight: ["highpass", 900, 0.8, 1.1], bucket: ["lowpass", 850, 0.5, 1.0], plunger: ["bandpass", 1000, 1.6, 1.7] };
 Engine.prototype.load = function (song, thin) {
   var spb = 60 / song.opt.tempo, evs = [], i, k, sTrim = (song.opt && STEM_TRIM[song.opt.style]) || {}, jit = !(song.opt && JITTER_STYLE_SKIP[song.opt.style]) && this.real !== false;
   this.thin = !!thin;
@@ -2149,6 +2193,7 @@ Engine.prototype.load = function (song, thin) {
       evs.push({ s: n.t * spb, d: Math.max(0.05, n.d * spb), p: n.p, v: vv, k: (song.guitarTrio && s.id === "solo" && n.fx) ? "gtrg" : s.id, mic: mm, g: n.g || 0, gd: n.gd ? n.gd * spb : 0, ao: n.ao || 0, vw: n.vw || 0, fl: n.fl || 0, ar: n.ar || 0 });
     }
   }
+  hrmStates(song, evs, spb);
   evs.sort(function (a, b) { return a.s - b.s; });
   this.evs = evs; this.song = song; this.spb = spb;
   this.driveBus = {};
@@ -2166,6 +2211,7 @@ Engine.prototype.load = function (song, thin) {
   this._sfPrepSong = null;
   this.sfCurves = this.sfCurvesOf(song, spb);
   this.instLead = instrOf(song.sty.lead);
+  this.leadWind = leadWindOf(song, newTone);
   this.instComp = instrOf(song.sty.compProg);
   return evs.length;
 };
@@ -2179,7 +2225,7 @@ Engine.prototype.play = function (fromBeat) {
   }
   this.buildBank();
   if (!this.gains.mel) {
-    ["mel", "solo", "gt3", "gtrg", "gtr2", "wfl", "wsx", "comp", "pno", "bass", "drums", "perc", "perc2", "perc3", "jaleo", "cante", "horn", "harp", "timp", "cello", "fl", "ob", "cl", "bsn", "tpt", "trb", "tuba"].forEach(function (k) { self.gains[k] = self.chain(k); });
+    ["mel", "solo", "gt3", "gtrg", "gtr2", "wfl", "wsx", "comp", "pno", "bass", "drums", "perc", "perc2", "perc3", "jaleo", "cante", "horn", "harp", "timp", "cello", "fl", "ob", "cl", "bsn", "tpt", "trb", "tuba", "hrm1", "hrm2", "hrm3", "hrm4"].forEach(function (k) { self.gains[k] = self.chain(k); });
   }
   this.applyPan();
   this.startBeat = fromBeat || 0;
@@ -2203,7 +2249,7 @@ Engine.prototype.play = function (fromBeat) {
         if (self._late > 8 && !self._noExtra) self._noExtra = true;
       }
       if (!self.mute[e.k]) {
-        try { self.voice(e.k, e.p + (e.mic || 0), Math.max(now, self.t0 + e.s), e.d, e.v, e.g, e.gd, e.ao, e.vw, e.fl, e.ar); } catch (x) {}
+        self._ev = e; try { self.voice(e.k, e.p + (e.mic || 0), Math.max(now, self.t0 + e.s), e.d, e.v, e.g, e.gd, e.ao, e.vw, e.fl, e.ar); } catch (x) {}
       }
     }
     self.pumpLoop(now, ahead);
@@ -3662,7 +3708,7 @@ function renderSongAudio(song, opts, progress) {
         var eng = new Engine();
         eng.ensure(); eng.load(song, false);
         eng.evs = []; eng.play(0); clearInterval(eng.timer); eng.playing = false;
-        sel.forEach(function (ev) { try { eng.voice(ev.k, ev.p + (ev.mic || 0), Math.max(0, eng.t0 + ev.s - s), ev.d, ev.v); } catch (x) {} });
+        sel.forEach(function (ev) { eng._ev = ev; try { eng.voice(ev.k, ev.p + (ev.mic || 0), Math.max(0, eng.t0 + ev.s - s), ev.d, ev.v); } catch (x) {} });
         restore();
         off.startRendering().then(function (buf) {
           var bl = buf.getChannelData(0), br = buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0), o0 = Math.round(s * SR), i;
