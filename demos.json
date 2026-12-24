@@ -92,8 +92,7 @@
   "files": {
    "zip": "demos/2026-12-25_swing_standard32/2026-12-25_swing_standard32_midi-set.zip",
    "midi": "demos/2026-12-25_swing_standard32/2026-12-25_swing_standard32_all.mid",
-   "info": "demos/2026-12-25_swing_standard32/info.md",
-   "song": "demos/2026-12-25_swing_standard32/song.json"
+   "info": "demos/2026-12-25_swing_standard32/info.md"
   },
   "playable": {
    "Rhythm Gtr": {
@@ -103,7 +102,87 @@
     "str": 0,
     "jump": 0
    }
-  }
+  },
+  "audio": "demos/2026-12-25_swing_standard32/2026-12-25_swing_standard32.mp3",
+  "scorePages": [
+   "scores/2026-12-25_swing_standard32-1.png"
+  ],
+  "cover": "covers/2026-12-25_swing_standard32.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-25_brazilodd_odd7",
+  "date": "2026-12-25",
+  "style": "brazilodd",
+  "styleShort": "クリスマス変拍子DJミックス",
+  "styleLabel": "クリスマス変拍子DJミックス（ジングルベル＝ブラジル7拍子／きよしこの夜＝ラテン9/8／もろびとこぞりて＝11/8。旋律をループさせ、アドリブは「テーマ崩し」）",
+  "form": "odd7",
+  "formLabel": "3曲を10秒のクロスフェードでつないだDJミックス・約9分44秒（譜面は1曲目のジングルベル）",
+  "title": "Noël en Trois Métriques (C)",
+  "key": "Cm",
+  "tempo": 150,
+  "tempoGenerated": 150,
+  "bars": 92,
+  "seed": 20261231,
+  "gen": 251,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 0
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 0
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 4
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Cm9",
+   "C#maj7",
+   "Cm7",
+   "C#maj7",
+   "Cm9",
+   "A#7(#11)",
+   "Cm9",
+   "Cm9",
+   "CmMaj7",
+   "C#maj7",
+   "Fm11",
+   "C#maj7",
+   "Cm6/9",
+   "A#7(#11)",
+   "G7alt",
+   "Cm9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 251). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-25_brazilodd_odd7/2026-12-25_brazilodd_odd7_midi-set.zip",
+   "midi": "demos/2026-12-25_brazilodd_odd7/2026-12-25_brazilodd_odd7_all.mid",
+   "info": "demos/2026-12-25_brazilodd_odd7/info.md"
+  },
+  "audio": "demos/2026-12-25_brazilodd_odd7/2026-12-25_brazilodd_odd7.mp3",
+  "scorePages": [
+   "scores/2026-12-25_brazilodd_odd7-1.png"
+  ],
+  "cover": "covers/2026-12-25_brazilodd_odd7.jpg",
+  "coverKind": "generated"
  },
  {
   "id": "2026-12-24_latinodd_odd7",
