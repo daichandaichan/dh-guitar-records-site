@@ -1,0 +1,229 @@
+{
+  "id": "2026-12-26_thrash_thrash32",
+  "date": "2026-12-26",
+  "style": "thrash",
+  "styleShort": "ブラックメタル",
+  "styleLabel": "ブラックメタル（♩=300 のブラストビート。フリジアンドミナントとディミニッシュのリフに、不気味な旋律。合唱、パイプオルガン、鐘）",
+  "form": "thrash32",
+  "formLabel": "儀式 → フリジアンのリフ → 不吉な旋律 → ディミニッシュのリフ → 7拍子の♭9 → 左右で16分 → 旋律と16分のリフ → 地下聖堂 → せり上がり → リフの応酬 → 旋律（短三度上） → 封印・約4分",
+  "title": "Abyssal Liturgy (E Phrygian dominant)",
+  "key": "Em",
+  "tempo": 300,
+  "tempoGenerated": 300,
+  "bars": 252,
+  "seed": 20261229,
+  "gen": 269,
+  "stems": [
+    {
+      "id": "mel",
+      "prog": 30
+    },
+    {
+      "id": "solo",
+      "prog": 30
+    },
+    {
+      "id": "comp",
+      "prog": 30
+    },
+    {
+      "id": "gtr3",
+      "prog": 30
+    },
+    {
+      "id": "gtr2",
+      "prog": 30
+    },
+    {
+      "id": "bass",
+      "prog": 34
+    },
+    {
+      "id": "drums",
+      "prog": 0
+    },
+    {
+      "id": "cym",
+      "prog": 0
+    },
+    {
+      "id": "strings",
+      "prog": 48
+    },
+    {
+      "id": "organ",
+      "prog": 19
+    },
+    {
+      "id": "choir",
+      "prog": 52
+    },
+    {
+      "id": "timp",
+      "prog": 47
+    },
+    {
+      "id": "bell",
+      "prog": 14
+    }
+  ],
+  "chordsOneChorus": [
+    "E",
+    "E",
+    "G#dim",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "E",
+    "F",
+    "E",
+    "Dm",
+    "E",
+    "F",
+    "G#dim",
+    "E",
+    "E7b9",
+    "E7b9",
+    "G7b9",
+    "G7b9",
+    "A#7b9",
+    "A#7b9",
+    "C#7b9",
+    "C#7b9",
+    "E7b9",
+    "E7b9",
+    "G7b9",
+    "G7b9",
+    "A#7b9",
+    "A#7b9",
+    "C#7b9",
+    "C#7b9",
+    "E7b9",
+    "E7b9",
+    "G7b9",
+    "E7b9",
+    "A#7b9",
+    "G7b9",
+    "C#7b9",
+    "E7b9",
+    "E7b9",
+    "E7b9",
+    "G7b9",
+    "G7b9",
+    "A#7b9",
+    "A#7b9",
+    "C#7b9",
+    "E7b9",
+    "E",
+    "F",
+    "E",
+    "Dm",
+    "E7b9",
+    "G7b9",
+    "A#7b9",
+    "C#7b9",
+    "E",
+    "G#dim",
+    "E",
+    "Dm",
+    "A#7b9",
+    "C#7b9",
+    "G#dim",
+    "E",
+    "E7b9",
+    "G7b9",
+    "A#7b9",
+    "C#7b9",
+    "E",
+    "E7b9",
+    "E",
+    "G7b9",
+    "E",
+    "E7b9",
+    "E",
+    "A#7b9",
+    "E",
+    "E7b9",
+    "E",
+    "G7b9",
+    "E",
+    "A#7b9",
+    "C#7b9",
+    "E7b9",
+    "G",
+    "G#",
+    "G",
+    "Fm",
+    "G",
+    "G#",
+    "Bdim",
+    "G",
+    "E7b9",
+    "G7b9",
+    "A#7b9",
+    "C#7b9",
+    "E",
+    "E",
+    "E",
+    "E"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-26_thrash_thrash32/2026-12-26_thrash_thrash32_midi-set.zip",
+    "midi": "demos/2026-12-26_thrash_thrash32/2026-12-26_thrash_thrash32_all.mid",
+    "info": "demos/2026-12-26_thrash_thrash32/info.md"
+  },
+  "playable": {
+    "ch0": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "ch1": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "ch2": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "ch5": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "ch6": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-26_thrash_thrash32/2026-12-26_thrash_thrash32.mp3"
+}
