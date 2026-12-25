@@ -1,0 +1,103 @@
+{
+  "id": "2026-12-26_gs_mother_gm_battle",
+  "date": "2026-12-26",
+  "style": "gs_mother",
+  "styleShort": "ちょっと不思議な日常のRPG風",
+  "styleLabel": "ちょっと不思議な日常のRPG風（MOTHER系：オカリナ・ナイロンギター・オルガン・シンセ、長調が多い）",
+  "form": "gm_battle",
+  "formLabel": "バトル（FF風：低音の8分・ロックのドラム・弦の16分・金管）",
+  "title": "Café Sans Fin (Bm)",
+  "key": "Bm",
+  "tempo": 157,
+  "tempoGenerated": 157,
+  "bars": 138,
+  "seed": 20261226,
+  "gen": 269,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Strings (theme)",
+      "prog": 16
+    },
+    {
+      "id": "solo",
+      "name": "Solo trumpet",
+      "prog": 56
+    },
+    {
+      "id": "comp",
+      "name": "Strings ostinato",
+      "prog": 24
+    },
+    {
+      "id": "bass",
+      "name": "Electric bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    },
+    {
+      "id": "horn",
+      "name": "Brass section",
+      "prog": 61
+    }
+  ],
+  "chordsOneChorus": [
+    "Bm",
+    "Em7",
+    "D#9",
+    "Dmaj7",
+    "D7b9",
+    "Gmaj7",
+    "C#m7b5",
+    "Cmaj7",
+    "C13",
+    "Bm6",
+    "Em6",
+    "A7",
+    "Dmaj7",
+    "Gmaj7",
+    "C#m7b5",
+    "F#7b9",
+    "Gmaj7",
+    "Em7",
+    "D#7",
+    "Dmaj7",
+    "Gmaj7",
+    "G#7b9",
+    "C#m7b5",
+    "F#7b9",
+    "Bm",
+    "C7",
+    "Bm",
+    "Em7",
+    "Em7",
+    "A7b9",
+    "Dmaj7",
+    "Gmaj7",
+    "C#m7b5",
+    "C#m7b5",
+    "F#7b9",
+    "Bm6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 269). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-26_gs_mother_gm_battle/2026-12-26_gs_mother_gm_battle_midi-set.zip",
+    "midi": "demos/2026-12-26_gs_mother_gm_battle/2026-12-26_gs_mother_gm_battle_all.mid",
+    "info": "demos/2026-12-26_gs_mother_gm_battle/info.md"
+  },
+  "playable": {
+    "Strings ostinato": {
+      "tuning": "7B",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-26_gs_mother_gm_battle/2026-12-26_gs_mother_gm_battle.mp3"
+}

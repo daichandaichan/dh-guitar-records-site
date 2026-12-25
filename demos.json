@@ -1,5 +1,388 @@
 [
  {
+  "id": "2026-12-26_gs_mother_gm_battle",
+  "date": "2026-12-26",
+  "style": "gs_mother",
+  "styleShort": "ちょっと不思議な日常のRPG風",
+  "styleLabel": "ちょっと不思議な日常のRPG風（MOTHER系：オカリナ・ナイロンギター・オルガン・シンセ、長調が多い）",
+  "form": "gm_battle",
+  "formLabel": "バトル（FF風：低音の8分・ロックのドラム・弦の16分・金管）",
+  "title": "Café Sans Fin (Bm)",
+  "key": "Bm",
+  "tempo": 157,
+  "tempoGenerated": 157,
+  "bars": 138,
+  "seed": 20261226,
+  "gen": 269,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Strings (theme)",
+    "prog": 16
+   },
+   {
+    "id": "solo",
+    "name": "Solo trumpet",
+    "prog": 56
+   },
+   {
+    "id": "comp",
+    "name": "Strings ostinato",
+    "prog": 24
+   },
+   {
+    "id": "bass",
+    "name": "Electric bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   },
+   {
+    "id": "horn",
+    "name": "Brass section",
+    "prog": 61
+   }
+  ],
+  "chordsOneChorus": [
+   "Bm",
+   "Em7",
+   "D#9",
+   "Dmaj7",
+   "D7b9",
+   "Gmaj7",
+   "C#m7b5",
+   "Cmaj7",
+   "C13",
+   "Bm6",
+   "Em6",
+   "A7",
+   "Dmaj7",
+   "Gmaj7",
+   "C#m7b5",
+   "F#7b9",
+   "Gmaj7",
+   "Em7",
+   "D#7",
+   "Dmaj7",
+   "Gmaj7",
+   "G#7b9",
+   "C#m7b5",
+   "F#7b9",
+   "Bm",
+   "C7",
+   "Bm",
+   "Em7",
+   "Em7",
+   "A7b9",
+   "Dmaj7",
+   "Gmaj7",
+   "C#m7b5",
+   "C#m7b5",
+   "F#7b9",
+   "Bm6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 269). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-26_gs_mother_gm_battle/2026-12-26_gs_mother_gm_battle_midi-set.zip",
+   "midi": "demos/2026-12-26_gs_mother_gm_battle/2026-12-26_gs_mother_gm_battle_all.mid",
+   "info": "demos/2026-12-26_gs_mother_gm_battle/info.md"
+  },
+  "playable": {
+   "Strings ostinato": {
+    "tuning": "7B",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-26_gs_mother_gm_battle/2026-12-26_gs_mother_gm_battle.mp3",
+  "scorePages": [
+   "scores/2026-12-26_gs_mother_gm_battle-1.png"
+  ],
+  "cover": "covers/2026-12-26_gs_mother_gm_battle.jpg",
+  "coverKind": "generated"
+ },
+ {
+  "id": "2026-12-26_thrash_rk_hard_d",
+  "date": "2026-12-26",
+  "style": "thrash",
+  "styleShort": "ネオクラシカル・メタル",
+  "styleLabel": "ネオクラシカル・メタル（バロックの和声進行の上に、3本弦スウィープと速弾き、哀愁の旋律。チェンバロ、オルガン、弦、合唱）",
+  "form": "rk_hard_d",
+  "formLabel": "前奏 → 疾走のリフ → 主題 → 三弦スウィープ → 哀愁の歌 → 速弾き → アダージョ → スウィープの二重奏 → 主題と歌の再現 → 終結・約4分40秒",
+  "title": "Crimson Partita (F#m)",
+  "key": "F#m",
+  "tempo": 132,
+  "tempoGenerated": 132,
+  "bars": 142,
+  "seed": 20261227,
+  "gen": 269,
+  "stems": [
+   {
+    "id": "mel",
+    "prog": 30
+   },
+   {
+    "id": "gtr2",
+    "prog": 30
+   },
+   {
+    "id": "solo",
+    "prog": 30
+   },
+   {
+    "id": "comp",
+    "prog": 30
+   },
+   {
+    "id": "gtr3",
+    "prog": 30
+   },
+   {
+    "id": "bass",
+    "prog": 34
+   },
+   {
+    "id": "drums",
+    "prog": 0
+   },
+   {
+    "id": "nylon",
+    "prog": 24
+   },
+   {
+    "id": "harpsi",
+    "prog": 6
+   },
+   {
+    "id": "strings",
+    "prog": 48
+   },
+   {
+    "id": "organ",
+    "prog": 19
+   },
+   {
+    "id": "choir",
+    "prog": 52
+   },
+   {
+    "id": "timp",
+    "prog": 47
+   }
+  ],
+  "chordsOneChorus": [
+   "F#m",
+   "F#m",
+   "B",
+   "D",
+   "F#m",
+   "G#",
+   "C#",
+   "C#",
+   "F#m",
+   "F#m",
+   "Bm",
+   "C#",
+   "F#m",
+   "D",
+   "G#dim",
+   "C#",
+   "F#m",
+   "C#",
+   "F#m",
+   "B",
+   "D",
+   "A",
+   "Bm",
+   "C#",
+   "F#m",
+   "C#",
+   "F#m",
+   "B",
+   "D",
+   "A",
+   "G#",
+   "C#",
+   "F#m",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#dim",
+   "C#",
+   "F#m",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#dim",
+   "C#",
+   "F#m",
+   "F#",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#",
+   "C#",
+   "F#m",
+   "C#",
+   "F#m",
+   "Bm",
+   "C#",
+   "F#m",
+   "D",
+   "Bm",
+   "G#",
+   "C#",
+   "F#m",
+   "E",
+   "D",
+   "C#",
+   "Bm",
+   "F#m",
+   "G#",
+   "C#",
+   "F#m",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#dim",
+   "C#",
+   "F#",
+   "Bm",
+   "F#m",
+   "G#",
+   "C#",
+   "F#m",
+   "F#m",
+   "B",
+   "D",
+   "F#",
+   "Bm",
+   "G#",
+   "C#",
+   "F#m",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#dim",
+   "Fdim",
+   "Fdim",
+   "F#m",
+   "C#",
+   "F#m",
+   "B",
+   "D",
+   "A",
+   "Bm",
+   "C#",
+   "F#m",
+   "C#",
+   "F#m",
+   "B",
+   "D",
+   "A",
+   "G#",
+   "C#",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#dim",
+   "C#",
+   "F#m",
+   "F#",
+   "Bm",
+   "E",
+   "A",
+   "D",
+   "G#",
+   "C#",
+   "F#m",
+   "C#",
+   "F#m",
+   "Bm",
+   "C#",
+   "F#m",
+   "D",
+   "G#",
+   "Fdim",
+   "Fdim",
+   "F#m",
+   "F#m"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-26_thrash_rk_hard_d/2026-12-26_thrash_rk_hard_d_midi-set.zip",
+   "midi": "demos/2026-12-26_thrash_rk_hard_d/2026-12-26_thrash_rk_hard_d_all.mid",
+   "info": "demos/2026-12-26_thrash_rk_hard_d/info.md"
+  },
+  "playable": {
+   "ch0": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch1": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 1
+   },
+   "ch2": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch5": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch6": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 2
+   },
+   "ch10": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-26_thrash_rk_hard_d/2026-12-26_thrash_rk_hard_d.mp3",
+  "scorePages": [
+   "scores/2026-12-26_thrash_rk_hard_d-1.png",
+   "scores/2026-12-26_thrash_rk_hard_d-2.png",
+   "scores/2026-12-26_thrash_rk_hard_d-3.png",
+   "scores/2026-12-26_thrash_rk_hard_d-4.png",
+   "scores/2026-12-26_thrash_rk_hard_d-5.png"
+  ],
+  "cover": "covers/2026-12-26_thrash_rk_hard_d.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-25_indian_prayer-bihag",
   "date": "2026-12-25",
   "style": "indian",
@@ -19,7 +402,12 @@
   },
   "audio": "demos/2026-12-25_indian_prayer-bihag/prayer.mp3",
   "cover": "covers/2026-12-25_indian_prayer-bihag.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-25_indian_prayer-bihag-1.png",
+   "scores/2026-12-25_indian_prayer-bihag-2.png",
+   "scores/2026-12-25_indian_prayer-bihag-3.png"
+  ]
  },
  {
   "id": "2026-12-25_chaos_jingle",
@@ -41,7 +429,10 @@
   },
   "audio": "demos/2026-12-25_chaos_jingle/jingle.mp3",
   "cover": "covers/2026-12-25_chaos_jingle.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-25_chaos_jingle-1.png"
+  ]
  },
  {
   "id": "2026-12-25_swing_standard32",
