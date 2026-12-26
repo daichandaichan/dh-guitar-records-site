@@ -391,6 +391,121 @@
   "coverKind": "generated"
  },
  {
+  "id": "2026-12-27_mcl_organtrio_auto32m",
+  "date": "2026-12-27",
+  "style": "mcl_organtrio",
+  "styleShort": "オルガン・トリオ",
+  "styleLabel": "オルガン・トリオ（激速のスウィング。ギター、ベースも兼ねるオルガン、ドラムの掛け合い）",
+  "form": "auto32m",
+  "formLabel": "32小節 AABA：テーマ → ギター独奏 → オルガン独奏 → ギター対オルガンの応酬（8・4・2・1小節） → ドラムとの応酬 → ドラム独奏 → テーマ・約6分50秒",
+  "title": "Third Rail Swing (Cm)",
+  "key": "Cm",
+  "tempo": 336,
+  "tempoGenerated": 336,
+  "bars": 570,
+  "seed": 20261231,
+  "gen": 269,
+  "stems": [
+   {
+    "id": "gtr",
+    "prog": 26
+   },
+   {
+    "id": "horn",
+    "prog": 16
+   },
+   {
+    "id": "comp",
+    "prog": 16
+   },
+   {
+    "id": "gcmp",
+    "prog": 26
+   },
+   {
+    "id": "bass",
+    "prog": 16
+   },
+   {
+    "id": "drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Cm7",
+   "Cm7",
+   "C#maj7",
+   "C#maj7",
+   "Cm7",
+   "G#7",
+   "G7b9",
+   "Cm7",
+   "Cm7",
+   "Cm7",
+   "C#maj7",
+   "C#maj7",
+   "Cm7",
+   "G#7",
+   "G7b9",
+   "Cm7",
+   "Fm7",
+   "A#7",
+   "D#maj7",
+   "D#maj7",
+   "D#m7",
+   "G#7",
+   "Dm7b5",
+   "G7b9",
+   "Cm7",
+   "Cm7",
+   "C#maj7",
+   "C#maj7",
+   "Cm7",
+   "G#7",
+   "G7b9",
+   "Cm7"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2026-12-27_mcl_organtrio_auto32m/2026-12-27_mcl_organtrio_auto32m_midi-set.zip",
+   "midi": "demos/2026-12-27_mcl_organtrio_auto32m/2026-12-27_mcl_organtrio_auto32m_all.mid",
+   "info": "demos/2026-12-27_mcl_organtrio_auto32m/info.md"
+  },
+  "playable": {
+   "ch0": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "ch1": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   }
+  },
+  "audio": "demos/2026-12-27_mcl_organtrio_auto32m/2026-12-27_mcl_organtrio_auto32m.mp3",
+  "scorePages": [
+   "scores/2026-12-27_mcl_organtrio_auto32m-1.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-2.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-3.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-4.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-5.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-6.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-7.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-8.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-9.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-10.png",
+   "scores/2026-12-27_mcl_organtrio_auto32m-11.png"
+  ],
+  "cover": "covers/2026-12-27_mcl_organtrio_auto32m.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-26_gs_mother_gm_battle",
   "date": "2026-12-26",
   "style": "gs_mother",
