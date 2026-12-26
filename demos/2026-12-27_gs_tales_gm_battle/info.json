@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-27_gs_tales_gm_battle",
+  "date": "2026-12-27",
+  "style": "gs_tales",
+  "styleShort": "プログレ風の王道RPG",
+  "styleLabel": "プログレ風の王道RPG（テイルズ系：ハープ・チェレスタ・チェンバロ・シンセ、3拍子も）",
+  "form": "gm_battle",
+  "formLabel": "バトル（FF風：低音の8分・ロックのドラム・弦の16分・金管）",
+  "title": "Nuit de Paris (F#m)",
+  "key": "F#m",
+  "tempo": 157,
+  "tempoGenerated": 157,
+  "bars": 106,
+  "seed": 20261227,
+  "gen": 269,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Strings (theme)",
+      "prog": 7
+    },
+    {
+      "id": "solo",
+      "name": "Solo trumpet",
+      "prog": 56
+    },
+    {
+      "id": "comp",
+      "name": "Strings ostinato",
+      "prog": 0
+    },
+    {
+      "id": "bass",
+      "name": "Electric bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    },
+    {
+      "id": "horn",
+      "name": "Brass section",
+      "prog": 61
+    }
+  ],
+  "chordsOneChorus": [
+    "F#m",
+    "Gmaj7",
+    "F#m",
+    "Gmaj7",
+    "F#9",
+    "Bm7",
+    "Dmaj7",
+    "Bm6",
+    "G#9",
+    "G13",
+    "F#m",
+    "Gmaj7",
+    "C#7b9",
+    "F#m",
+    "Gmaj7",
+    "Bm7",
+    "Dmaj7",
+    "G#m7b5",
+    "C#7",
+    "F#m6/9",
+    "Dmaj7",
+    "Bm7",
+    "Gmaj7",
+    "E7",
+    "Bm7",
+    "Gmaj7",
+    "C#7sus4",
+    "C#7alt",
+    "F#m",
+    "Bm7",
+    "E7",
+    "Amaj7",
+    "Dmaj7",
+    "G#m7b5",
+    "Bm7",
+    "F#m"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 269). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-27_gs_tales_gm_battle/2026-12-27_gs_tales_gm_battle_midi-set.zip",
+    "midi": "demos/2026-12-27_gs_tales_gm_battle/2026-12-27_gs_tales_gm_battle_all.mid",
+    "info": "demos/2026-12-27_gs_tales_gm_battle/info.md"
+  },
+  "audio": "demos/2026-12-27_gs_tales_gm_battle/2026-12-27_gs_tales_gm_battle.mp3"
+}
