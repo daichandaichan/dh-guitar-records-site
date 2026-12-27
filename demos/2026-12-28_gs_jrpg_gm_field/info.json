@@ -1,0 +1,118 @@
+{
+  "id": "2026-12-28_gs_jrpg_gm_field",
+  "date": "2026-12-28",
+  "style": "gs_jrpg",
+  "styleShort": "90年代の王道RPG風",
+  "styleLabel": "90年代の王道RPG風（ルフィア・ブレス オブ ファイア・ワイルドアームズ・幻想水滸伝・ルナ系：弦・ハープ・フルート・スチール弦ギター）",
+  "form": "gm_field",
+  "formLabel": "フィールド（ドラクエ風：木管の牧歌的な旋律・弦のピチカート）",
+  "title": "Blues Mineur (Db)",
+  "key": "C#",
+  "tempo": 98,
+  "tempoGenerated": 98,
+  "bars": 142,
+  "seed": 20261228,
+  "gen": 269,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Strings (theme)",
+      "prog": 61
+    },
+    {
+      "id": "solo",
+      "name": "Solo flute",
+      "prog": 73
+    },
+    {
+      "id": "comp",
+      "name": "Strings pad",
+      "prog": 25
+    },
+    {
+      "id": "bass",
+      "name": "Pizzicato strings",
+      "prog": 43
+    },
+    {
+      "id": "drums",
+      "name": "Cymbals",
+      "prog": 0
+    },
+    {
+      "id": "horn",
+      "name": "French Horn",
+      "prog": 60
+    },
+    {
+      "id": "cello",
+      "name": "Cello (counter)",
+      "prog": 42
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "prog": 46
+    },
+    {
+      "id": "timp",
+      "name": "Timpani",
+      "prog": 47
+    }
+  ],
+  "chordsOneChorus": [
+    "C#",
+    "B",
+    "F#",
+    "C#",
+    "A#m",
+    "F#maj7",
+    "A#9",
+    "D#m7",
+    "G#7sus4",
+    "C#",
+    "B",
+    "F#",
+    "C#",
+    "A#m",
+    "F#maj7",
+    "D#m7",
+    "G#7",
+    "C#6/9",
+    "E7b9",
+    "Amaj7",
+    "B7",
+    "C#",
+    "A#m",
+    "Amaj7",
+    "F13",
+    "D#m9",
+    "G#7sus4",
+    "C#",
+    "B",
+    "F#",
+    "C#",
+    "A#m",
+    "F#maj7",
+    "A",
+    "B",
+    "C#"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 269). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-28_gs_jrpg_gm_field/2026-12-28_gs_jrpg_gm_field_midi-set.zip",
+    "midi": "demos/2026-12-28_gs_jrpg_gm_field/2026-12-28_gs_jrpg_gm_field_all.mid",
+    "info": "demos/2026-12-28_gs_jrpg_gm_field/info.md"
+  },
+  "playable": {
+    "Strings pad": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-28_gs_jrpg_gm_field/2026-12-28_gs_jrpg_gm_field.mp3"
+}
