@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-28_indian_prayer-bhupali",
+  "date": "2026-12-28",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "初夜の祈り（ラーガ：ブーパーリー）：普賢菩薩の真言 → 光明真言 → 南無大師遍照金剛・約10分",
+  "title": "Night Prayer in Bhupali",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 3,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-28_indian_prayer-bhupali/info.md"
+  },
+  "audio": "demos/2026-12-28_indian_prayer-bhupali/prayer.mp3",
+  "cover": "covers/2026-12-28_indian_prayer-bhupali.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-28_gs_jrpg_gm_field",
   "date": "2026-12-28",
   "style": "gs_jrpg",
