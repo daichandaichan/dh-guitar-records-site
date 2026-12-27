@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-28_mcl_mahav_nineteen-suns",
+  "date": "2026-12-28",
+  "style": "mcl_mahav",
+  "styleShort": "ジャズ・オーケストラ",
+  "styleLabel": "ジャズ・オーケストラ（エレキギター、ビッグバンド、弦楽。19/8拍子の主題と倍速スウィング）",
+  "form": "jazz_orchestra",
+  "formLabel": "夜明け → ファンファーレ → 主題（19/8） → コラール → ギター独奏 → 倍速スウィング（サックス独奏・全員合奏・ギター独奏） → 三者の応酬 → 静けさ → 主題の再現・約6分35秒",
+  "title": "Nineteen Suns (Em)",
+  "key": "Em",
+  "tempo": 132,
+  "tempoGenerated": 132,
+  "bars": 226,
+  "seed": 20261228,
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+    "info": "demos/2026-12-28_mcl_mahav_nineteen-suns/info.md"
+  },
+  "audio": "demos/2026-12-28_mcl_mahav_nineteen-suns/nineteen-suns.mp3",
+  "scorePages": [
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-1.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-2.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-3.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-4.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-5.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-6.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-7.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-8.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-9.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-10.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-11.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-12.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-13.png",
+    "scores/2026-12-28_mcl_mahav_nineteen-suns-14.png"
+  ]
+}
