@@ -152,9 +152,14 @@
   "files": {
    "zip": "demos/2026-12-29_gs_shmup_gm_battle/2026-12-29_gs_shmup_gm_battle_midi-set.zip",
    "midi": "demos/2026-12-29_gs_shmup_gm_battle/2026-12-29_gs_shmup_gm_battle_all.mid",
-   "info": "demos/2026-12-29_gs_shmup_gm_battle/info.md",
-   "song": "demos/2026-12-29_gs_shmup_gm_battle/song.json"
-  }
+   "info": "demos/2026-12-29_gs_shmup_gm_battle/info.md"
+  },
+  "audio": "demos/2026-12-29_gs_shmup_gm_battle/2026-12-29_gs_shmup_gm_battle.mp3",
+  "scorePages": [
+   "scores/2026-12-29_gs_shmup_gm_battle-1.png"
+  ],
+  "cover": "covers/2026-12-29_gs_shmup_gm_battle.jpg",
+  "coverKind": "generated"
  },
  {
   "id": "2026-12-28_mcl_mahav_nineteen-suns",
@@ -215,7 +220,12 @@
   },
   "audio": "demos/2026-12-28_indian_prayer-bhupali/prayer.mp3",
   "cover": "covers/2026-12-28_indian_prayer-bhupali.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-28_indian_prayer-bhupali-1.png",
+   "scores/2026-12-28_indian_prayer-bhupali-2.png",
+   "scores/2026-12-28_indian_prayer-bhupali-3.png"
+  ]
  },
  {
   "id": "2026-12-28_gs_jrpg_gm_field",
