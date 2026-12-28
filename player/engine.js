@@ -2362,7 +2362,7 @@ function shareBytes(bytes, name, statusEl) {
 }
 
 /* ---------- ピアノロール ---------- */
-var COLORS = { mel: "#f0c674", solo: "#e2703a", gt3: "#8fc3e8", comp: "#7fa88a", bass: "#8a9fd1", drums: "#7b6f63", perc: "#9c7f68", perc2: "#b89a78", perc3: "#cdb894", jaleo: "#c8704a", cante: "#e0a090",
+var COLORS = { mel2: "#e8a0b4", gcut: "#8fc3e8", slap: "#b48ae0", mel: "#f0c674", solo: "#e2703a", gt3: "#8fc3e8", comp: "#7fa88a", bass: "#8a9fd1", drums: "#7b6f63", perc: "#9c7f68", perc2: "#b89a78", perc3: "#cdb894", jaleo: "#c8704a", cante: "#e0a090",
   horn: "#c98d4a", harp: "#b9a7e0", timp: "#a0786a", cello: "#8fb7a0",
   fl: "#d9e8f5", ob: "#c4b06a", cl: "#9fc4d8", bsn: "#9c8a6e", tpt: "#f2b84b", trb: "#d08a3c", tuba: "#a86a3a" };
 drawRoll._paint = function (g, song, w, h, dpr, mute) {
