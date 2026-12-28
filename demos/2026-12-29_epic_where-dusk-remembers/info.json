@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-29_epic_where-dusk-remembers",
+  "date": "2026-12-29",
+  "showFrom": "2026-12-29T00:00:00+09:00",
+  "style": "epic",
+  "styleShort": "映画音楽オーケストラ",
+  "styleLabel": "映画音楽オーケストラ（哀愁と黄昏。クラシックギター、独奏ヴァイオリン、ピアノ、管弦楽）",
+  "form": "cinematic",
+  "formLabel": "黄昏の入り江 → 主題（チェロ・オーボエ） → 灯り → 主題（弦） → 間奏 → 高まり → 頂点 → 残照 → 静けさ → ギターの再現 → 終わりの光・約5分30秒",
+  "title": "Where Dusk Remembers (Bm)",
+  "key": "Bm",
+  "tempo": 69,
+  "tempoGenerated": 69,
+  "bars": 91,
+  "seed": 20261229,
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+    "info": "demos/2026-12-29_epic_where-dusk-remembers/info.md"
+  },
+  "audio": "demos/2026-12-29_epic_where-dusk-remembers/where-dusk-remembers.mp3",
+  "scorePages": [
+    "scores/2026-12-29_epic_where-dusk-remembers-1.png",
+    "scores/2026-12-29_epic_where-dusk-remembers-2.png",
+    "scores/2026-12-29_epic_where-dusk-remembers-3.png",
+    "scores/2026-12-29_epic_where-dusk-remembers-4.png"
+  ]
+}
