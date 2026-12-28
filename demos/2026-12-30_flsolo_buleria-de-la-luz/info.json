@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-30_flsolo_buleria-de-la-luz",
+  "date": "2026-12-30",
+  "showFrom": "2026-12-30T00:00:00+09:00",
+  "style": "flsolo",
+  "styleShort": "フラメンコギター・ソロ",
+  "styleLabel": "フラメンコギター・ソロ（ギター1本のブレリア）",
+  "form": "bulerias12",
+  "formLabel": "ブレリア：夜明け → コンパス → 親指の歌 → 分散和音 → ピカード → リガード → トレモロ → アルサプア → 長調の光 → 6度の歌 → 山への走り → 連続ラスゲアード → 結び・約3分30秒",
+  "title": "Bulería de la Luz (A)",
+  "key": "A",
+  "tempo": 192,
+  "tempoGenerated": 192,
+  "bars": 56,
+  "seed": 20261230,
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+    "info": "demos/2026-12-30_flsolo_buleria-de-la-luz/info.md"
+  },
+  "audio": "demos/2026-12-30_flsolo_buleria-de-la-luz/buleria-de-la-luz.mp3",
+  "scorePages": [
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-1.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-2.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-3.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-4.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-5.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-6.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-7.png",
+    "scores/2026-12-30_flsolo_buleria-de-la-luz-8.png"
+  ]
+}
