@@ -1,0 +1,105 @@
+{
+  "id": "2026-12-30_gs_fighting_gm_field",
+  "date": "2026-12-30",
+  "style": "gs_fighting",
+  "styleShort": "対戦格闘のステージ風",
+  "styleLabel": "対戦格闘のステージ風（ストリートファイター系：歪みギター・スラップベース・ブラス、短調が多い）",
+  "form": "gm_field",
+  "formLabel": "フィールド（ドラクエ風：木管の牧歌的な旋律・弦のピチカート）",
+  "title": "Blues de Paris (Eb)",
+  "key": "Eb",
+  "tempo": 94,
+  "tempoGenerated": 94,
+  "bars": 107,
+  "seed": 20261230,
+  "gen": 269,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Strings (theme)",
+      "prog": 61
+    },
+    {
+      "id": "solo",
+      "name": "Solo flute",
+      "prog": 73
+    },
+    {
+      "id": "comp",
+      "name": "Strings pad",
+      "prog": 61
+    },
+    {
+      "id": "bass",
+      "name": "Pizzicato strings",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Cymbals",
+      "prog": 0
+    },
+    {
+      "id": "horn",
+      "name": "French Horn",
+      "prog": 60
+    },
+    {
+      "id": "cello",
+      "name": "Cello (counter)",
+      "prog": 42
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "prog": 46
+    },
+    {
+      "id": "timp",
+      "name": "Timpani",
+      "prog": 47
+    }
+  ],
+  "chordsOneChorus": [
+    "D#",
+    "C#",
+    "G#",
+    "D#",
+    "Cm",
+    "G#maj7",
+    "Fm9",
+    "A#7sus4",
+    "D#",
+    "C#",
+    "G#",
+    "D#",
+    "Cm",
+    "G#maj7",
+    "B",
+    "D#",
+    "G#maj7",
+    "Gm7",
+    "Fm9",
+    "D#",
+    "G#maj7",
+    "A#9",
+    "Gm7",
+    "Fm7",
+    "D#",
+    "C#",
+    "G#",
+    "D#",
+    "Cm9",
+    "G#maj7",
+    "Fm7",
+    "D#6/9"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 269). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-30_gs_fighting_gm_field/2026-12-30_gs_fighting_gm_field_midi-set.zip",
+    "midi": "demos/2026-12-30_gs_fighting_gm_field/2026-12-30_gs_fighting_gm_field_all.mid",
+    "info": "demos/2026-12-30_gs_fighting_gm_field/info.md"
+  },
+  "audio": "demos/2026-12-30_gs_fighting_gm_field/2026-12-30_gs_fighting_gm_field.mp3"
+}
