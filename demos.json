@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-31_indian_prayer-marva",
+  "date": "2026-12-31",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "祈り（ラーガ：マールヴァー）：釈迦如来の真言 → 光明真言 → 南無大師遍照金剛・約10分",
+  "title": "New Year's Eve Prayer in Marva",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 3,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2026-12-31_indian_prayer-marva/info.md"
+  },
+  "audio": "demos/2026-12-31_indian_prayer-marva/prayer.mp3",
+  "cover": "covers/2026-12-31_indian_prayer-marva.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-31_oddmetal_djent32",
   "date": "2026-12-31",
   "style": "oddmetal",
@@ -72,8 +94,7 @@
   "files": {
    "zip": "demos/2026-12-31_oddmetal_djent32/2026-12-31_oddmetal_djent32_midi-set.zip",
    "midi": "demos/2026-12-31_oddmetal_djent32/2026-12-31_oddmetal_djent32_all.mid",
-   "info": "demos/2026-12-31_oddmetal_djent32/info.md",
-   "song": "demos/2026-12-31_oddmetal_djent32/song.json"
+   "info": "demos/2026-12-31_oddmetal_djent32/info.md"
   },
   "playable": {
    "Melody": {
@@ -97,7 +118,13 @@
     "str": 0,
     "jump": 0
    }
-  }
+  },
+  "audio": "demos/2026-12-31_oddmetal_djent32/2026-12-31_oddmetal_djent32.mp3",
+  "scorePages": [
+   "scores/2026-12-31_oddmetal_djent32-1.png"
+  ],
+  "cover": "covers/2026-12-31_oddmetal_djent32.jpg",
+  "coverKind": "generated"
  },
  {
   "id": "2026-12-30_flsolo_buleria-de-la-luz",

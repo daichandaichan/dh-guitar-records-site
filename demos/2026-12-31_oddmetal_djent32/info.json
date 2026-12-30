@@ -1,0 +1,100 @@
+{
+  "id": "2026-12-31_oddmetal_djent32",
+  "date": "2026-12-31",
+  "style": "oddmetal",
+  "styleShort": "変拍子メタル",
+  "styleLabel": "変拍子メタル（専用：7/8・9/8・11/8 などの拍の割り方のリフ・ブリッジミュートと開放の切替）",
+  "form": "djent32",
+  "formLabel": "ジェント 32小節（奇数長のリフが4拍子の上で回る）",
+  "title": "Blues Mineur (Bbm)",
+  "key": "Bbm",
+  "tempo": 244,
+  "tempoGenerated": 244,
+  "bars": 120,
+  "seed": 20261231,
+  "gen": 269,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 30
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 30
+    },
+    {
+      "id": "comp",
+      "name": "Rhythm Gtr (djent)",
+      "prog": 30
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "drums",
+      "prog": 30
+    }
+  ],
+  "chordsOneChorus": [
+    "A#m",
+    "A#m",
+    "C#m",
+    "A#m",
+    "A#m",
+    "A#m",
+    "A#m",
+    "Bm",
+    "A#m",
+    "A#m",
+    "D#m",
+    "C#m",
+    "A#m",
+    "A#m",
+    "A#m",
+    "Bm",
+    "A#m",
+    "A#m",
+    "D#m",
+    "C#m",
+    "A#m",
+    "A#m",
+    "A#m",
+    "Bm"
+  ],
+  "rights": "© 2026 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 269). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2026-12-31_oddmetal_djent32/2026-12-31_oddmetal_djent32_midi-set.zip",
+    "midi": "demos/2026-12-31_oddmetal_djent32/2026-12-31_oddmetal_djent32_all.mid",
+    "info": "demos/2026-12-31_oddmetal_djent32/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "7B",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 8
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 1
+    },
+    "Rhythm Gtr (djent)": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2026-12-31_oddmetal_djent32/2026-12-31_oddmetal_djent32.mp3"
+}
