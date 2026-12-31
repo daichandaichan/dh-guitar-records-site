@@ -1,5 +1,95 @@
 [
  {
+  "id": "2027-01-01_israeli_odd13g",
+  "date": "2027-01-01",
+  "style": "israeli",
+  "styleShort": "イスラエル系ジャズ",
+  "styleLabel": "イスラエル系ジャズ（中東の旋法×変拍子のピアノ・トリオ：ヒジャーズ／フリジア・ドミナントの旋律、7/8・9/8・11/8・13/8）",
+  "form": "odd13g",
+  "formLabel": "13拍子（13/8）12小節 AAB・短調・自動生成（毎回ちがう和声と拍の割り方）",
+  "title": "Swing Bleue (Fm)",
+  "key": "Fm",
+  "tempo": 292,
+  "tempoGenerated": 292,
+  "bars": 59,
+  "seed": 20270101,
+  "gen": 272,
+  "stems": [
+   {
+    "id": "mel",
+    "name": "Melody",
+    "prog": 27
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "prog": 27
+   },
+   {
+    "id": "comp",
+    "name": "Piano",
+    "prog": 4
+   },
+   {
+    "id": "bass",
+    "name": "Bass",
+    "prog": 33
+   },
+   {
+    "id": "drums",
+    "name": "Drums",
+    "prog": 0
+   }
+  ],
+  "chordsOneChorus": [
+   "Fm9",
+   "D#9",
+   "C#maj7",
+   "G7b9",
+   "C7b9",
+   "Fm9",
+   "D#9",
+   "C#maj7",
+   "C#maj7",
+   "C7b9",
+   "A#m9",
+   "G#maj7",
+   "Gm7b5",
+   "C7b9",
+   "Fm6",
+   "F#9"
+  ],
+  "rights": "© 2027 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 272). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+   "zip": "demos/2027-01-01_israeli_odd13g/2027-01-01_israeli_odd13g_midi-set.zip",
+   "midi": "demos/2027-01-01_israeli_odd13g/2027-01-01_israeli_odd13g_all.mid",
+   "info": "demos/2027-01-01_israeli_odd13g/info.md"
+  },
+  "playable": {
+   "Melody": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 0
+   },
+   "Solo": {
+    "tuning": "std",
+    "fing": 0,
+    "span": 0,
+    "str": 0,
+    "jump": 2
+   }
+  },
+  "audio": "demos/2027-01-01_israeli_odd13g/2027-01-01_israeli_odd13g.mp3",
+  "scorePages": [
+   "scores/2027-01-01_israeli_odd13g-1.png"
+  ],
+  "cover": "covers/2027-01-01_israeli_odd13g.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2026-12-31_swing_one-hundred-eight",
   "date": "2026-12-31",
   "style": "swing",
@@ -55,7 +145,12 @@
   },
   "audio": "demos/2026-12-31_indian_prayer-marva/prayer.mp3",
   "cover": "covers/2026-12-31_indian_prayer-marva.jpg",
-  "coverKind": "generated"
+  "coverKind": "generated",
+  "scorePages": [
+   "scores/2026-12-31_indian_prayer-marva-1.png",
+   "scores/2026-12-31_indian_prayer-marva-2.png",
+   "scores/2026-12-31_indian_prayer-marva-3.png"
+  ]
  },
  {
   "id": "2026-12-31_oddmetal_djent32",
