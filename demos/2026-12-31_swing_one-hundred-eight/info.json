@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-31_swing_one-hundred-eight",
+  "date": "2026-12-31",
+  "style": "swing",
+  "styleShort": "激速ジャズ",
+  "styleLabel": "激速ジャズ（ギター・ピアノ・ベース・ドラム）",
+  "form": "aaba36",
+  "formLabel": "36小節 AABA",
+  "title": "One Hundred Eight",
+  "key": "Em",
+  "tempo": 372,
+  "tempoGenerated": 372,
+  "bars": 510,
+  "seed": 20261231,
+  "rights": "© 2026 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+    "info": "demos/2026-12-31_swing_one-hundred-eight/info.md"
+  },
+  "audio": "demos/2026-12-31_swing_one-hundred-eight/one-hundred-eight.mp3",
+  "scorePages": [
+    "scores/2026-12-31_swing_one-hundred-eight-1.png",
+    "scores/2026-12-31_swing_one-hundred-eight-2.png",
+    "scores/2026-12-31_swing_one-hundred-eight-3.png",
+    "scores/2026-12-31_swing_one-hundred-eight-4.png",
+    "scores/2026-12-31_swing_one-hundred-eight-5.png",
+    "scores/2026-12-31_swing_one-hundred-eight-6.png",
+    "scores/2026-12-31_swing_one-hundred-eight-7.png",
+    "scores/2026-12-31_swing_one-hundred-eight-8.png",
+    "scores/2026-12-31_swing_one-hundred-eight-9.png",
+    "scores/2026-12-31_swing_one-hundred-eight-10.png",
+    "scores/2026-12-31_swing_one-hundred-eight-11.png"
+  ]
+}
