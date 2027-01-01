@@ -1,5 +1,27 @@
 [
  {
+  "id": "2027-01-01_chaos_hatsuharu",
+  "date": "2027-01-01",
+  "style": "chaos",
+  "styleShort": "ぶっ飛び",
+  "styleLabel": "ぶっ飛び（お正月）",
+  "form": "custom",
+  "formLabel": "予測不能のお正月メドレー（雅楽ふう → スカ → メタル → こたつ → サーフ → ワルツ → 7/8 → 和風ファンク → 2曲同時）・約3分",
+  "title": "初春の調べ",
+  "key": "D",
+  "tempo": 168,
+  "tempoGenerated": 168,
+  "seed": 1,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2027-01-01_chaos_hatsuharu/info.md"
+  },
+  "audio": "demos/2027-01-01_chaos_hatsuharu/hatsuharu.mp3",
+  "cover": "covers/2027-01-01_chaos_hatsuharu.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2027-01-01_indian_prayer-malkauns",
   "date": "2027-01-01",
   "style": "indian",
