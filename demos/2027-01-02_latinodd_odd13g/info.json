@@ -1,0 +1,84 @@
+{
+  "id": "2027-01-02_latinodd_odd13g",
+  "date": "2027-01-02",
+  "style": "latinodd",
+  "styleShort": "ラテン変拍子",
+  "styleLabel": "ラテン変拍子（クラーベ風の打ち・カンパーナ・トゥンバオ・グアヒーオ×7/8・9/8・11/8・13/8のピアノ・トリオ）",
+  "form": "odd13g",
+  "formLabel": "13拍子（13/8）12小節 AAB・短調・自動生成（毎回ちがう和声と拍の割り方）",
+  "title": "Blues d'Automne (Cm)",
+  "key": "Cm",
+  "tempo": 330,
+  "tempoGenerated": 330,
+  "bars": 71,
+  "seed": 20270102,
+  "gen": 272,
+  "stems": [
+    {
+      "id": "mel",
+      "name": "Melody",
+      "prog": 27
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "prog": 27
+    },
+    {
+      "id": "comp",
+      "name": "Piano",
+      "prog": 4
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "prog": 33
+    },
+    {
+      "id": "drums",
+      "name": "Drums",
+      "prog": 0
+    }
+  ],
+  "chordsOneChorus": [
+    "Cm9",
+    "FmMaj7",
+    "G#maj7",
+    "Dm7",
+    "G7b9",
+    "Cm9",
+    "Fm6",
+    "G#6/9",
+    "Dm7b5",
+    "G7",
+    "E9",
+    "G#6/9",
+    "Dm7b5",
+    "C#13",
+    "Cm6/9"
+  ],
+  "rights": "© 2027 D・H Guitar Records. Algorithmic demo generated with Hot Club Generator (own software, GEN 272). MIDI draft — to be arranged in Cubase.",
+  "status": "demo",
+  "files": {
+    "zip": "demos/2027-01-02_latinodd_odd13g/2027-01-02_latinodd_odd13g_midi-set.zip",
+    "midi": "demos/2027-01-02_latinodd_odd13g/2027-01-02_latinodd_odd13g_all.mid",
+    "info": "demos/2027-01-02_latinodd_odd13g/info.md"
+  },
+  "playable": {
+    "Melody": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    },
+    "Solo": {
+      "tuning": "std",
+      "fing": 0,
+      "span": 0,
+      "str": 0,
+      "jump": 0
+    }
+  },
+  "audio": "demos/2027-01-02_latinodd_odd13g/2027-01-02_latinodd_odd13g.mp3"
+}
