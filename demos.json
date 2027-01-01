@@ -1,5 +1,27 @@
 [
  {
+  "id": "2027-01-01_indian_prayer-malkauns",
+  "date": "2027-01-01",
+  "style": "indian",
+  "styleShort": "インド古典（祈り）",
+  "styleLabel": "インド古典（祈り）",
+  "form": "in_shakti",
+  "formLabel": "祈り（ラーガ：マールカウンス）：阿弥陀如来の真言 → 光明真言 → 南無大師遍照金剛・約7分",
+  "title": "January Prayer in Malkauns",
+  "key": "D",
+  "tempo": 60,
+  "tempoGenerated": 60,
+  "seed": 3,
+  "rights": "© 2026 D・H Guitar Records.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2027-01-01_indian_prayer-malkauns/info.md"
+  },
+  "audio": "demos/2027-01-01_indian_prayer-malkauns/prayer.mp3",
+  "cover": "covers/2027-01-01_indian_prayer-malkauns.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2027-01-01_israeli_odd13g",
   "date": "2027-01-01",
   "style": "israeli",
