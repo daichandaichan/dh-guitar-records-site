@@ -1,5 +1,46 @@
 [
  {
+  "id": "2027-01-02_thrash_iron-verdict",
+  "date": "2027-01-02",
+  "style": "thrash",
+  "styleShort": "スラッシュ・メタル",
+  "styleLabel": "スラッシュ・メタル（♩=222・全弦半音下げ。ブリッジミュートのリフ、ツイン・リード、ツーバス）",
+  "form": "thrash_verdict",
+  "formLabel": "不吉な合図 → 判決のリフ → 疾走 → 鉄の主題 → ソロ一 → ソロ二 → 2人の対決 → 重い行進 → 哀歌 → 全速 → 主題 → 判決・約3分31秒",
+  "title": "Iron Verdict",
+  "key": "Ebm",
+  "tempo": 222,
+  "tempoGenerated": 222,
+  "bars": 195,
+  "seed": 20270102,
+  "rights": "© 2027 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+   "info": "demos/2027-01-02_thrash_iron-verdict/info.md"
+  },
+  "audio": "demos/2027-01-02_thrash_iron-verdict/iron-verdict.mp3",
+  "scorePages": [
+   "scores/2027-01-02_thrash_iron-verdict-1.png",
+   "scores/2027-01-02_thrash_iron-verdict-2.png",
+   "scores/2027-01-02_thrash_iron-verdict-3.png",
+   "scores/2027-01-02_thrash_iron-verdict-4.png",
+   "scores/2027-01-02_thrash_iron-verdict-5.png",
+   "scores/2027-01-02_thrash_iron-verdict-6.png",
+   "scores/2027-01-02_thrash_iron-verdict-7.png",
+   "scores/2027-01-02_thrash_iron-verdict-8.png",
+   "scores/2027-01-02_thrash_iron-verdict-9.png",
+   "scores/2027-01-02_thrash_iron-verdict-10.png",
+   "scores/2027-01-02_thrash_iron-verdict-11.png",
+   "scores/2027-01-02_thrash_iron-verdict-12.png",
+   "scores/2027-01-02_thrash_iron-verdict-13.png",
+   "scores/2027-01-02_thrash_iron-verdict-14.png",
+   "scores/2027-01-02_thrash_iron-verdict-15.png",
+   "scores/2027-01-02_thrash_iron-verdict-16.png"
+  ],
+  "cover": "covers/2027-01-02_thrash_iron-verdict.jpg",
+  "coverKind": "generated"
+ },
+ {
   "id": "2027-01-02_latinodd_odd13g",
   "date": "2027-01-02",
   "style": "latinodd",
