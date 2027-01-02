@@ -1,0 +1,30 @@
+{
+  "id": "2027-01-03_orchestra_a-thousand-windows",
+  "date": "2027-01-03",
+  "showFrom": "2027-01-03T00:00:00+09:00",
+  "style": "orchestra",
+  "styleShort": "ビッグバンド・オーケストラ",
+  "styleLabel": "ビッグバンド・オーケストラ（壮大。ピアノの主題、サックス・金管、弦、ホルン、合唱）",
+  "form": "bigband_windows",
+  "formLabel": "ひとつの窓 → 夜明け → ファンファーレ → 主題（スウィング） → サックスのソリ → ピアノ独奏 → シャウト → 静かな広場 → 階段を昇る → 千の窓 → 朝・約5分55秒",
+  "title": "A Thousand Windows",
+  "key": "Dm",
+  "tempo": 144,
+  "tempoGenerated": 144,
+  "bars": 159,
+  "seed": 20270103,
+  "rights": "© 2027 D・H Guitar Records. Original composition, arranged and rendered with our own software.",
+  "status": "demo",
+  "files": {
+    "info": "demos/2027-01-03_orchestra_a-thousand-windows/info.md"
+  },
+  "audio": "demos/2027-01-03_orchestra_a-thousand-windows/a-thousand-windows.mp3",
+  "scorePages": [
+    "scores/2027-01-03_orchestra_a-thousand-windows-1.png",
+    "scores/2027-01-03_orchestra_a-thousand-windows-2.png",
+    "scores/2027-01-03_orchestra_a-thousand-windows-3.png",
+    "scores/2027-01-03_orchestra_a-thousand-windows-4.png",
+    "scores/2027-01-03_orchestra_a-thousand-windows-5.png",
+    "scores/2027-01-03_orchestra_a-thousand-windows-6.png"
+  ]
+}
